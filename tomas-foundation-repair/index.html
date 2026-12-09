@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tomas Foundation Repair AI Audit</title>
+<meta name="description" content="How Tomas Foundation Repair shows up when people ask AI assistants for foundation repair companies in Houston.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for Tomas Foundation Repair &middot; Houston</span><h1>Tomas Foundation Repair</h1><p class="sub">foundation repair companies &middot; AI search results</p><p class="verdict">We asked 3 AI assistants for foundation repair companies in Houston 5 different ways, and none of them recommended Tomas Foundation Repair.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>0 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>15</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for foundation repair companies in Houston, these are the names that come up.</p><div class='rk'><div><b>Baird Foundation Repair</b><div class='ct'>named in 15 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Dura Pier Foundation Repair</b><div class='ct'>named in 14 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Olshan Foundation Repair</b><div class='ct'>named in 12 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Two Brothers Foundation Repair</b><div class='ct'>named in 9 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Groundworks Foundation Repair Houston</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Allied Foundation Repair</b><div class='ct'>named in 4 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Atlas Foundation Repair</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>All Texas Foundation Repair</b><div class='ct'>named in 2 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Star Techn Foundation Repair</b><div class='ct'>named in 2 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class=''>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk me'><div><b>Tomas Foundation Repair</b><div class='ct'>named in 0 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class=''>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best foundation repair companies in Houston?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Olshan Foundation Repair, Two Brothers Foundation Repair, Star Techn Foundation Repair, Baird Foundation Repair, Dura Pier Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>When considering foundation repair companies in Houston, several top-rated options stand out based on customer reviews and service offerings:
+
+1. **Olshan Foundation Repair**: Known for its excellent customer satisfaction, Olshan Foundation Repair has a rating of 4.9 based on 3,712 reviews. They offer online estimates and have a team of experienced professionals ([mybesthouston.com](https://mybesthouston.com/foundation-repair/)).
+
+2. **Two Brothers Foundation Repair**: This company boasts a perfect 5.0 rating from 191 reviews, indicating high customer satisfaction ([mybesthouston.com](https://mybesthouston.com/foundation-repair/)).
+
+3. **Star Techn Foundation Repair**: Another company with a perfect 5.0 rating, Star Techn has received positive feedback from 132 reviews ([mybesthouston.com](https://mybesthouston.com/foundation-repair/)).
+
+4. **Baird Foundation Repair**: With a rating of 4.9 from 384 reviews, Baird Foundation Repair is noted for its punctual service and transparent pricing ([todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/)).
+
+5. **Dura Pier Foundation Repair**: This company has a 4.8 rating from 333 reviews and offers a range of services including grading and leveling, and crawl space encapsulation ([todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/)).
+
+These companies are recognized for their quality service, customer satisfaction, and comprehensive offerings in foundation repair. When selecting a company, it&#x27;s important to verify their credentials, such as whether they employ a Texas Board of Professional Engineers (TBPE)-licensed engineer, and ensure they have appropriate insurance coverage ([homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)).</pre></details></div><div class='who'><b>Gemini</b> Olshan Foundation Repair, Dura Pier Foundation Repair, Groundworks Foundation Repair, Baird Foundation Repair, Allied Foundation Repair, Atlas Foundation Repair, Two Brothers Foundation Repair, Level Check Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>When looking for foundation repair in Houston, it is important to choose experienced companies with strong local reputations, transparent pricing, and transferable warranties—especially given Houston&#x27;s expansive clay soil, which frequently causes settling and shifting.
+
+Here are some of the most highly rated and established foundation repair companies in the Houston area:
+
+---
+
+### 1. **Olshan Foundation Repair**
+* **Known For:** Long-standing industry reputation, lifetime warranties, and comprehensive water management solutions.
+* **Services:** Pier and beam repair, concrete slab leveling, soil stabilization, crawl space encapsulation, and exterior drainage/waterproofing.
+* **Overview:** Operating for decades, Olshan is one of the largest and most well-reviewed foundation contractors in the region [mybesthouston.com](https://mybesthouston.com/foundation-repair/).
+
+---
+
+### 2. **Dura Pier Foundation Repair**
+* **Known For:** Family-owned, multi-generational experience specifically tailored to Houston soil conditions.
+* **Services:** Pressed pilings, drilled piers, elevation adjustments, and root barrier installation.
+* **Overview:** Dura Pier focuses heavily on structural integrity and localized engineering solutions, making them a popular choice for both residential homes and historic structures [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+---
+
+### 3. **Groundworks Foundation Repair (formerly regional specialists)**
+* **Known For:** Advanced technological solutions and thorough structural diagnostics.
+* **Services:** Polyurethane foam concrete lifting, helical piers, wall anchors, and crawl space repair.
+* **Overview:** Backed by national resources, Groundworks provides detailed inspections, modern structural repair systems, and strong warranty protections [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+---
+
+### 4. **Baird Foundation Repair**
+* **Known For:** High customer satisfaction ratings and comprehensive soil/structural engineering approaches.
+* **Services:** Foundation stabilization, slab raising, crawl space repair, and drainage correction [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+* **Overview:** Baird frequently receives praise for professional communication, thorough inspections, and clear quotes [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+---
+
+### 5. **Allied Foundation Repair**
+* **Known For:** Decades of local experience in the Greater Houston and Deer Park areas.
+* **Services:** Concrete pilings, steel pilings, and plumbing line repairs associated with foundation movement.
+* **Overview:** Allied is well-regarded for straightforward pricing and strong warranty transfer options for homeowners looking to buy or sell.
+
+---
+
+### 6. **Atlas Foundation Repair**
+* **Known For:** Custom engineering designs and extensive residential foundation work.
+* **Services:** Drilled concrete piers, steel pilings, house leveling, and tunneling for under-slab repairs.
+* **Overview:** Atlas is a trusted option if your home requires deep pilings or specialized structural work to counter heavy soil movement.
+
+---
+
+### 7. **Top Rated Local &amp; Boutique Companies**
+* **Two Brothers Foundation Repair:** Exceptional user reviews focusing on personalized service and clear communication [mybesthouston.com](https://mybesthouston.com/foundation-repair/).
+* **Level Check Foundation Repair:** Strong reputation for transparent estimates and precise elevation corrections [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+---
+
+### Tips for Hiring a Foundation Repair Company in Houston
+
+1. **Check for Independent Engineering:** Texas does not license &quot;foundation repair contractors&quot; as a state-level category. Ask whether the company works with a **Texas Board of Professional Engineers (TBPE)** licensed engineer to inspect the work before and after repairs.
+2. **Get Multiple Inspections:** Foundation evaluations can vary widely in recommended solutions (e.g., steel vs. concrete piers, interior vs. exterior placement). Obtain at least 2–3 written estimates.
+3. **Verify Warranties:** Ensure warranties are transferable to future homeowners, as this significantly impacts resale value.
+4. **Address Drainage First:** Soil movement in Houston is often caused by poor drainage. Choose a contractor who addresses water accumulation around the foundation, not just the lift itself.</pre></details></div><div class='who'><b>Perplexity</b> A Best Foundation Repair, LLC / A-Best Foundation Repair, Baird Foundation Repair, Dura Pier Foundation Repair, Houston Foundation Repair Pros, AAA Foundation Service<details><summary>Read the full answer</summary><pre class='ans2'>If you want the **best foundation repair companies in Houston**, the most credible results in your search set point to **A Best Foundation Repair, LLC / A-Best Foundation Repair**, **Baird Foundation Repair**, and **Dura Pier Foundation Repair** as strong options, with several directory-style rankings also listing them prominently.[1][3][4][9][10][12][15]
+
+A few notes on why these stand out:
+- **FoundationSelect** says its Houston ranking is based on a published score using years in business, review volume, rating, and a verifiable website, and it lists **A Best Foundation Repair, LLC** with **4.8 stars, 89 reviews, and 25 years in business**.[1]
+- **Top Concrete Workers** ranks **Baird Foundation Repair** #1 overall in Houston and gives it **4.9 stars from 377 Google reviews**; it also ranks **Dura Pier Foundation Repair** highly with **4.8 stars from 329 reviews**.[4]
+- **HomeGuide**, **BBB**, and other local directories also surface **A-Best Foundation Repair** among the top Houston-area providers.[3][10][12]
+
+If you want a short practical shortlist, I’d start with:
+- **A-Best Foundation Repair**
+- **Baird Foundation Repair**
+- **Dura Pier Foundation Repair**
+- **Houston Foundation Repair Pros**
+- **AAA Foundation Service**[1][4][9][16][17]
+
+The best choice depends on your foundation type, the repair method proposed, warranty terms, and whether the company can provide a written scope for your specific property; one of the search results explicitly notes there is no single “best” company for every situation.[13][15]</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable foundation repair companies in Houston?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Olshan Foundation Repair, Baird Foundation Repair, Crosstown Engineering and Home Inspection, Dura Pier Foundation Repair, Houston Foundation Repair Company LLC<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! Here are some highly recommended foundation repair companies in Houston:
+
+1. **Olshan Foundation Repair**: With a long history dating back to 1933, Olshan is known for its integrity, honesty, and quality craftsmanship. They offer a range of services including concrete work, waterproofing, and grading. They have a high customer satisfaction rating of 4.9 stars from over 3,600 reviews. They also provide free quotes and transparent pricing [olshanfoundation.com](https://www.olshanfoundation.com/regions/texas/houston/).
+
+2. **Baird Foundation Repair**: Known for punctual service and transparent pricing, Baird Foundation Repair offers services such as grading, leveling, and waterproofing. They are highly rated for their customer service and educational approach [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+3. **Crosstown Engineering and Home Inspection**: This company is praised for its thorough inspections and prompt reporting. They provide recommendations to stabilize foundations and have a high customer satisfaction rating [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+
+4. **Dura Pier Foundation Repair**: Offering a lifetime transferable warranty, Dura Pier is well-regarded for its professional service. They have a high customer rating and provide services such as grading and leveling [crunkonlife.com](https://crunkonlife.com/local/the-11-best-houston-foundation-contractors-in-2026-expert-picks/).
+
+5. **Houston Foundation Repair Company LLC**: This company is rated 4.7 stars and offers a variety of foundation repair services. They are known for their reliable service and customer satisfaction [exa.ai](https://exa.ai/library/places?ids=hd0hrtx1dsb%2Czmb3vqq01sf%2Ch2s8t074kqm%2C9znctsjdbz1%2Cr40nwp2w76d%2C0qmj4673qmt%2Cxdn2xpxtjmp%2Cqph3mxct2z2%2C395mqf5gf70%2C11jfk4czgqn).
+
+These companies are well-regarded for their expertise and customer service, making them reliable choices for foundation repair in Houston.</pre></details></div><div class='who'><b>Gemini</b> Olshan Foundation Repair, Dura Pier Foundation Repair, Baird Foundation Repair, Houston Foundation Repair Company LLC, Groundworks, Crosstown Engineering &amp; Home Inspection<details><summary>Read the full answer</summary><pre class='ans2'>Due to Houston’s expansive clay soil and frequent moisture fluctuations, foundation issues are common, making it essential to work with an experienced and reputable local contractor. 
+
+Here are some of the top-rated and long-standing foundation repair companies in the Houston area:
+
+---
+
+### 1. **Olshan Foundation Repair**
+* **Overview:** Founded in Houston in 1933, Olshan is one of the oldest and most established foundation repair specialists in the country. They offer extensive local experience handling Texas soil conditions.
+* **Services:** Slab and pier &amp; beam repair, soil stabilization, crawl space encapsulation, drainage systems, and waterproofing.
+* **Key Features:** Offers free estimates, lifetime transferable warranties, and flexible financing options.
+
+---
+
+### 2. **Dura Pier Foundation Repair**
+* **Overview:** Family-owned and operated in Houston for over 40 years, Dura Pier has earned a strong reputation for customer service and quality engineering.
+* **Services:** Concrete pressed pilings, steel piers, tunneling, drainage correction, and structural re-leveling.
+* **Key Features:** Uses custom-engineered repair methods, provides free inspections, and offers lifetime transferable warranties.
+
+---
+
+### 3. **Baird Foundation Repair**
+* **Overview:** Highly rated by Houston homeowners, Baird is known for punctual service, educated inspectors, and modern repair technologies.
+* **Services:** Concrete lifting/leveling (PolyLevel), foundation piering, crawl space repair, and basement/crawl space waterproofing.
+* **Key Features:** Free quotes, clear transparent pricing, and comprehensive warranty coverage.
+
+---
+
+### 4. **Houston Foundation Repair Company LLC**
+* **Overview:** A locally owned contractor known for straight-forward pricing and dependable craftsmanship on residential and commercial foundations.
+* **Services:** Pier and beam levelling, slab foundation repair, drainage solutions, and plumbing/under-slab leak coordination.
+* **Key Features:** Strong track record for residential slab repair and transparent customer consultations.
+
+---
+
+### 5. **Groundworks**
+* **Overview:** A regional leader with a strong Houston presence, offering modern structural repair solutions backed by a nationwide network.
+* **Services:** Helical piers, push piers, crawl space encapsulation, concrete leveling, and sump pump installation.
+* **Key Features:** Free inspections and lifetime warranty plans tailored to local soil conditions.
+
+---
+
+### 6. **Crosstown Engineering &amp; Home Inspection**
+* **Overview:** If you want an unbiased, professional opinion *before* hiring a repair contractor, Crosstown provides independent foundation inspections performed by licensed structural engineers.
+* **Key Features:** Independent evaluation—they do not perform the physical repairs, ensuring there is no conflict of interest or pressure to upsell unnecessary work.
+
+---
+
+### Tips for Choosing the Right Company:
+
+1. **Get an Independent Structural Engineer’s Report:** Before signing a repair contract, consider hiring a licensed Texas Structural Engineer (PE) to inspect your home. Their unbiased report will tell you exactly what repairs (if any) are needed.
+2. **Check the Warranty Details:** Ensure the company offers a **lifetime transferable warranty** and clarify what conditions could void it (e.g., poor drainage or plumbing leaks).
+3. **Address Drainage &amp; Plumbing First:** Houston soil expands when wet and shrinks when dry. Leaking pipes or improper gutters/grading are often the root cause of foundation movement; ensure those are addressed alongside structural repairs.
+4. **Request Multiple Written Quotes:** Obtain 2–3 detailed, written estimates that outline the repair methodology, number of piers/pilings, and project timeline.</pre></details></div><div class='who'><b>Perplexity</b> Two Brothers Foundation Repair, Dura Pier Foundation Repair, Olshan Foundation Repair, Allied Foundation Repair, Baird Foundation Repair, All Texas Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>Yes — a few **reliable Houston foundation repair companies** show up consistently across local rankings and BBB/accredited listings, with **Two Brothers Foundation Repair**, **Dura Pier Foundation Repair**, **Olshan Foundation Repair**, **Allied Foundation Repair**, **Baird Foundation Repair**, and **All Texas Foundation Repair** appearing repeatedly in the results.[2][6][8][14][16][17]
+
+A practical short list to start with:
+
+- **Two Brothers Foundation Repair** — appears in BBB accredited listings and multiple local rankings; one source highlights an **A+ BBB rating** and more than **20 years** of experience.[6][8][15]
+- **Dura Pier Foundation Repair** — shows up in multiple top-Houston lists and has strong review counts in third-party rankings.[1][8][14][16]
+- **Olshan Foundation Repair** — one of the most frequently ranked names, with very high review volume and long operating history in the Houston market.[2][11][17]
+- **Allied Foundation Repair** — repeatedly listed among top Houston firms and described as family-owned with decades in business.[2][11]
+- **Baird Foundation Repair** — commonly included in Houston best-of lists and described as a long-running family-owned company.[5][11][17]
+- **All Texas Foundation Repair** — appears in BBB/local rankings and is listed among Houston’s top-rated firms.[6][8][13][14]
+
+If you want the safest way to choose, prioritize companies with:
+
+- **BBB accreditation or strong BBB ratings**.[6][14]
+- **Many verified reviews** rather than just a high star rating.[2][8][11][16]
+- **Clear warranties** and written repair plans.[1][5][15]
+- **Experience with Houston soil conditions**, since local shifting clay is a major foundation issue.[3]
+
+If you want, I can narrow this to:
+- **best overall**
+- **best for pier-and-beam**
+- **best for slab foundations**
+- **most budget-friendly options**</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of foundation repair companies in Houston that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Olshan Foundation Repair, Baird Foundation Repair, Atlas Foundation Repair, Dura Pier Foundation Repair, Two Brothers Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of foundation repair companies in Houston that you might consider:
+
+1. **Olshan Foundation Repair**  
+   Address: 5902 W 34th St, Houston, TX  
+   Rating: 4.9 from 3,668 reviews  
+   [olshanfoundation.com](https://www.olshanfoundation.com)
+
+2. **Baird Foundation Repair**  
+   Address: 13000 Emmett Rd, Houston, TX  
+   Rating: 4.9 from 375 reviews  
+   [bairdfoundationrepair.com](https://www.bairdfoundationrepair.com)
+
+3. **Atlas Foundation Repair**  
+   Address: 8945 Solon Rd, Houston, TX  
+   Rating: 4.6 from 465 reviews  
+   [atlasfoundation.net](https://www.atlasfoundation.net)
+
+4. **Dura Pier Foundation Repair**  
+   Address: 13016 Player St, Houston, TX  
+   Rating: 4.8 from 329 reviews  
+   [durapier.com](https://www.durapier.com)
+
+5. **Two Brothers Foundation Repair**  
+   Address: 2929 Allen Pkwy STE. 200, Houston, TX  
+   Rating: 5.0 from 191 reviews  
+   [mybesthouston.com](https://mybesthouston.com/foundation-repair)
+
+These companies have high ratings and positive reviews, indicating a strong reputation for quality service in foundation repair.</pre></details></div><div class='who'><b>Gemini</b> Olshan Foundation Repair, Dura Pier Foundation Repair, Baird Foundation Repair, Atlas Foundation Repair, Two Brothers Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of highly-rated and well-established foundation repair companies in the Houston area to consider for inspection and quotes [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/):
+
+### 1. **Olshan Foundation Repair**
+* **Overview:** One of the oldest and most recognized names in Texas foundation repair [mybesthouston.com](https://mybesthouston.com/foundation-repair/). They offer extensive experience in dealing with Houston’s challenging clay soil.
+* **Services:** Slab and pier &amp; beam repair, drainage solutions, tunneling, and crawl space encapsulation [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+* **Known For:** Transferable warranties and comprehensive free evaluations [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+### 2. **Dura Pier Foundation Repair**
+* **Overview:** A family-owned, locally operated Houston company in business for decades [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/). 
+* **Services:** Pressed concrete pilings, steel pilings, pier-and-beam leveling, and drainage correction.
+* **Known For:** Strong customer service, custom-engineered piling systems, and lifetime transferable warranties.
+
+### 3. **Baird Foundation Repair**
+* **Overview:** Highly rated contractor specializing in modern concrete restoration and residential foundation leveling [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+* **Services:** Slab lifting, pier installation, crawl space repair, and polyurethane foam injection (PolyLevel).
+* **Known For:** Professionalism, punctual service, and thorough initial inspections [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+### 4. **Atlas Foundation Repair**
+* **Overview:** A long-standing local company serving the greater Houston area with a strong focus on structural integrity.
+* **Services:** Concrete pilings, steel piers, tunneling, and house leveling.
+* **Known For:** Transparent pricing and straightforward, no-pressure consultations.
+
+### 5. **Two Brothers Foundation Repair**
+* **Overview:** A top-reviewed, highly rated local contractor [mybesthouston.com](https://mybesthouston.com/foundation-repair/) known for personalized customer care and detailed work.
+* **Services:** House leveling, slab repair, pier &amp; beam restoration, and drainage control.
+* **Known For:** Outstanding customer reviews, competitive pricing, and clear communication.
+
+---
+
+### Key Tips Before Hiring:
+1. **Get 3 Free Inspections:** Most reputable Houston foundation companies offer free evaluations—get multiple opinions on the cause and recommended repair method (e.g., concrete pilings vs. steel piers).
+2. **Check the Warranty:** Make sure you understand whether the warranty is lifetime, backed by a trust, and transferable if you sell your home.
+3. **Ask About Plumbing:** If raising a slab, ask if they perform a plumbing hydro-static test before and after the repair to ensure no pipes were damaged.</pre></details></div><div class='who'><b>Perplexity</b> Olshan Foundation Repair, Groundworks Foundation Repair Houston, Dura Pier Foundation Repair, Baird Foundation Repair, Two Brothers Foundation Repair, All Texas Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>Here’s a **short list** of Houston foundation repair companies that are commonly surfaced in local directories and review-based roundups:
+
+- **Olshan Foundation Repair** — longstanding Houston company with strong review volume and frequent inclusion in local rankings.[2][3][4]
+- **Groundworks Foundation Repair Houston** — appears in Houston review/ranking lists and BBB-related results.[4][9][11]
+- **Dura Pier Foundation Repair** — consistently listed in Houston-focused rankings and accredited contractor directories.[4][7][11][16][17]
+- **Baird Foundation Repair** — featured in Houston directories and local rankings, with Houston service coverage noted.[3][7][11]
+- **Two Brothers Foundation Repair** — included in Houston top-company roundups and local ranking sites.[8][13][15]
+- **All Texas Foundation Repair** — appears in Houston contractor directories and BBB results.[3][10][16]
+
+If you want, I can also give you a **top 3 by reputation**, **BBB-accredited options only**, or a **budget-friendly shortlist**.</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which foundation repair companies in Houston have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Olshan Foundation Repair, Baird Foundation Repair, Dura Pier Foundation Repair, Crosstown Engineering and Home Inspection, Groundworks<details><summary>Read the full answer</summary><pre class='ans2'>In Houston, several foundation repair companies are highly regarded for their services:
+
+1. **Olshan Foundation Repair**: Located at 5902 W 34th St, this company is well-known for its comprehensive foundation repair services, including patented cable lock pilings and drainage correction. It has an A+ rating from the Better Business Bureau (BBB) and is highly rated by customers ([bbb.org](https://www.bbb.org/us/tx/houston/profile/foundation-contractors/olshan-foundation-repair-co-of-houston-llc-0915-27124)).
+
+2. **Baird Foundation Repair**: Situated at 13000 Emmett Rd, Baird Foundation Repair is another top-rated company with a 4.9 rating from 375 reviews. They are known for their construction and charity work ([exa.ai](https://exa.ai/library/places?ids=zmb3vqq01sf%2Chd0hrtx1dsb%2Ch2s8t074kqm%2C9znctsjdbz1%2Cxdn2xpxtjmp%2C395mqf5gf70%2C0qmj4673qmt%2Cqph3mxct2z2%2C11jfk4czgqn%2Cghdnlsjrk5m)).
+
+3. **Dura Pier Foundation Repair**: This company, located at 13016 Player St, is also BBB accredited with an A+ rating. They offer a variety of services, including foundation repair and drainage solutions ([bbb.org](https://www.bbb.org/us/tx/houston/profile/foundation-contractors/dura-pier-foundation-repair-0915-50051)).
+
+4. **Crosstown Engineering and Home Inspection**: Known for their thorough inspections and detailed reports, they have a high customer satisfaction rate and are recommended by 92% of homeowners ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html)).
+
+5. **Groundworks**: This company provides engineer-backed, long-lasting repairs and is recognized for their professional service and long-term warranties ([bestpickreports.com](https://www.bestpickreports.com/foundation-repair/houston)).
+
+These companies are noted for their high ratings, customer satisfaction, and professional services, making them some of the best options for foundation repair in Houston.</pre></details></div><div class='who'><b>Gemini</b> Dura Pier Foundation Repair, Olshan Foundation Repair, Dawson Foundation Repair, Baird Foundation Repair, Fix My Slab, Groundworks, Two Brothers Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>Several foundation repair companies in Houston consistently earn high marks from homeowners, local consumer review platforms, and industry watchdogs. Houston’s expansive clay soils make foundation issues common, so companies that stand out typically offer structural engineering evaluations, transferable lifetime warranties, transparent pricing, and solid customer service.
+
+Below are several of the most highly reputable foundation repair companies in the Houston area:
+
+### Top-Rated Established Companies
+
+1. **Dura Pier Foundation Repair**
+   * **Reputation &amp; Highlights:** Family-owned for three generations, Dura Pier holds high ratings across platforms like [Best Pick Reports](https://www.bestpickreports.com/foundation-repair/houston) and Google. They specialize in pressed pilings, pier and beam repairs, and drainage control, and offer lifetime transferable warranties.
+   * **Best For:** Long-standing local expertise, customer service, and lifetime warranty coverage.
+
+2. **Olshan Foundation Repair**
+   * **Reputation &amp; Highlights:** Operating for over 90 years, Olshan is one of the largest and most well-known names in foundation repair. They maintain an A+ rating with the Better Business Bureau ([bbb.org](https://www.bbb.org/us/tx/houston/profile/foundation-contractors/olshan-foundation-repair-co-of-houston-llc-0915-27124)) and have thousands of positive customer reviews. They offer patented Cable Lock ST Plus pilings, plumbing diagnostics, and drainage solutions.
+   * **Best For:** Comprehensive repair options, high brand trust, and long-term warranties.
+
+3. **Dawson Foundation Repair**
+   * **Reputation &amp; Highlights:** Dawson is widely praised in Houston for utilizing the **Bell Bottom Pier** method—a traditional poured-concrete piling approach engineered to handle tough Texas soils. They focus heavily on permanent, structural integrity rather than quick fixes.
+   * **Best For:** Homeowners looking specifically for bell-bottom concrete piers and heavy-duty structural stability.
+
+4. **Baird Foundation Repair**
+   * **Reputation &amp; Highlights:** Baird consistently earns near-perfect customer satisfaction ratings (4.9+ stars). They offer slab repair, pier and beam leveling, polyurethane foam injection (PolyLevel), and concrete lifting.
+   * **Best For:** Modern foundation leveling tech (like foam injection) combined with traditional structural support.
+
+### Highly Rated Regional &amp; Local Specialists
+
+* **Fix My Slab:** In business since 2008, Fix My Slab is widely recognized in the Greater Houston area for transparent estimates, slab leveling, and house leveling for raised foundations.
+* **Groundworks (formerly local partners):** Groundworks is a nationally backed provider offering engineer-designed repair plans, transferable warranties, and flexible financing options.
+* **Two Brothers Foundation Repair:** Maintains an A+ rating with the BBB with zero complaints filed in recent years ([bbb.org](https://www.bbb.org/us/tx/houston/profile/foundation-contractors/two-brothers-foundation-repair-llc-0915-90038446)), praised locally for personalized customer service and reliable estimates.
+
+---
+
+### Tips Before Hiring a Foundation Contractor in Houston
+
+1. **Get an Independent Engineering Report:** Before signing a repair contract, consider hiring an independent Licensed Structural Engineer (who does not sell repair services) to assess whether your home actually needs foundation work or if the issue can be fixed with drainage management.
+2. **Understand the Repair Method:** Houston companies generally offer **Pressed Concrete Pilings**, **Steel Pilings**, or **Bell Bottom Piers**. Ask each contractor why their specific method suits your soil type and home design.
+3. **Verify Warranty Details:** Ask what the warranty covers, whether it requires annual maintenance checks to stay valid, and how much it costs to transfer the warranty if you sell your home.</pre></details></div><div class='who'><b>Perplexity</b> A-Best Foundation Repair, Baird Foundation Repair, Dura Pier Foundation Repair, Houston Foundation Repair Pros<details><summary>Read the full answer</summary><pre class='ans2'>There is **no single universally “best”** foundation repair company in Houston; the strongest reputations in the search results belong to firms that appear repeatedly in independent ranked lists, especially **A-Best Foundation Repair**, **Baird Foundation Repair**, and **Dura Pier Foundation Repair**.[1][3][4][9][10]
+
+A practical short list from the results:
+
+- **A-Best Foundation Repair** — appears in multiple Houston-focused rankings and directories, including FoundationSelect, HomeGuide, Houzz, BBB, and local expert lists.[1][3][9][10][12]
+- **Baird Foundation Repair** — scored **#1** in Top Concrete Workers’ Houston ranking with a **4.9 Google rating** and **377 reviews**.[4]
+- **Dura Pier Foundation Repair** — also ranked near the top in that same Houston list with a **4.8 Google rating** and **329 reviews**.[4]
+- **Houston Foundation Repair Pros** — highlighted in one Houston expert list as a long-standing local provider, serving Houston since **1969**.[17]
+
+If you want the **best reputation by published rankings and review volume**, the strongest signals in these results point to **A-Best Foundation Repair** and **Baird Foundation Repair**.[1][4][9][12] If you want, I can also narrow this to the **best for slabs, pier-and-beam homes, warranty strength, or BBB standing**.</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated foundation repair companies in Houston, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Olshan Foundation Repair, Two Brothers Foundation Repair, Baird Foundation Repair, Allied Foundation Repair, Star Techn Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>When looking for top-rated foundation repair companies in Houston, several stand out due to their customer satisfaction, quality of work, and service offerings. Here are some of the top-rated companies:
+
+1. **Olshan Foundation Repair**: With a rating of 4.9 based on thousands of reviews, Olshan Foundation Repair is highly regarded for its professionalism and transparency. They offer a wide range of services, including concrete work, waterproofing, and grading, and are praised for their customer service and educational approach to foundation issues [mybesthouston.com](https://mybesthouston.com/foundation-repair/).
+
+2. **Two Brothers Foundation Repair**: This company boasts a perfect 5.0 rating from 191 reviews. Customers appreciate their reasonable pricing, commitment to avoiding unnecessary work, and the quality of their repairs. They are known for their transparency and excellent communication throughout the repair process [mybesthouston.com](https://mybesthouston.com/foundation-repair/).
+
+3. **Baird Foundation Repair**: Also rated 4.9, Baird Foundation Repair is noted for its punctual service and transparent pricing. They offer services like grading, waterproofing, and mold remediation, and are commended for their customer service and educational efforts [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+4. **Allied Foundation Repair**: With a 5.0 rating from 1,383 verified reviews, Allied Foundation Repair is a family-owned business with a long history in the Houston area. They are known for their extensive experience, having repaired over 75,000 homes, and offer a lifetime limited transferable warranty on their work [crackedslab.com](https://www.crackedslab.com/reviews/).
+
+5. **Star Techn Foundation Repair**: This company also holds a perfect 5.0 rating and is recognized for its professionalism and high-quality work. Customers appreciate their efficient service and excellent customer care [mybesthouston.com](https://mybesthouston.com/foundation-repair/).
+
+These companies are distinguished by their high customer satisfaction ratings, comprehensive service offerings, and commitment to quality and transparency in their operations.</pre></details></div><div class='who'><b>Gemini</b> Olshan Foundation Repair, Dura Pier Foundation Repair, Baird Foundation Repair, Allied Foundation Repair, Groundworks Foundation Repair Houston, Leon Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>Here are the top-rated foundation repair companies in Houston, known for their strong local reputations, customer reviews, and expertise in managing Greater Houston’s expansive clay soils:
+
+---
+
+### **1. Olshan Foundation Repair**
+* **Rating:** 4.9 ★ (3,700+ Google reviews) [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Location:** 5902 W 34th St, Houston [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Why They&#x27;re Top-Rated:**
+  * **Decades of Experience:** One of the most recognized names in Texas foundation repair, offering services tailored to local soil movement.
+  * **Comprehensive Services:** Offers slab repair, pier-and-beam repair, drainage solutions, and crawl space encapsulation [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+  * **Transparent Process:** Known for clear warranties, detailed inspections, and upfront pricing [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+---
+
+### **2. Dura Pier Foundation Repair**
+* **Rating:** 4.8–4.9 ★ (330+ reviews) [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston), [crunkonlife.com](https://crunkonlife.com/local/the-11-best-houston-foundation-contractors-in-2026-expert-picks/)
+* **Location:** 13016 Player St, Houston [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Why They&#x27;re Top-Rated:**
+  * **Family-Owned &amp; Local History:** Operating for over 45 years in Houston, with deep experience in local soil types [crunkonlife.com](https://crunkonlife.com/local/the-11-best-houston-foundation-contractors-in-2026-expert-picks/).
+  * **Custom Engineered Systems:** Uses proprietary pier systems designed specifically for Texas clay.
+  * **Customer Care:** Highly praised for meticulous post-job site cleanup, honest assessments, and lifetime transferable warranties [crunkonlife.com](https://crunkonlife.com/local/the-11-best-houston-foundation-contractors-in-2026-expert-picks/).
+
+---
+
+### **3. Baird Foundation Repair**
+* **Rating:** 4.9 ★ (380+ reviews) [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Location:** 13000 Emmett Rd, Houston [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Why They&#x27;re Top-Rated:**
+  * **Modern Stabilization Tech:** Specializes in advanced helical piers, push piers, and PolyLevel concrete leveling.
+  * **Punctuality &amp; Communication:** Frequently noted in customer reviews for on-time service and clear customer education throughout the repair process [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+
+---
+
+### **4. Allied Foundation Repair**
+* **Rating:** 4.8 ★ (900+ reviews) [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Location:** Serving Greater Houston (Deer Park base) [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Why They&#x27;re Top-Rated:**
+  * **High Volume of Positive Feedback:** Hundreds of reviews praising their efficiency and crew professionalism [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston).
+  * **Transferable Warranties:** Offers transferable warranties on slab and pier-and-beam repairs, which adds peace of mind for home buyers and sellers.
+
+---
+
+### **5. Groundworks Foundation Repair Houston**
+* **Rating:** 4.9 ★ (580+ reviews) [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Location:** 7738 Wright Rd, Houston [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Why They&#x27;re Top-Rated:**
+  * **All-in-One Solutions:** Handles everything from structural foundation repair to waterproofing, crawl space encapsulation, and sump pump installation [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/).
+  * **Backed by a National Network:** Combines local engineering expertise with the backing and resources of a large national brand.
+
+---
+
+### **6. Leon Foundation Repair**
+* **Rating:** 4.7 ★ (240+ reviews) [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Location:** 6124 Spindle Dr, Houston [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston)
+* **Why They&#x27;re Top-Rated:**
+  * **Personalized Crew Leadership:** Homeowners consistently highlight hands-on supervisors who walk them through every step of the lifting and digging process [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+  * **Competitive Pricing:** Frequently recommended for delivering high-quality slab work at fair, transparent rates.
+
+---
+
+### **Tips for Choosing a Foundation Repair Contractor in Houston:**
+
+1. **Hire an Independent Structural Engineer First:** Texas does not require a statewide contractor license for foundation repair [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston). Getting an unbiased engineer&#x27;s report *before* hiring a contractor ensures you only pay for repairs that are actually needed [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston).
+2. **Verify Insurance Coverage:** Ensure the contractor carries General Liability and Workers&#x27; Compensation insurance [homeownerhenry.com](https://homeownerhenry.com/foundation/texas/houston).
+3. **Ask About Warranty Transferability:** Confirm whether the lifetime warranty stays with the home if you sell it and what fees (</pre></details></div><div class='who'><b>Perplexity</b> Two Brothers Foundation Repair, Baird Foundation Repair, LCLevel Check Foundation Repair, Dura Pier Foundation Repair, Valued Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>A few **top-rated foundation repair companies in Houston** show up repeatedly across recent ranking pages: **Two Brothers Foundation Repair**, **Baird Foundation Repair**, **LCLevel Check Foundation Repair**, **Dura Pier Foundation Repair**, and **Valued Foundation Repair**.[4][5][1][17]
+
+- **Two Brothers Foundation Repair** — appears at or near the top in multiple Houston rankings, including a 2026 research report that gave it a **94/100** top score, and other lists that highlight its strong customer satisfaction and long service history.[17][11][4]
+- **Baird Foundation Repair** — ranked **#1** on one Houston list with a **4.9 Google rating** and the strongest overall score in that comparison, supported by published warranty terms.[5]
+- **LCLevel Check Foundation Repair** — placed **#2** on the same Houston ranking, with a **4.9 Google rating** and strong warranty coverage.[5]
+- **Dura Pier Foundation Repair** — ranked highly in the same list, with a **4.8 Google rating** and published warranty terms.[5]
+- **Valued Foundation Repair** — listed by a Houston-specific directory as one of the city’s top-rated contractors based on aggregated Google and Yelp data.[1]
+
+Why these firms stand out, based on the sources:
+- **High review scores:** Several of the top-ranked companies have strong Google ratings, especially Baird and LCLevel Check.[5]
+- **Independent or methodology-based rankings:** Some lists score companies using review data, years in business, and warranty information rather than paid placement.[5][12]
+- **Repeat appearances across different directories:** Companies like Two Brothers, Baird, and Dura Pier appear in multiple Houston-focused rankings, which is a useful signal of consistent visibility and reputation.[4][5][11][17]
+
+If you want, I can next narrow this to:
+- **best for slabs**
+- **best for pier-and-beam homes**
+- **best by neighborhood in Houston**
+- **best options by budget vs. warranty**</pre></details></div></details></div></section>
+
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for foundation repair companies in Houston and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for Tomas Foundation Repair and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>
