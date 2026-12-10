@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Joe Castro Plumbing AI Audit</title>
+<meta name="description" content="How Joe Castro Plumbing shows up when people ask AI assistants for plumbers in Spring.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for Joe Castro Plumbing &middot; Spring</span><h1>Joe Castro Plumbing</h1><p class="sub">plumbers &middot; AI search results</p><p class="verdict">Joe Castro Plumbing was recommended by 2 of 3 AI assistants we asked for plumbers in Spring, in 5 of 15 answers.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>2 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>15</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for plumbers in Spring, these are the names that come up.</p><div class='rk'><div><b>KT Plumbing of Spring</b><div class='ct'>named in 11 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>GEI Plumbing Services of Spring</b><div class='ct'>named in 10 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>New Gen Plumbing LLC</b><div class='ct'>named in 10 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Team Enoch: Electric, Plumbing, Air, Roofing</b><div class='ct'>named in 8 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Milton Frank Plumbing &amp; Cooling</b><div class='ct'>named in 7 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Fast Track Plumbing LLC</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Roto-Rooter Plumbing &amp; Water Cleanup</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>JD Precision Plumbing &amp; Air</b><div class='ct'>named in 4 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk me'><div><b>Joe Castro Plumbing</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Recommended you</b> in 1 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Recommended you</b> in 4 of 5 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best plumbers in Spring?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: <b>named you</b></p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> New Gen Plumbing LLC, KT Plumbing of Spring, GEI Plumbing Services of Spring, Team Enoch: Electric, Plumbing, Air, Roofing, Fast Track Plumbing LLC<details><summary>Read the full answer</summary><pre class='ans2'>If you&#x27;re looking for top-rated plumbers in Spring, Texas, here are some of the best options:
+
+1. **New Gen Plumbing LLC** - Located at 702 Spring Cypress Rd Ste C, Spring, this company is highly rated with a 4.9-star rating from 112 reviews. They offer a wide range of plumbing services and are known for their fast and honest service. They operate Monday through Saturday from 7 AM to 11 PM and are closed on Sundays. More details can be found on their [website](https://www.newgenplumbing.net/).
+
+2. **KT Plumbing of Spring** - This veteran and family-owned business is located at 22806 Highland Bluff Ln, Spring, and also boasts a 4.9-star rating from 60 reviews. They are praised for their great communication, prices, and plumbing expertise. They are open Monday through Saturday with varying hours and closed on Sundays. Visit their [website](https://www.ktplumbingspring.com/) for more information.
+
+3. **GEI Plumbing Services of Spring** - With a 4.8-star rating from 175 reviews, GEI Plumbing is located at 2814 Spring Dusk Ln, Houston. They offer 24-hour service Monday through Friday and on Sundays, but are closed on Saturdays. More information is available on their [website](https://www.geiplumbingservices.com/service/plumber-in-spring-tx/).
+
+4. **Team Enoch: Electric, Plumbing, Air, Roofing** - This company is not only a plumbing service but also offers HVAC and roofing services. They are located at 27323 W Hardy Rd Ste 405, Spring, and have a 4.9-star rating from 416 reviews. They are open 24/7. 
+
+5. **Fast Track Plumbing LLC** - Located at 22820 Interstate 45 N Ste 3A, Houston, this company has a 4.9-star rating from 253 reviews. They are open Monday through Saturday with varying hours and closed on Sundays. More details can be found on their [website](https://fasttrackplumbingllc.com/).
+
+These companies are well-regarded for their quality service and customer satisfaction in the Spring area.</pre></details></div><div class='who'><b>Gemini</b> New Gen Plumbing LLC, KT Plumbing of Spring, Fast Track Plumbing LLC, GEI Plumbing Services of Spring, Team Enoch (Plumbing &amp; HVAC), Roto-Rooter (Spring Branch), Blackmon Plumbing<details><summary>Read the full answer</summary><pre class='ans2'>Here are several of the top-rated plumbers serving the **Spring, Texas** area, known for strong customer reviews, upfront pricing, and reliable service:
+
+---
+
+### 1. New Gen Plumbing LLC
+* **Rating:** 4.9/5 stars
+* **Location:** 702 Spring Cypress Rd Ste C, Spring, TX
+* **Phone:** (409) 245-7007
+* **Highlights:** Local, licensed master plumbing team (RMPL-47418) [newgenplumbing.net](https://www.newgenplumbing.net/). They handle tank/tankless water heaters, drain clearing, toilet/faucet repairs, and camera inspections [newgenplumbing.net](https://www.newgenplumbing.net/). Known for clear upfront price estimates and 2-hour arrival windows [newgenplumbing.net](https://www.newgenplumbing.net/).
+
+### 2. KT Plumbing of Spring
+* **Rating:** 4.9/5 stars
+* **Location:** 22806 Highland Bluff Ln, Spring, TX
+* **Phone:** (281) 719-8237
+* **Highlights:** Veteran and family-owned business operating since 2021 [ktplumbingspring.com](https://www.ktplumbingspring.com/). Highly praised for customer service, clear communication, leak repairs, drain cleanouts, and water heater installs [ktplumbingspring.com](https://www.ktplumbingspring.com/).
+
+### 3. Fast Track Plumbing LLC
+* **Rating:** 4.9/5 stars
+* **Location:** 22820 Interstate 45 N Ste 3A, Houston/Spring, TX
+* **Phone:** (832) 712-9278
+* **Highlights:** Excellent local reputation with over 250 positive reviews for fast response times, professional work quality, and handling residential plumbing fixes.
+
+### 4. GEI Plumbing Services of Spring
+* **Rating:** 4.8/5 stars
+* **Location:** 2814 Spring Dusk Ln, Houston/Spring, TX
+* **Phone:** (832) 536-6165
+* **Highlights:** Offers 24-hour service on most days for urgent plumbing issues, drain cleanouts, and pipe repairs.
+
+### 5. Team Enoch (Plumbing &amp; HVAC)
+* **Rating:** 4.9/5 stars
+* **Location:** 27323 W Hardy Rd Ste 405, Spring, TX
+* **Phone:** (713) 424-7810
+* **Highlights:** A multi-trade company with hundreds of positive reviews. They handle major residential plumbing installations, water heaters, and whole-home repiping alongside HVAC services.
+
+---
+
+### 🚨 Emergency &amp; 24/7 National Options
+* **Roto-Rooter (Spring Branch):** Call **(281) 444-8529** [rotorooter.com](https://www.rotorooter.com/springtx/). Available 24/7/365 for major emergency backups, water damage, or immediate drain cleaning [rotorooter.com](https://www.rotorooter.com/springtx/).
+* **Blackmon Plumbing:** Call **(281) 427-8325** [blackmonplumbing.com](https://www.blackmonplumbing.com/locations/spring/). A family-owned regional service offering 24/7 emergency calls, water softeners, and gas line repairs throughout Spring neighborhoods [blackmonplumbing.com](https://www.blackmonplumbing.com/locations/spring/).
+
+---
+
+### Tips Before Hiring
+1. **Verify Licensing:** Make sure your plumber holds an active Responsible Master Plumber License (RMPL) regulated by the **Texas Board of Plumbing Examiners** [newgenplumbing.net](https://www.newgenplumbing.net/), [rotorooter.com](https://www.rotorooter.com/springtx/).
+2. **Emergency vs. Standard Service:** If it isn&#x27;t an active leak or sewer backup, booking during normal weekday business hours will save you extra emergency service dispatch fees.</pre></details></div><div class='who'><b>Perplexity</b> Milton Frank Plumbing &amp; Cooling, Roto-Rooter Plumbing &amp; Water Cleanup, Joe Castro Plumbing, Village Plumbing &amp; Air, JD Precision Plumbing Services<details><summary>Read the full answer</summary><pre class='ans2'>If you want the **best plumbers in Spring, TX**, the most consistently surfaced names across local-ranking lists are **Milton Frank Plumbing &amp; Cooling**, **Roto-Rooter Plumbing &amp; Water Cleanup**, **Joe Castro Plumbing**, **Village Plumbing &amp; Air**, and **JD Precision Plumbing Services**.[1][3][4][7][11]
+
+A few quick notes on why these stand out:
+- **Milton Frank Plumbing &amp; Cooling** appears near the top on multiple Spring-specific lists and is also listed by Roto-Rooter’s Spring page as a recommended local option.[1][4][7][10]
+- **Roto-Rooter Plumbing &amp; Water Cleanup** shows up in local directory results and has a BBB listing in Spring with an **A+** rating.[11][16][19]
+- **Joe Castro Plumbing** is included in multiple Spring-area “best plumbers” roundups from Today’s Homeowner.[7][8][9]
+- **Village Plumbing &amp; Air** appears on several Spring-area ranking lists.[5][7]
+- **JD Precision Plumbing Services** is ranked highly in at least one local directory and is included in Spring-area top lists.[4][5]
+
+If you want, I can also narrow this down by what matters most—**best overall, best for emergency plumbing, best for water heaters, or best budget option**.</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable plumbers in Spring?</h3><p>ChatGPT: not named &middot; Gemini: <b>named you</b> &middot; Perplexity: <b>named you</b></p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> KT Plumbing of Spring, New Gen Plumbing LLC, GEI Plumbing Services of Spring, Team Enoch: Electric, Plumbing, Air, Roofing, Bacon Plumbing Heating Air Electric, Roto-Rooter<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! Here are some reliable plumbers in Spring, Texas, based on their ratings and services:
+
+1. **KT Plumbing of Spring**: Located at 22806 Highland Bluff Ln, this plumber is highly rated with a 4.9-star rating from 60 reviews. They offer services Monday through Saturday and are closed on Sundays. You can find more information on their [website](http://www.ktplumbingspring.com/).
+
+2. **New Gen Plumbing LLC**: Situated at 702 Spring Cypress Rd Ste C, they also have a 4.9-star rating from 112 reviews. They are open Monday to Saturday from 7 AM to 11 PM. More details can be found on their [website](https://www.newgenplumbing.net/).
+
+3. **GEI Plumbing Services of Spring**: This plumber is located at 2814 Spring Dusk Ln, Houston, and has a 4.8-star rating from 175 reviews. They offer 24-hour service from Monday to Friday and on Sundays. Visit their [website](https://www.geiplumbingservices.com/service/plumber-in-spring-tx/) for more information.
+
+4. **Team Enoch: Electric, Plumbing, Air, Roofing**: With a 4.9-star rating from 416 reviews, they provide a wide range of services and are open 24/7. They are located at 27323 W Hardy Rd Ste 405.
+
+5. **Bacon Plumbing Heating Air Electric**: They have a 4.9-star rating from 335 reviews and offer a variety of services including plumbing, HVAC, and electrical work. They are known for their professionalism and customer-first service. More details can be found on their [website](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric).
+
+6. **Roto-Rooter**: Known for their 24/7 emergency plumbing services, Roto-Rooter is a trusted name with a 4.9-star rating. They provide a wide range of plumbing and drain cleaning services. More information is available on their [website](https://www.rotorooter.com/springtx/).
+
+These options should provide you with a good starting point for finding a reliable plumber in Spring, TX.</pre></details></div><div class='who'><b>Gemini</b> New Gen Plumbing LLC, Joe Castro Plumbing, KT Plumbing of Spring, Molberg Plumbing, Team Enoch, GEI Plumbing Services of Spring, Roto-Rooter (Spring / North Harris &amp; Montgomery County)<details><summary>Read the full answer</summary><pre class='ans2'>Several highly rated and reliable plumbing services operate in and around **Spring, Texas**, ranging from locally owned businesses to 24/7 emergency contractors:
+
+---
+
+### **1. Highly Rated Local Independent Plumbers**
+
+* **New Gen Plumbing LLC**
+  * **Rating:** 4.9 ★ (100+ reviews) [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric)
+  * **Highlights:** Highly praised for prompt service, competitive pricing, and clear communication. 
+  * **Hours:** Monday–Saturday, 7:00 AM – 11:00 PM
+  * **Phone:** (409) 245-7007
+
+* **Joe Castro Plumbing**
+  * **Rating:** 5.0 ★ (400+ reviews) [myjoeplumber.com](https://myjoeplumber.com/)
+  * **Highlights:** Over 40 years of combined experience serving Spring, The Woodlands, and North Houston. Known for clean, dependable work on drains, sewers, and general plumbing repairs.
+  * **Hours:** Service hours Mon–Fri 8 AM–5 PM, Sat 8 AM–12 PM (24/7 phone response)
+  * **Phone:** (832) 515-4250
+
+* **KT Plumbing of Spring**
+  * **Rating:** 4.9 ★ (60+ reviews) [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric)
+  * **Highlights:** Great option for local, straightforward residential plumbing repairs, leak fixes, and routine maintenance.
+  * **Hours:** Monday–Thursday 7 AM–6 PM, Friday 7 AM–5 PM, Saturday 8 AM–4 PM
+  * **Phone:** (281) 719-8237
+
+* **Molberg Plumbing**
+  * **Rating:** 4.9 ★ (600+ reviews in North Houston) [molbergplumbing.com](https://www.molbergplumbing.com/areas-served/spring-tx/plumbing/)
+  * **Highlights:** Texas Master Plumber licensed (M42278), BBB A+ rated. Specializes in drain cleaning, sewer repair, tankless water heater installations, and leak detection for both older homes and new developments.
+
+---
+
+### **2. Multi-Service &amp; Emergency Contractors (Plumbing, HVAC, Electrical)**
+
+* **Team Enoch**
+  * **Rating:** 4.9 ★ (400+ reviews) [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric)
+  * **Highlights:** Excellent choice if you need full-home services (Plumbing, HVAC, Electrical, Roofing). Known for upfront transparent pricing without heavy sales pitches.
+  * **Hours:** Open 24/7
+  * **Location:** 27323 W Hardy Rd Ste 405, Spring
+
+* **GEI Plumbing Services of Spring**
+  * **Rating:** 4.8 ★ (170+ reviews) [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric)
+  * **Highlights:** Solid local option offering round-the-clock emergency assistance during weekdays and Sundays.
+  * **Hours:** 24 hours (Mon–Fri &amp; Sun)
+  * **Phone:** (832) 536-6165
+
+* **Roto-Rooter (Spring / North Harris &amp; Montgomery County)**
+  * **Rating:** 4.9 ★ [rotorooter.com](https://www.rotorooter.com/springtx/)
+  * **Highlights:** A reliable, national brand with a dedicated local branch for urgent, late-night emergencies, sewer backups, and major water cleanup.
+  * **Hours:** Open 24/7, 365 days a year
+  * **Phone:** (281) 444-8529
+
+---
+
+### **Tips Before Hiring:**
+1. **Verify Licensing:** Ensure the plumber holds an active license with the **Texas Board of Plumbing Examiners (TSBPE)**.
+2. **Ask About Trip Fees:** Ask upfront if they charge a service call fee to evaluate the issue and whether that fee is applied toward the repair cost if you hire them.
+3. **Get Quotes:** For larger projects (e.g., water heater replacements or sewer line repiping), request written quotes from 2–3 different contractors.</pre></details></div><div class='who'><b>Perplexity</b> Joe Castro Plumbing, Milton Frank Plumbing &amp; Cooling, Always Plumbing &amp; Drains, Top Notch Plumbing, MET Plumbing LLC, Roto-Rooter Spring<details><summary>Read the full answer</summary><pre class='ans2'>Yes — based on the results, these are **well-reviewed, locally relevant plumbers in Spring** that appear repeatedly across directories and business pages:
+
+- **Joe Castro Plumbing** — listed by multiple directories and has a strong review profile; one source says it is **5-star rated on Google with over 400 reviews**.[7][8][20]
+- **Milton Frank Plumbing &amp; Cooling** — appears on several Spring plumber lists and is identified as a top local option in directory-style rankings.[1][6][7]
+- **Always Plumbing &amp; Drains** — says it is **licensed, bonded, and insured** in Spring and advertises **340+ 5-star reviews**.[13]
+- **Top Notch Plumbing** — states it is **fully licensed in Texas**, insured, and offers a **1-year workmanship warranty**.[15]
+- **MET Plumbing LLC** — says it has **32+ years of experience** and provides licensed plumbing services in Spring.[18]
+- **Roto-Rooter Spring** — provides **24-hour emergency plumbing** and states its local service is regulated by the Texas Board of Plumbing Examiners.[9]
+
+A few practical notes before hiring:
+- Texas plumbers should be **licensed**; one directory specifically recommends verifying the license number with the Texas State Board of Plumbing Examiners.[5][7]
+- For reliability, I’d prioritize companies that clearly show **license, insurance, review volume, and local Spring service area**.[13][15][18]
+
+If you want, I can also narrow this to:
+- **best for emergencies**
+- **best for water heaters**
+- **best budget options**
+- **highest-rated by reviews only**</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of plumbers in Spring that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: <b>named you</b></p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> KT Plumbing of Spring, New Gen Plumbing LLC, GEI Plumbing Services of Spring, Team Enoch: Electric, Plumbing, Air, Roofing, Roto-Rooter Plumbing &amp; Water Cleanup<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of plumbers in Spring, Texas, that you might consider:
+
+1. **KT Plumbing of Spring**  
+   - Address: 22806 Highland Bluff Ln, Spring, TX 77373  
+   - Rating: 4.9 stars (60 ratings)  
+   - [Website](http://www.ktplumbingspring.com/)
+
+2. **New Gen Plumbing LLC**  
+   - Address: 702 Spring Cypress Rd Ste C, Spring, TX 77373  
+   - Rating: 4.9 stars (112 ratings)  
+   - [Website](https://www.newgenplumbing.net/)
+
+3. **GEI Plumbing Services of Spring**  
+   - Address: 2814 Spring Dusk Ln, Houston, TX 77373  
+   - Rating: 4.8 stars (175 ratings)  
+   - [Website](https://www.geiplumbingservices.com/service/plumber-in-spring-tx/)
+
+4. **Team Enoch: Electric, Plumbing, Air, Roofing**  
+   - Address: 27323 W Hardy Rd Ste 405, Spring, TX 77373  
+   - Rating: 4.9 stars (416 ratings)  
+   - [Website](https://teamenoch.com/houston/)
+
+5. **Roto-Rooter Plumbing &amp; Water Cleanup**  
+   - Address: 24800 Interstate 45, #105, Spring, TX 77386  
+   - Rating: 4.9 stars  
+   - [Website](https://www.rotorooter.com/springtx/)
+
+These plumbers have high ratings and are well-reviewed, making them reliable choices for plumbing services in the Spring area.</pre></details></div><div class='who'><b>Gemini</b> Milton Frank Plumbing &amp; Cooling, Bear&#x27;s Plumbing &amp; Water Heater Repair, New Gen Plumbing LLC, Bacon Plumbing Heating Air Electric, GEI Plumbing Services of Spring<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of highly rated plumbing companies serving the Spring, Texas area to consider for your repair or installation needs:
+
+### **1. Milton Frank Plumbing &amp; Cooling**
+* **Specialty:** Full-service residential plumbing, water heaters, drain cleaning, and HVAC.
+* **Overview:** A well-established, local option with a strong reputation in the Spring community for reliability, transparent pricing, and extensive experience [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/).
+* **Contact:** (281) 645-5905 | 17304 Stuebner Airline Rd, Spring, TX [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric)
+
+### **2. Bear&#x27;s Plumbing &amp; Water Heater Repair**
+* **Specialty:** Water heater repair/replacement, kitchen remodels, gas lines, and general plumbing.
+* **Overview:** Highly rated by local homeowners for quick response times, friendly customer service, and specialized water heater expertise [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/).
+* **Contact:** (281) 941-6194 | 18903 Tomato St, Spring, TX [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/)
+
+### **3. New Gen Plumbing LLC**
+* **Specialty:** General plumbing, emergency repairs, and maintenance.
+* **Overview:** Offers extended daily hours (open until 11 PM Monday–Saturday), making them a great option if you need convenient scheduling after standard work hours [exa.ai](https://exa.ai/library/places?ids=lvhmdhs8jtb%2Cp0g0w053jqs%2Ccpj8vht90j1%2Cnz89hyb20x5%2Cv76sb5r88jg%2Czp0mkzh1pjr%2Cg179352swq0%2Cn7cjqbmsglv%2Ctyprdlzv9pv%2Cmhhdppt9kft).
+* **Contact:** (409) 245-7007 | 702 Spring Cypress Rd Ste C, Spring, TX [exa.ai](https://exa.ai/library/places?ids=lvhmdhs8jtb%2Cp0g0w053jqs%2Ccpj8vht90j1%2Cnz89hyb20x5%2Cv76sb5r88jg%2Czp0mkzh1pjr%2Cg179352swq0%2Cn7cjqbmsglv%2Ctyprdlzv9pv%2Cmhhdppt9kft)
+
+### **4. Bacon Plumbing Heating Air Electric**
+* **Specialty:** Comprehensive plumbing, HVAC, electrical, and same-day/24/7 emergency service [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric).
+* **Overview:** A versatile multi-trade company ideal if you have larger home service projects or urgent repairs that need same-day attention [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric).
+* **Contact:** (346) 559-3113 | 4033 Kreinhop Rd Suite 100, Spring, TX [chamberofcommerce.com](https://www.chamberofcommerce.com/business-directory/texas/spring/plumber/2034100018-bacon-plumbing-heating-air-electric)
+
+### **5. GEI Plumbing Services of Spring**
+* **Specialty:** 24-hour emergency plumbing services and general residential repairs [exa.ai](https://exa.ai/library/places?ids=lvhmdhs8jtb%2Cp0g0w053jqs%2Ccpj8vht90j1%2Cnz89hyb20x5%2Cv76sb5r88jg%2Czp0mkzh1pjr%2Cg179352swq0%2Cn7cjqbmsglv%2Ctyprdlzv9pv%2Cmhhdppt9kft).
+* **Overview:** A solid choice for unexpected plumbing emergencies during off-hours, operating 24 hours on weekdays and Sundays [exa.ai](https://exa.ai/library/places?ids=lvhmdhs8jtb%2Cp0g0w053jqs%2Ccpj8vht90j1%2Cnz89hyb20x5%2Cv76sb5r88jg%2Czp0mkzh1pjr%2Cg179352swq0%2Cn7cjqbmsglv%2Ctyprdlzv9pv%2Cmhhdppt9kft).
+* **Contact:** (832) 536-6165 | Spring, TX [exa.ai](https://exa.ai/library/places?ids=lvhmdhs8jtb%2Cp0g0w053jqs%2Ccpj8vht90j1%2Cnz89hyb20x5%2Cv76sb5r88jg%2Czp0mkzh1pjr%2Cg179352swq0%2Cn7cjqbmsglv%2Ctyprdlzv9pv%2Cmhhdppt9kft)
+
+***
+
+**Tips before booking:**
+* **Verify Licensing:** Ensure the plumbing contractor holds a valid Responsible Master Plumber (RMP) license via the Texas State Board of Plumbing Examiners (TSBPE).
+* **Ask About Trip Fees:** Ask up front if they charge a fee just to come out and assess the issue, and whether that fee applies toward the cost of the repair.</pre></details></div><div class='who'><b>Perplexity</b> Milton Frank Plumbing &amp; Cooling, Roto-Rooter Plumbing &amp; Water Cleanup, Grand Oaks Plumbing &amp; Drain, Daniels Plumbing, KT Plumbing of Spring, GEI Plumbing Services of Spring, Joe Castro Plumbing<details><summary>Read the full answer</summary><pre class='ans2'>Here’s a short list of **Spring plumbers** worth considering, based on the directory results and local business listings:
+
+- **Milton Frank Plumbing &amp; Cooling** — appears in multiple Spring-area lists and has a Spring address listed.[1][4][8]
+- **Roto-Rooter Plumbing &amp; Water Cleanup** — listed by BBB and offers same-day/emergency service in Spring.[11][6][19]
+- **Grand Oaks Plumbing &amp; Drain** — BBB-listed with an **A+** rating and a Spring address.[11][13]
+- **Daniels Plumbing** — local Spring service with over 25 years of experience according to its site.[16][12]
+- **KT Plumbing of Spring** — Spring-based plumber with a dedicated local site and phone number.[17]
+- **GEI Plumbing Services of Spring** — included in local Spring plumber directories.[1][12]
+- **Joe Castro Plumbing** — highlighted in a Spring “best plumbers” roundup with a Spring address and phone number.[8]
+
+If you want, I can also narrow this to:
+- **best rated**
+- **emergency plumbers**
+- **plumbers closest to your ZIP code**
+- **licensed/BBB-listed options only**</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which plumbers in Spring have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: <b>named you</b></p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> New Gen Plumbing LLC, KT Plumbing of Spring, Fast Track Plumbing LLC, Team Enoch: Electric, Plumbing, Air, Roofing, JD Precision Plumbing &amp; Air<details><summary>Read the full answer</summary><pre class='ans2'>In Spring, Texas, several plumbing services have garnered excellent reputations based on customer reviews and ratings:
+
+1. **New Gen Plumbing LLC** - Located at 702 Spring Cypress Rd Ste c, Spring, this company is highly rated with a 4.9-star rating from 112 reviews. Customers appreciate their fast, honest service and the transparency in pricing before work begins ([newgenplumbing.net](https://www.newgenplumbing.net/)).
+
+2. **KT Plumbing of Spring** - This plumber, situated at 22806 Highland Bluff Ln, Spring, also holds a 4.9-star rating from 60 reviews. Customers commend their friendly, professional, and efficient service, with many recommending them for various plumbing needs ([birdeye.com](https://reviews.birdeye.com/kt-plumbing-of-spring-167496505528622)).
+
+3. **Fast Track Plumbing LLC** - With a location at 22820 Interstate 45 N Ste 3A, Houston, this company is rated 4.9 stars from 253 reviews. They are praised for their great service, accommodating nature, and ability to handle complex plumbing setups ([birdeye.com](https://reviews.birdeye.com/fast-track-plumbing-llc-167038314499022)).
+
+4. **Team Enoch: Electric, Plumbing, Air, Roofing** - Although primarily a contractor for multiple services, they have a strong reputation in plumbing with a 4.9-star rating from 416 reviews. They are known for their 24-hour availability and comprehensive service offerings ([exa.ai](https://exa.ai/library/places?ids=p0g0w053jqs%2Clvhmdhs8jtb%2Ccpj8vht90j1%2Cv76sb5r88jg%2C3dt8x91tgzf%2Cnz89hyb20x5%2Cn7cjqbmsglv%2Cg179352swq0%2Ctyprdlzv9pv%2Czp0mkzh1pjr)).
+
+5. **JD Precision Plumbing &amp; Air** - This company has a strong reputation with a 4.8-star rating based on 2053 reviews. Customers appreciate their professionalism, prompt service, and effective problem-solving skills ([jdprecisionplumbing.com](https://www.jdprecisionplumbing.com/spring/reviews/)).
+
+These companies are noted for their high customer satisfaction, professionalism, and reliable service, making them some of the best-reputed plumbers in the Spring area.</pre></details></div><div class='who'><b>Gemini</b> New Gen Plumbing LLC, Fast Track Plumbing LLC, KT Plumbing of Spring, GEI Plumbing Services of Spring, Milton Frank Plumbing &amp; Cooling, JD Precision Plumbing &amp; Air, Team Enoch<details><summary>Read the full answer</summary><pre class='ans2'>Several plumbing companies serving **Spring, Texas**, stand out for their exceptional reputations, high customer ratings, and strong local presence:
+
+### Top-Rated Local Plumbing Specialists
+* **New Gen Plumbing LLC** ([newgenplumbing.net](https://www.newgenplumbing.net/))  
+  * **Rating:** 4.9 / 5 stars  
+  * **Highlights:** Highly praised for responsiveness, quality craftsmanship, and quick turnaround times on residential plumbing repairs.
+* **Fast Track Plumbing LLC**  
+  * **Rating:** 4.9 / 5 stars  
+  * **Highlights:** Widely recommended for reliable diagnostic work, transparent pricing, and fast emergency response times.
+* **KT Plumbing of Spring** ([ktplumbingspring.com](http://www.ktplumbingspring.com/))  
+  * **Rating:** 4.9 / 5 stars  
+  * **Highlights:** A trusted local choice known for friendly service, honest assessments, and thorough repairs.
+* **GEI Plumbing Services of Spring** ([geiplumbingservices.com](https://www.geiplumbingservices.com/service/plumber-in-spring-tx/))  
+  * **Rating:** 4.8 / 5 stars  
+  * **Highlights:** Offers 24-hour service for urgent plumbing issues, consistently receiving high marks for promptness and technical expertise.
+
+### Established, High-Volume Service Providers
+If you prefer larger, long-standing companies with thousands of positive customer reviews:
+
+* **Milton Frank Plumbing &amp; Cooling** ([miltonfrankplumbing.com](https://www.miltonfrankplumbing.com/))  
+  * **Rating:** ~4.8–4.9 / 5 stars (over 2,400+ reviews)  
+  * **Highlights:** Family-owned and operated in the Spring area since 1984. They hold an A+ rating with the BBB and an Angie&#x27;s List Super Service Award, widely recognized for fair pricing and dependable HVAC and plumbing services.
+* **JD Precision Plumbing &amp; Air** ([jdprecisionplumbing.com](https://www.jdprecisionplumbing.com/spring/reviews/))  
+  * **Rating:** 4.8 / 5 stars (over 2,000+ reviews)  
+  * **Highlights:** Known for professional, clean, and highly trained technicians who provide detailed upfront explanations before starting work.
+* **Team Enoch**  
+  * **Rating:** 4.9 / 5 stars  
+  * **Highlights:** A multi-trade provider (plumbing, electrical, HVAC) offering 24/7 availability and competitive, transparent pricing.
+
+### Tips for Choosing the Right Plumber in Spring:
+1. **Verify Licensing:** Ensure the plumber operates under a valid **Texas Master Plumber License** (which can be checked via the Texas State Board of Plumbing Examiners).
+2. **Upfront Pricing:** Look for contractors who offer clear, upfront quotes before starting work to avoid surprise fees.
+3. **Emergency Needs:** If dealing with an after-hours pipe burst or severe clog, companies like *GEI Plumbing* or *Team Enoch* offer round-the-clock availability.</pre></details></div><div class='who'><b>Perplexity</b> Milton Frank Plumbing &amp; Cooling, Joe Castro Plumbing, Spring Plumbing Co, Texas Quality Plumbing, Roto-Rooter Plumbing &amp; Water Cleanup<details><summary>Read the full answer</summary><pre class='ans2'>The **best-reputed plumbers in Spring** appear to be **Milton Frank Plumbing &amp; Cooling** and **Joe Castro Plumbing**, with **Spring Plumbing Co** also standing out in local roundup lists.[3][5][7]
+
+- **Milton Frank Plumbing &amp; Cooling** is repeatedly ranked near the top across multiple local “best plumbers” lists, including Expertise, BestProsInTown, PlumberFinderUSA, and Today&#x27;s Homeowner.[1][3][6][7]
+- **Joe Castro Plumbing** also shows up in several curated “best plumbers” lists from Today&#x27;s Homeowner across multiple nearby-city Spring-area guides, suggesting strong regional recognition.[9][10][11][12][14][16][17][19]
+- **Spring Plumbing Co** is highlighted as the “Editor’s Pick” in a Spring-area plumbing roundup and is described there as a premier local provider with licensed and insured technicians.[5]
+- **Texas Quality Plumbing** and **Roto-Rooter Plumbing &amp; Water Cleanup** also appear in reputation-oriented directories and local lists, though the evidence in the results is less consistent than for the top names above.[8][15][18][20]
+
+If you want, I can turn this into a short **top 5 plumbers in Spring** list with the strongest evidence for reputation and what each is best known for.</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated plumbers in Spring, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> New Gen Plumbing LLC, GEI Plumbing Services of Spring, KT Plumbing of Spring, Fast Track Plumbing LLC, Team Enoch: Electric, Plumbing, Air, Roofing, JD Precision Plumbing &amp; Air<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the top-rated plumbers in Spring, Texas, along with reasons for their high ratings:
+
+1. **New Gen Plumbing LLC**: This company is highly rated with a 4.9-star rating from 112 reviews. Customers appreciate their professionalism and the quality of service provided. They are open Monday through Saturday from 7 AM to 11 PM, which offers flexibility for scheduling [exa.ai](https://exa.ai/library/places?ids=p0g0w053jqs).
+
+2. **GEI Plumbing Services of Spring**: With a 4.8-star rating from 175 reviews, GEI Plumbing is praised for its knowledgeable and professional staff. Customers have highlighted their efficient service and clear communication. They offer 24-hour service on most days, which is beneficial for emergencies [birdeye.com](https://reviews.birdeye.com/gei-plumbing-services-of-spring-167042447488277).
+
+3. **KT Plumbing of Spring**: This plumber also holds a 4.9-star rating from 60 reviews. Customers commend their friendly and efficient service, as well as their ability to handle complex plumbing issues. They are known for their honesty and fair pricing [birdeye.com](https://reviews.birdeye.com/kt-plumbing-of-spring-167496505528622).
+
+4. **Fast Track Plumbing LLC**: With a 4.9-star rating from 253 reviews, Fast Track Plumbing is recognized for their prompt and reliable service. They are open Monday through Saturday, providing flexibility for customers needing weekend service [exa.ai](https://exa.ai/library/places?ids=p0g0w053jqs).
+
+5. **Team Enoch: Electric, Plumbing, Air, Roofing**: This company is not only a plumbing service but also offers HVAC and roofing services. They have a 4.9-star rating from 416 reviews, with customers appreciating their comprehensive service offerings and 24/7 availability [exa.ai](https://exa.ai/library/places?ids=p0g0w053jqs).
+
+6. **JD Precision Plumbing &amp; Air**: Although not listed in the initial top ten, JD Precision is highly rated with a 4.8-star rating from over 2000 reviews. Customers frequently mention their professionalism, prompt service, and thoroughness. They are noted for their excellent customer service and reliability, despite some comments on higher pricing [jdprecisionplumbing.com](https://www.jdprecisionplumbing.com/spring/reviews/).
+
+These companies are recognized for their high-quality service, professionalism, and customer satisfaction, making them top choices for plumbing needs in Spring, Texas.</pre></details></div><div class='who'><b>Gemini</b> Fast Track Plumbing LLC, KT Plumbing of Spring, New Gen Plumbing LLC, JD Precision Plumbing &amp; Air, Team Enoch (Electric, Plumbing, Air, Roofing), GEI Plumbing Services of Spring<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the top-rated plumbing companies servicing **Spring, TX**, along with details on why customers rate them so highly:
+
+---
+
+### **1. Fast Track Plumbing LLC**
+* **Rating:** 4.9 / 5 stars (200+ reviews)
+* **Location:** Spring / I-45 Corridor
+* **Why Top-Rated:** 
+  * **Same-Day &amp; Urgent Service:** Frequently praised for coming out on short notice for pressing issues like clogged drains or broken pipes.
+  * **Honest &amp; Family-Run:** Reviewers highlight their transparent pricing, accommodating service, and dedicated, hardworking technicians (such as David) who stay late to finish jobs cleanly.
+  * **Versatility:** Highly capable with residential water lines, PEX plumbing, drain clears, and filtration system hookups.
+
+---
+
+### **2. KT Plumbing of Spring**
+* **Rating:** 4.9 / 5 stars (60+ reviews)
+* **Location:** Spring, TX
+* **Why Top-Rated:** 
+  * **Personalized &quot;Mom-and-Pop&quot; Touch:** Customers love the reliable, family-run atmosphere, with Ken managing the hands-on plumbing and his wife running the office. 
+  * **Trustworthiness &amp; Value:** Highly rated by owners of older homes for diagnosing difficult plumbing issues accurately without overcharging or pushing unnecessary upsells.
+  * **Educational Approach:** Known for explaining the problem clearly and giving homeowners practical preventative tips.
+
+---
+
+### **3. New Gen Plumbing LLC**
+* **Rating:** 4.9 / 5 stars (110+ reviews)
+* **Location:** Spring Cypress Rd, Spring, TX
+* **Why Top-Rated:**
+  * **Flexible Hours:** Open Monday through Saturday until 11:00 PM, making them a go-to choice for after-hours and evening plumbing repairs.
+  * **High Customer Satisfaction:** Consistently praised for punctual arrival, fair upfront quotes, and efficient workmanship.
+
+---
+
+### **4. JD Precision Plumbing &amp; Air**
+* **Rating:** 4.8 / 5 stars (2,000+ reviews)
+* **Location:** Oak Ridge Dr, Spring, TX
+* **Why Top-Rated:**
+  * **Proven Track Record:** Holds thousands of positive reviews across the Greater Houston/Spring area.
+  * **Clean &amp; Professional:** Technicians wear shoe covers, protect household surfaces, and perform thorough cleanups after repairs.
+  * **Comprehensive Services:** Handles major installations (tankless water heaters, HVAC integration, main line replacements) alongside basic plumbing fixes. 
+  * *Note:* Some reviews mention their pricing can run higher than independent plumbers, but customers note the warranty and quality offset the cost.
+
+---
+
+### **5. Team Enoch (Electric, Plumbing, Air, Roofing)**
+* **Rating:** 4.9 / 5 stars (400+ reviews)
+* **Location:** W Hardy Rd, Spring, TX
+* **Why Top-Rated:**
+  * **24/7 Availability:** Offers round-the-clock emergency plumbing service 7 days a week.
+  * **Multi-Trade Expertise:** Convenient choice if your plumbing issue overlaps with HVAC or electrical systems (e.g., A/C condensate line clogs or electric water heater failures).
+  * **Strong Customer Care:** Known for polite communication, upfront quotes, and quick response times.
+
+---
+
+### **6. GEI Plumbing Services of Spring**
+* **Rating:** 4.8 / 5 stars (170+ reviews)
+* **Location:** Spring, TX
+* **Why Top-Rated:**
+  * **Great Communication:** Reviewers frequently compliment their text/phone updates regarding exact technician arrival windows.
+  * **Water Heater Specialists:** Particularly strong reviews for diagnosing water heater failures, leaks, and performing quick replacements.
+
+---
+
+### **Tips for Choosing the Right Plumber in Spring:**
+* **For Urgent/After-Hours Emergencies:** Look to *Team Enoch* or *New Gen Plumbing* for extended late-night/24-7 availability.
+* **For Small-to-Medium Repairs at Fair Rates:** *KT Plumbing* or *Fast Track Plumbing* offer strong personalized service with honest pricing.
+* **For Major Overhauls or Whole-Home Upgrades:** Established regional outfit *JD Precision Plumbing* has the scale and warranties for heavy-duty jobs.</pre></details></div><div class='who'><b>Perplexity</b> Milton Frank Plumbing &amp; Cooling, KT Plumbing of Spring, Bear’s Plumbing &amp; Water Heater Repair, Always Plumbing &amp; Drains, Roto-Rooter Spring, Blue Frog Plumbing &amp; Drain of Northwest Houston, Nick’s Plumbing &amp; Sewer Service<details><summary>Read the full answer</summary><pre class='ans2'>Here are some **top-rated plumbers in Spring, TX** based on the results provided, along with *why they stand out*:
+
+- **Milton Frank Plumbing &amp; Cooling** — Rated **4.8★ with 382 reviews** on BestProsInTown, and also highlighted by other ranking sites as a top Spring-area plumber; one directory says it has the highest PFUSA score in Spring, which suggests strong overall visibility and customer feedback.[2][7][8]
+- **KT Plumbing of Spring** — Listed among the top-rated plumbers in a Spring ranking with a **4.9★ rating**, making it one of the strongest-rated options in the local directory results.[1]
+- **Bear’s Plumbing &amp; Water Heater Repair** — Shows a **4.8★ rating with 283 reviews** on Birdeye, which is a solid sign of both customer satisfaction and review volume.[3]
+- **Always Plumbing &amp; Drains** — Presented as a **top-rated plumber** in Spring and noted as **licensed** with **50 years of combined experience** and a local presence in North Houston; that combination makes it stand out for credibility and established service history.[9][11][19]
+- **Roto-Rooter Spring** — Advertised with **4.9★ on Google** and described as offering **24-hour emergency plumbing**, drain cleaning, and a wide range of repairs, which makes it notable for availability and breadth of services.[12]
+- **Blue Frog Plumbing &amp; Drain of Northwest Houston** — Included in Angi’s Spring-area top plumbers list with a **4.54★ rating and 172 reviews**, suggesting strong demand and steady customer feedback.[4]
+- **Nick’s Plumbing &amp; Sewer Service** — Appears in multiple Spring-area “best plumbers” lists, and the Spring Plumbing Co roundup describes it as a well-established company known for **professional and reliable service** across residential and commercial work.[5][15]
+
+If you want, I can also narrow this to:
+- **best for emergencies**
+- **best for water heaters**
+- **best budget-friendly options**
+- **best overall based on reviews and volume**</pre></details></div></details></div></section>
+<section class='wrap sec'><span class='lbl'>Already working</span><ul class='wk'><li>Recommended by Gemini</li><li>Recommended by Perplexity</li></ul></section>
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for plumbers in Spring and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for Joe Castro Plumbing and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>

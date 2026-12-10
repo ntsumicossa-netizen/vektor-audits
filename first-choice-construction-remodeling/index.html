@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>First Choice Construction &amp; Remodeling AI Audit</title>
+<meta name="description" content="How First Choice Construction &amp; Remodeling shows up when people ask AI assistants for remodeling contractors in Pasadena.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for First Choice Construction &amp; Remodeling &middot; Pasadena</span><h1>First Choice Construction &amp; Remodeling</h1><p class="sub">remodeling contractors &middot; AI search results</p><p class="verdict">We asked 3 AI assistants for remodeling contractors in Pasadena 5 different ways, and none of them recommended First Choice Construction &amp; Remodeling.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>0 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>15</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for remodeling contractors in Pasadena, these are the names that come up.</p><div class='rk'><div><b>Kitchen By Design</b><div class='ct'>named in 8 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Romano Builders Inc</b><div class='ct'>named in 8 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Nott &amp; Associates</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>S N Design Remodeling Inc.</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Gold Standard Builders Inc.</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Green Works Construction &amp; Design</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Sierra Custom Kitchens</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Tulip Remodeling</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk me'><div><b>First Choice Construction &amp; Remodeling</b><div class='ct'>named in 0 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class=''>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best remodeling contractors in Pasadena?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Romano Builders Inc, PCI Builders, Nott &amp; Associates, Tipping Custom Homes, Green Works Construction &amp; Design, Cabinet City, S N Design Remodeling Inc.<details><summary>Read the full answer</summary><pre class='ans2'>When looking for the best remodeling contractors in Pasadena, several options stand out based on their reputation, services offered, and customer reviews. Here are some of the top choices:
+
+1. **Romano Builders Inc**: Known for their comprehensive services including room additions, kitchen remodeling, and bathroom renovations. They have been serving Pasadena since 2001 and are praised for their tailored project designs and professional execution [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+2. **PCI Builders**: A woman-owned company with over 20 years of experience, offering a range of remodeling services from home theaters to ADUs. They are noted for their design layouts and project management skills [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+3. **Nott &amp; Associates**: Specializes in designing and building residential homes with a focus on classical styles. They have completed over 500 projects in the past 40 years and are members of the US Green Building Council [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+4. **Tipping Custom Homes**: Offers luxury home remodeling and custom home building, collaborating with nationally recognized designers and architects [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+5. **Green Works Construction &amp; Design**: Provides a full range of remodeling services, including interior and exterior projects. They are known for their expertise in structural engineering and design [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+6. **Cabinet City**: Specializes in kitchen and bathroom remodeling, offering a wide range of cabinetry options. They cater to both homeowners and commercial clients [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+7. **S N Design Remodeling Inc.**: A family-owned business with four decades of experience, known for meticulous craftsmanship and quality materials [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+Additionally, other notable contractors include **Kitchen By Design**, **CAP Angeles Construction Inc**, and **Sierra Custom Kitchens**, all of which have received high ratings for their remodeling services in Pasadena [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C3w9wyjkrb6g%2Cd9rrbq3fkbz%2Cc9nym5zg0w0%2Cbgtqfnzgmsx%2C116hw8h3qf3%2Cvbx5ns625mm%2Cc2dc3fsqnl7%2C92pc4gstmpg%2Cm8nd007kkny).</pre></details></div><div class='who'><b>Gemini</b> Nott &amp; Associates, S N Design Remodeling Inc., Concept Renovations, Inc., Sierra Custom Kitchens, Kitchen By Design, LuxeBasin Bathroom Remodeler, Pristine Construction Inc., Green Works Construction &amp; Design<details><summary>Read the full answer</summary><pre class='ans2'>Several top-rated remodeling contractors serve the Pasadena, California area, ranging from full-service design-build firms to kitchen and bathroom specialists. 
+
+Here are some of the highest-rated local contractors based on customer reviews, experience, and service range:
+
+---
+
+### **1. Top Local Design-Build &amp; Full-Home Contractors**
+
+* **Nott &amp; Associates** ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena))
+  * **Location:** South Pasadena, CA
+  * **Specialties:** Architecture, design-build, luxury historic restorations, classical home styles (Craftsman, California Bungalow, Spanish Colonial), and ADUs.
+  * **Best For:** Homeowners with historic or architectural homes in Pasadena looking for an all-in-one design and construction process.
+
+* **S N Design Remodeling Inc.** ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena))
+  * **Location:** Pasadena, CA
+  * **Specialties:** Full home renovations, kitchen and bathroom remodeling, room additions, decks, and structural upgrades (plumbing/electrical).
+  * **Best For:** Meticulous craftsmanship and family-owned full-scope general contracting.
+
+* **Concept Renovations, Inc.** ([houzz.com](https://www.houzz.com/professionals/pasadena-ca-us-probr0-bo~r_5381396))
+  * **Location:** Servicing Pasadena &amp; Greater LA
+  * **Specialties:** Whole-home remodels, open-concept living, custom additions, and modern interior redesigns. 
+  * **Best For:** Major home transformations with high customer satisfaction ratings on Houzz.
+
+---
+
+### **2. Top Kitchen &amp; Bathroom Specialists**
+
+* **Sierra Custom Kitchens** ([exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C3w9wyjkrb6g%2Cd9rrbq3fkbz%2Cc9nym5zg0w0%2Cbgtqfnzgmsx%2C116hw8h3qf3%2Cvbx5ns625mm%2Cc2dc3fsqnl7%2C92pc4gstmpg%2Cm8nd007kkny))
+  * **Location:** Union St, Pasadena, CA
+  * **Specialties:** High-end kitchen remodeling, custom cabinetry, and space optimization.
+  * **Best For:** Homeowners looking for dedicated, local kitchen design specialists.
+
+* **Kitchen By Design** ([exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C3w9wyjkrb6g%2Cd9rrbq3fkbz%2Cc9nym5zg0w0%2Cbgtqfnzgmsx%2C116hw8h3qf3%2Cvbx5ns625mm%2Cc2dc3fsqnl7%2C92pc4gstmpg%2Cm8nd007kkny))
+  * **Location:** E Colorado Blvd, Pasadena, CA
+  * **Specialties:** Custom kitchens, layouts, counter and cabinet installation.
+  * **Best For:** Dedicated, highly rated local kitchen remodels with strong neighborhood reviews.
+
+* **LuxeBasin Bathroom Remodeler** ([exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C3w9wyjkrb6g%2Cd9rrbq3fkbz%2Cc9nym5zg0w0%2Cbgtqfnzgmsx%2C116hw8h3qf3%2Cvbx5ns625mm%2Cc2dc3fsqnl7%2C92pc4gstmpg%2Cm8nd007kkny))
+  * **Location:** Bell St, Pasadena, CA
+  * **Specialties:** Master bathroom upgrades, shower-to-tub conversions, luxury tile installation.
+  * **Best For:** Focused bathroom remodeling projects.
+
+---
+
+### **3. Highly Rated Regional General Contractors**
+
+* **Pristine Construction Inc.** ([angi.com](https://www.angi.com/companylist/us/ca/pasadena/kitchen-and-bath-remodeling.htm?entry_point_id=33797113))
+  * **Specialties:** Bathroom remodeling, custom shower build-outs, and multi-room updates.
+  * **Highlights:** In business for over 25 years with hundreds of positive local Angi reviews.
+
+* **Green Works Construction &amp; Design** ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena))
+  * **Specialties:** Eco-friendly renovations, structural engineering, room additions, and outdoor living space (pools, decks, outdoor kitchens).
+  * **Highlights:** Has in-house architects and structural engineers.
+
+---
+
+### **Tips for Hiring in Pasadena:**
+1. **Pasadena Permits &amp; Historic Guidelines:** If your home is in a Pasadena Historic District (like Bungalow Heaven or Washington Square), confirm your contractor is familiar with the **City of Pasadena Design Review** guidelines to avoid permit delays.
+2. **Verify Licensing:** Always check their active license and worker’s compensation insurance through the **California Contractors State License Board (CSLB)** ([cslb.ca.gov](https://www.cslb.ca.gov/)).
+3. **Get Multiple Bids:** Ask for detailed, itemized estimates from at least three contractors to compare labor, materials, and timeframes.</pre></details></div><div class='who'><b>Perplexity</b> Goldenline Remodeling, Vision Home Remodeling, Inc., Home Renew 360, RELA Remodeling Inc., Gold Standard Builders Inc., Tulip Remodeling, MVP Remodeling Inc.<details><summary>Read the full answer</summary><pre class='ans2'>If you mean **Pasadena, California**, the strongest options in the search results are **Goldenline Remodeling**, **Vision Home Remodeling, Inc.**, **Home Renew 360**, **RELA Remodeling Inc.**, **Gold Standard Builders Inc.**, **Tulip Remodeling**, and **MVP Remodeling Inc.**[4][8][10][14][17][18]
+
+A practical shortlist based on the results:
+
+- **Goldenline Remodeling** — appears repeatedly on Houzz with a **5.0 rating** and many reviews, and is also highlighted across multiple Pasadena remodeler categories.[4][16][17][18]
+- **Home Renew 360** — appears in Houzz Pasadena general contractor/design-build listings and is marked as a **Best of Houzz winner**.[14][15][17]
+- **RELA Remodeling Inc.** — shows up in Thumbtack Pasadena remodeling and general contractor lists.[1][2][6][8]
+- **Gold Standard Builders Inc.** — appears across several Thumbtack Pasadena contractor/remodeling lists and is marked **Top Pro**.[1][3][6][7][8][13]
+- **Tulip Remodeling** — appears in Thumbtack Pasadena lists and is marked **Top Pro** with an **Exceptional 5.0** in one listing.[2][6][8]
+- **MVP Remodeling Inc.** — listed on HomeGuide with a **5.0 Exceptional** rating.[10]
+- **Vision Home Remodeling, Inc.** — appears in Houzz’s Pasadena remodeler list and is a **Best of Houzz winner**.[4]
+
+If you want the “best” by platform signals, **Houzz** favors **Goldenline Remodeling** and **Home Renew 360**, while **Thumbtack** surfaces **Gold Standard Builders Inc.**, **Tulip Remodeling**, and **RELA Remodeling Inc.** frequently.[1][2][4][8][14][17][18]
+
+If you want, I can also narrow this to the **best kitchen remodelers**, **bathroom remodelers**, or **affordable contractors in Pasadena**.</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable remodeling contractors in Pasadena?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Kitchen By Design, CAP Angeles Construction Inc, Romano Builders Inc, S N Design Remodeling Inc., Pristine Construction Inc<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! Pasadena has several highly-rated remodeling contractors you can consider:
+
+1. **Kitchen By Design**: Located at 3250 E Colorado Blvd, Pasadena, this family-owned business is known for its craftsmanship and has a perfect 5.0 rating from 37 reviews. They offer services in kitchen and bathroom remodeling and are open Monday to Saturday. You can learn more about them on their [website](https://kitchenbydesignusa.com/about).
+
+2. **CAP Angeles Construction Inc**: Situated at 680 E Colorado Blvd Suite 180, Pasadena, this contractor also boasts a 5.0 rating from 22 reviews. They specialize in construction and bathroom remodeling. More details can be found on [exa.ai](https://exa.ai/library/places?ids=c9nym5zg0w0%2Cjn5l1jmp7hh%2C3w9wyjkrb6g%2C116hw8h3qf3%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2Cd9rrbq3fkbz%2Cc2dc3fsqnl7%2Cd8ljwsnm60v%2Cpn87lb8fhmd).
+
+3. **Romano Builders Inc**: This family-owned business has been serving Pasadena since 2001, offering a wide range of services including kitchen and bathroom remodeling. They are highly rated on both Facebook and Google. More information is available on [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+4. **S N Design Remodeling Inc.**: With four decades of experience, this family-operated business provides meticulous craftsmanship in home remodeling, including bathrooms and kitchens. They are located at 155 North Lake Avenue, Pasadena. Additional details can be found on [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+5. **Pristine Construction Inc**: Known for their excellent work in bathroom remodeling, they have a 4.9 rating from 212 reviews. They offer free estimates and emergency services. More about their services can be found on [angi.com](https://www.angi.com/companylist/us/ca/pasadena/kitchen-and-bath-remodeling.htm?entry_point_id=33797113).
+
+These contractors have been recommended based on their ratings, reviews, and the quality of services they provide.</pre></details></div><div class='who'><b>Gemini</b> Nott &amp; Associates, Kitchen By Design, MKW Homes Inc, PCI Builders, CAP Angeles Construction Inc<details><summary>Read the full answer</summary><pre class='ans2'>Several top-rated and reliable remodeling contractors serve the Pasadena area, specializing in kitchen renovations, bathroom updates, home additions, and full-home remodels:
+
+### 1. **Nott &amp; Associates**
+* **Specialties:** Full home remodels, custom home building, ADUs, and historic restorations.
+* **Overview:** A long-standing, family-run design-build firm based in neighboring South Pasadena with over 40 years of experience and hundreds of local projects completed. Known for high-end craftsmanship and sustainable building practices.
+* **Location:** South Pasadena, CA
+
+### 2. **Kitchen By Design**
+* **Specialties:** Kitchen and bathroom design and remodeling.
+* **Overview:** Highly rated locally for focused design expertise, cabinetry, and interior kitchen/bath renovations. A great option if you are specifically looking to update high-traffic areas.
+* **Location:** 3250 E Colorado Blvd, Pasadena, CA | [BBB Profile](https://www.bbb.org/us/ca/pasadena/category/remodel-contractors/accredited)
+
+### 3. **MKW Homes Inc**
+* **Specialties:** General contracting, kitchen &amp; bath remodeling, ADUs, and outdoor living space build-outs.
+* **Overview:** Owner-operated by a licensed local general contractor who emphasizes a &quot;one job, one crew at a time&quot; approach, ensuring personalized project management and direct communication.
+* **Location:** Serving Pasadena &amp; San Gabriel Valley | [MKW Homes](https://mkw-homes.com/)
+
+### 4. **PCI Builders**
+* **Specialties:** Major renovations, room additions, kitchen/bathroom remodels, and ADUs.
+* **Overview:** A woman-owned design and general contracting firm bringing decades of project management experience to residential home improvements across Pasadena and surrounding areas.
+* **Location:** Serving Pasadena &amp; Monrovia | [Expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena)
+
+### 5. **CAP Angeles Construction Inc**
+* **Specialties:** General residential contracting, interior remodels, and bathroom builds.
+* **Overview:** Consistently holds top customer satisfaction ratings in Pasadena for completing structural updates and full interior renovations reliably and on schedule.
+* **Location:** 680 E Colorado Blvd, Pasadena, CA | [Exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cc9nym5zg0w0%2C3w9wyjkrb6g%2Cbgtqfnzgmsx%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cvbx5ns625mm%2Cpn87lb8fhmd%2Cd8ljwsnm60v%2Cc2dc3fsqnl7)
+
+---
+
+### Tips Before You Hire:
+* **Verify Licensing:** Always confirm the contractor holds an active license and adequate worker’s compensation/liability insurance via the **California Contractors State License Board (CSLB)** database.
+* **Pasadena Permits:** If you live in a historic district (such as Bungalow Heaven or Historic Highlands), ensure the contractor has experience dealing with the **City of Pasadena Design &amp; Historic Preservation** permitting guidelines.
+* **Get Multiple Quotes:** Request detailed, itemized estimates from at least 3 contractors to compare timelines, labor warranties, and material allowances.</pre></details></div><div class='who'><b>Perplexity</b> Evergreen Remodeling &amp; Construction, Tulip Remodeling, Gold Standard Builders Inc, MVP Remodeling Inc, Graceland Remodeling, Romano Builders Inc, Bridgestone Construction Inc., Hiteshew Construction, Inc.<details><summary>Read the full answer</summary><pre class='ans2'>Yes — based on the Pasadena-area directories and review platforms in the results, these contractors appear to be among the more **reliably rated** options to start with:[4][6][11][16][17][19]
+
+- **Evergreen Remodeling &amp; Construction** — listed repeatedly on Thumbtack for Pasadena and shown with an **Excellent 4.9** rating and **82 reviews** on the contractors page.[4][6][8]
+- **Tulip Remodeling** — appears on Thumbtack with **Exceptional 5.0** and “Top Pro” status in Pasadena.[4][6]
+- **Gold Standard Builders Inc** — appears across several Pasadena Thumbtack categories, indicating consistent presence in local remodeling searches.[1][3][4][6][8][12]
+- **MVP Remodeling Inc** — highlighted by HomeGuide as a top Pasadena general contractor with a **5.0** rating and **19+ years in business**.[11]
+- **Graceland Remodeling** — also listed by HomeGuide with a **5.0** rating and **10+ years in business**.[11]
+- **Romano Builders Inc** — featured by Expertise.com as one of the best Pasadena remodeling contractors.[16]
+- **Bridgestone Construction Inc.** — on Angi, shown with a **5.00** rating and “Recommended by 100% of Angi customers.”[19]
+- **Hiteshew Construction, Inc.** — BBB-accredited Pasadena remodel contractor with an **A+** rating.[17]
+
+A few additional Pasadena-area firms also show up as credible local options:
+- **Level Up Contractor Inc.** — markets full-service remodeling with design, permits, and construction, and includes a positive customer testimonial on its site.[9]
+- **GoldenStar Development, Inc.** — Pasadena/San Gabriel Valley remodeler describing itself as locally owned and emphasizing transparent communication and reliability.[10]
+- **Tim Ryan Construction, Inc.** and **MDM Custom Remodeling Inc.** — both appear in a Pasadena contractors directory curated for the area.[7]
+
+If you want, I can narrow this to the **best contractors for kitchen remodels, bathroom remodels, or whole-home renovations**, or help you build a **shortlist with license-check and review-check steps**.</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of remodeling contractors in Pasadena that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Kitchen By Design, Twenty7 Builders, Inc, Sierra Custom Kitchens, Pacific Palisades Building, Fresh Horizon Kitchen Remodeling<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of remodeling contractors in Pasadena that you might consider:
+
+1. **Kitchen By Design** - Specializes in kitchen and bathroom remodeling with a focus on craftsmanship and design. Located at 3250 E Colorado Blvd, Pasadena, and rated 5.0 from 37 reviews [kitchenbydesignusa.com](https://kitchenbydesignusa.com/).
+
+2. **Twenty7 Builders, Inc** - A general contractor offering a range of remodeling services. Located at 210 N Hudson Ave Ste 2219, Pasadena, and rated 5.0 from 8 reviews [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cm8nd007kkny%2Cg13b0t86lng).
+
+3. **Sierra Custom Kitchens** - Known for kitchen remodeling and home appliance services. Located at 686 Union St #180, Pasadena, and rated 5.0 from 25 reviews [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cm8nd007kkny%2Cg13b0t86lng).
+
+4. **Pacific Palisades Building** - Offers home improvement services with a high customer rating. Located at 350 S Lake Ave, Pasadena, and rated 4.8 from 150 reviews [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cm8nd007kkny%2Cg13b0t86lng).
+
+5. **Fresh Horizon Kitchen Remodeling** - Focuses on kitchen remodeling projects. Located at 244 N Oakland Ave, Pasadena, and rated 4.8 from 33 reviews [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cm8nd007kkny%2Cg13b0t86lng).
+
+These contractors have been highly rated and offer a variety of remodeling services in Pasadena.</pre></details></div><div class='who'><b>Gemini</b> Nott &amp; Associates, Kitchen By Design, S N Design Remodeling Inc., Sierra Custom Kitchens, Twenty7 Builders, Inc., Romano Builders Inc.<details><summary>Read the full answer</summary><pre class='ans2'>Here is a curated list of top-rated remodeling contractors located in or serving the **Pasadena, CA** area [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena):
+
+---
+
+### 1. Nott &amp; Associates (Design-Build Specialist)
+* **Best for:** Custom historic styles (Craftsman, Spanish, Bungalow), luxury remodels, and room additions.
+* **Overview:** Located right next door in South Pasadena, this family-run firm brings over 40 years of experience and has completed more than 500 projects [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena). Because they offer integrated architecture, construction, and interior design under one roof, they excel at maintaining historical character while modernizing homes [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena).
+* **Location:** South Pasadena, CA [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)
+
+---
+
+### 2. Kitchen By Design
+* **Best for:** Kitchen and bathroom design and remodeling.
+* **Overview:** With a 5.0-star rating across numerous local reviews, Kitchen By Design operates a dedicated showroom in Pasadena [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cqgx02py4kbf%2Cm8nd007kkny). They assist homeowners through the full process—from initial layout planning and material selection to turnkey construction management.
+* **Address:** 3250 E Colorado Blvd, Pasadena, CA [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cqgx02py4kbf%2Cm8nd007kkny)
+
+---
+
+### 3. S N Design Remodeling Inc.
+* **Best for:** Whole-home renovations, structural updates, and comprehensive project management.
+* **Overview:** A long-standing, family-owned general contractor operating out of Pasadena for four decades [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena). They handle everything in-house—including custom cabinetry, flooring, plumbing, electrical, and roofing—making them a reliable choice for multi-room or complete house transformations [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena).
+* **Address:** 155 N Lake Ave, Pasadena, CA [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)
+
+---
+
+### 4. Sierra Custom Kitchens
+* **Best for:** High-end kitchen remodels and custom cabinetry.
+* **Overview:** Based near Old Pasadena, Sierra Custom Kitchens specializes in custom cabinetry, layout reconfigurations, and interior design [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cqgx02py4kbf%2Cm8nd007kkny). They are ideal if you&#x27;re looking for high-quality craftsmanship, high-grade appliances, and tailored kitchen designs.
+* **Address:** 686 Union St #180, Pasadena, CA [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cqgx02py4kbf%2Cm8nd007kkny)
+
+---
+
+### 5. Twenty7 Builders, Inc.
+* **Best for:** Modern general contracting, ADUs (Accessory Dwelling Units), and bathroom upgrades.
+* **Overview:** A locally based general contractor known for strong communication and modern residential remodels. They cover full interior renovations as well as specialized additions.
+* **Address:** 210 N Hudson Ave, Pasadena, CA [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2C116hw8h3qf3%2Cd9rrbq3fkbz%2Cbgtqfnzgmsx%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Cqgx02py4kbf%2Cm8nd007kkny)
+
+---
+
+### 6. Romano Builders Inc.
+* **Best for:** Room additions, outdoor living spaces, and full home makeovers.
+* **Overview:** Serving Pasadena homeowners since 2001, this family-owned builder is popular for structural additions, outdoor patio/deck spaces, and full interior overhauls [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena). 
+* **Service Area:** Pasadena &amp; Greater Los Angeles [expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)
+
+---
+
+### Tips Before Reaching Out:
+1. **Verify CSLB Licensing:** Always verify active license status, workers&#x27; compensation, and liability insurance via the [California Contractors State License Board (CSLB)](https://www.cslb.ca.gov/).
+2. **Permits:** Pasadena has strict building and historical preservation codes (especially for Craftsman/Bungalow homes in historic districts). Ask potential contractors about their experience</pre></details></div><div class='who'><b>Perplexity</b> Evergreen Remodeling &amp; Construction, Tulip Remodeling, RELA Remodeling Inc, Gold Standard Builders Inc, S N Design Remodeling Inc., MDM Custom Remodeling Inc., Open Hand Remodeling, Pasadena Remodeler<details><summary>Read the full answer</summary><pre class='ans2'>Here’s a **short list** of Pasadena remodeling contractors worth considering, based on the directory results:
+
+- **Evergreen Remodeling &amp; Construction** — appears repeatedly in Pasadena remodeling, residential remodeling, and general contractor listings on Thumbtack.[1][3][4]
+- **Tulip Remodeling** — listed among Pasadena contractors and residential contractors; described as handling home remodeling and general contracting.[3][4][12]
+- **RELA Remodeling Inc** — shown in multiple Pasadena remodeling and contractor lists, including home remodeling and new home construction.[1][3][4][6]
+- **Gold Standard Builders Inc** — appears in Pasadena remodeling, residential remodeling, and general contractor listings.[2][3][4][6][12]
+- **S N Design Remodeling Inc.** — listed by Expertise as a Pasadena remodeling contractor.[11]
+- **MDM Custom Remodeling Inc.** — highlighted in a Pasadena contractors directory as a licensed, family-owned remodeling contractor.[8]
+- **Open Hand Remodeling** — listed in Yahoo Local with strong review volume and services including kitchen, bathroom, and whole-home remodeling.[9]
+- **Pasadena Remodeler** — a licensed and insured Pasadena-based remodeling firm specializing in kitchen and bath remodels.[10]
+
+If you want, I can narrow this to **licensed firms only**, **best-reviewed options**, or **kitchen/bath specialists**.</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which remodeling contractors in Pasadena have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Kitchen By Design, Pacific Palisades Building, Sierra Custom Kitchens, California Closets - Pasadena, Romano Builders Inc, Green Works Construction &amp; Design<details><summary>Read the full answer</summary><pre class='ans2'>In Pasadena, several remodeling contractors are recognized for their excellent reputation based on ratings and reviews. Here are some of the top-rated contractors:
+
+1. **Kitchen By Design** - Located at 3250 E Colorado Blvd, this kitchen remodeler has a perfect rating of 5.0 from 37 reviews, making it a highly reputable choice for kitchen and bathroom remodeling [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2Ch000z76bbm6%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc2dc3fsqnl7%2Cc9nym5zg0w0%2Ckmkwv9yyyfl%2C116hw8h3qf3).
+
+2. **Pacific Palisades Building** - This home improvement service at 350 S Lake Ave is rated 4.8 from 150 reviews, indicating a strong reputation in the community [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2Ch000z76bbm6%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc2dc3fsqnl7%2Cc9nym5zg0w0%2Ckmkwv9yyyfl%2C116hw8h3qf3).
+
+3. **Sierra Custom Kitchens** - With a perfect rating of 5.0 from 25 reviews, this kitchen remodeler is known for its quality work and customer satisfaction [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2Ch000z76bbm6%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc2dc3fsqnl7%2Cc9nym5zg0w0%2Ckmkwv9yyyfl%2C116hw8h3qf3).
+
+4. **California Closets - Pasadena** - This company specializes in custom closets and storage solutions, boasting a rating of 4.9 from 227 reviews [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2Ch000z76bbm6%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc2dc3fsqnl7%2Cc9nym5zg0w0%2Ckmkwv9yyyfl%2C116hw8h3qf3).
+
+5. **Romano Builders Inc** - Known for a wide range of services including room additions and kitchen remodeling, this family-owned business has been serving Pasadena since 2001 and is highly rated on both Facebook and Google [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+6. **Green Works Construction &amp; Design** - This company is praised for its structural engineering and design services, with over 20 years of experience and high ratings on Yelp and Google [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+These contractors are well-regarded for their quality of work, customer service, and reliability, making them excellent choices for remodeling projects in Pasadena.</pre></details></div><div class='who'><b>Gemini</b> Romano Builders Inc., Concept Renovations, Inc., Green Works Construction &amp; Design, Pristine Construction Inc., Kitchen By Design, Sierra Custom Kitchens, LuxeBasin Bathroom Remodeler<details><summary>Read the full answer</summary><pre class='ans2'>Several highly regarded remodeling contractors and design-build firms serve Pasadena, California, with strong reputations across verified platforms like Google, Yelp, Angi, and the BBB [angi.com](https://www.angi.com/companylist/us/ca/pasadena/kitchen-and-bath-remodeling.htm?entry_point_id=33797113), [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena):
+
+### 1. Full-Service &amp; Major Remodeling Contractors
+* **Romano Builders Inc.** – A family-owned general contractor operating since 2001. They hold near-perfect ratings across major platforms and specialize in room additions, whole-home remodeling, and kitchen/bathroom upgrades [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+* **Concept Renovations, Inc.** – A long-standing design-build firm boasting a 4.8+ rating across high volumes of local client reviews [houzz.com](https://www.houzz.com/professionals/pasadena-ca-us-probr0-bo~r_5381396). They handle everything from architectural planning to full home renovations.
+* **Green Works Construction &amp; Design** – Known for design-build execution, their team includes structural engineers and visual designers tailored for complex room additions and extensive interior remodels [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+* **Pristine Construction Inc.** – In business since 1997 with over 200 high-rating reviews on Angi, they are widely recognized for detail-oriented execution and high client satisfaction [angi.com](https://www.angi.com/companylist/us/ca/pasadena/kitchen-and-bath-remodeling.htm?entry_point_id=33797113).
+
+### 2. Kitchen &amp; Bath Specialists
+* **Kitchen By Design** *(East Colorado Blvd)* – Holds a 5.0 rating on Google, specializing in custom kitchen layouts, cabinetry, and bathroom design [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2Ch000z76bbm6%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc2dc3fsqnl7%2Cc9nym5zg0w0%2Ckmkwv9yyyfl%2C116hw8h3qf3).
+* **Sierra Custom Kitchens** *(Union St)* – Highly reviewed local boutique firm known for high-end custom cabinetry and kitchen remodels [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2Ch000z76bbm6%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc2dc3fsqnl7%2Cc9nym5zg0w0%2Ckmkwv9yyyfl%2C116hw8h3qf3).
+* **LuxeBasin Bathroom Remodeler** – A focused bathroom remodeler in Pasadena known for modern fixtures, shower conversions, and tile work with top customer feedback [exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2Ch000z76bbm6%2Cvbx5ns625mm%2C3w9wyjkrb6g%2Cc2dc3fsqnl7%2Cc9nym5zg0w0%2Ckmkwv9yyyfl%2C116hw8h3qf3).
+
+---
+
+### Tips for Hiring in Pasadena
+1. **Check License Status:** Verify active licensing, worker&#x27;s compensation, and general liability insurance through the **California Contractors State License Board (CSLB)**.
+2. **Pasadena Historic District Rules:** If your home is in an historic district (such as Bungalow Heaven or Washington Square), confirm your contractor has experience navigating **Pasadena&#x27;s Design Commission** and historic preservation guidelines.
+3. **Get Multiple Bids:** Obtain detailed line-item estimates from 3 distinct contractors before signing a contract.</pre></details></div><div class='who'><b>Perplexity</b> Goldenline Remodeling, Home Renew 360, Gold Standard Builders Inc, Tulip Remodeling, RELA Remodeling Inc, MVP Remodeling Inc<details><summary>Read the full answer</summary><pre class='ans2'>Several Pasadena remodeling contractors appear to have the **strongest reputations** based on repeated high ratings, “Best of Houzz” recognition, and prominent placement across review platforms. The most consistently well-regarded names in the results are **Goldenline Remodeling**, **Home Renew 360**, **Gold Standard Builders Inc**, **Tulip Remodeling**, **RELA Remodeling Inc**, and **MVP Remodeling Inc**.[4][8][10][14][17][18]
+
+- **Goldenline Remodeling** stands out most in the Pasadena results: Houzz shows it with **5.0 stars** and **72 reviews** in home remodeling, and also **5.0 stars** with **76 reviews** in general contracting and design-build categories.[4][14][17]
+- **Home Renew 360** also appears strong on Houzz, with **4.9 stars** and **40 reviews** in Pasadena home restoration listings.[15][17]
+- **Gold Standard Builders Inc** is repeatedly surfaced by Thumbtack in Pasadena and South Pasadena contractor lists and is marked **Top Pro** in multiple categories, which usually indicates strong platform performance and customer feedback.[1][6][7][8][13]
+- **Tulip Remodeling** is also marked **Top Pro** on Thumbtack and shows an **“Exceptional 5.0”** rating in Pasadena general contractor results.[2][8]
+- **RELA Remodeling Inc** appears multiple times across Thumbtack Pasadena contractor/remodeling lists, suggesting consistent visibility and use in the area.[1][6][7][8]
+- **MVP Remodeling Inc** is listed by HomeGuide with a **5.0 Exceptional** rating and 13 reviews for Pasadena general contractors.[10]
+
+If you want the safest short list to contact first, I’d start with **Goldenline Remodeling**, **Home Renew 360**, and **Gold Standard Builders Inc** because they combine the strongest review signals with repeated appearance across reputable directories.[4][10][14][17]
+
+If you want, I can also narrow this to **kitchen remodelers**, **bathroom remodelers**, or **full-home remodelers** in Pasadena.</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated remodeling contractors in Pasadena, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Romano Builders Inc, PCI Builders, Nott &amp; Associates, Green Works Construction &amp; Design, Navarro Construction<details><summary>Read the full answer</summary><pre class='ans2'>Here are some top-rated remodeling contractors in Pasadena, along with reasons for their high ratings:
+
+1. **Romano Builders Inc**: This family-owned business has been serving Pasadena since 2001 and offers a wide range of services including room additions, kitchen remodeling, and bathroom renovations. They are known for their tailored project designs and comprehensive services that include inspections and demolition. They have high ratings on both Facebook and Google, with a score of 4.8 out of 5 from multiple reviews. Their commitment to quality and customer satisfaction is evident in their consistent recognition, such as being a 4-time Best of Houzz winner [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+2. **PCI Builders**: A woman-owned general contracting company, PCI Builders is praised for its comprehensive project management and construction expertise. They offer a variety of remodeling services, including indoor and outdoor kitchens, bathrooms, and room additions. Owner Allison Allain&#x27;s 20 years of experience in the field ensures a deep understanding of client needs, contributing to their strong reputation in the area [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+3. **Nott &amp; Associates**: Specializing in residential home design and construction, Nott &amp; Associates is known for their architectural expertise and luxury interior design. They have completed over 500 projects in the past 40 years, focusing on classical styles like California bungalow and modern contemporary. Their membership in the US Green Building Council highlights their commitment to sustainable building practices [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+4. **Green Works Construction &amp; Design**: With over 20 years of industry experience, this family-owned company is highly rated for its structural engineering and design services. They handle both interior and exterior remodeling projects, including room additions and kitchen and bathroom remodels. Their high ratings on Yelp and Google (5.0) reflect their dedication to quality and customer satisfaction [expertise.com](https://www.expertise.com/home-improvement/remodeling/california/pasadena).
+
+5. **Navarro Construction**: Known for complete home remodels and restorations, Navarro Construction has been a trusted name since 1991. They are celebrated for their excellent communication, accountability, and ability to deliver projects on time and within budget. Their numerous awards, including multiple Best Home Remodeler titles from Pasadena Weekly, underscore their reputation for quality craftsmanship [houzz.com](https://www.houzz.com/professionals/general-contractors/navarro-construction-pfvwus-pf~941121799).
+
+These contractors are recognized for their expertise, customer service, and ability to deliver high-quality remodeling projects in Pasadena.</pre></details></div><div class='who'><b>Gemini</b> Nott &amp; Associates, Navarro Construction, Inc., S N Design Remodeling Inc., Romano Builders Inc., Kitchen By Design, PCI Builders<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the top-rated remodeling contractors serving Pasadena, California, along with the key reasons they are highly regarded by clients and industry benchmarks:
+
+---
+
+### **1. Nott &amp; Associates**
+* **Specialty:** Design-build, historical restorations, classical &amp; custom home remodeling, ADUs
+* **Why They’re Top-Rated:**
+  * **Architectural Expertise:** A family-run design-build firm with over 40 years of experience and more than 500 completed projects ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)). 
+  * **Pasadena Architecture Focus:** They excel in classical local styles common in Pasadena, such as Craftsman, California Bungalow, Spanish Colonial, and Post &amp; Beam ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)).
+  * **Green Building:** They are members of the U.S. Green Building Council, making them a great choice for eco-friendly renovations ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)).
+
+---
+
+### **2. Navarro Construction, Inc.**
+* **Specialty:** Full-home remodels, structural upgrades, and mid-century modern renovations
+* **Why They’re Top-Rated:**
+  * **Proven Local Track Record:** In business since 1991, they have consistently won &quot;Best Home Remodeler&quot; in the *Best of Pasadena Weekly* awards ([houzz.com](https://houzz.com/professionals/general-contractors/navarro-construction-pfvwus-pf~941121799)).
+  * **Transparent Communication:** Clients frequently praise their ability to manage complex, large-budget projects ($75k–$2M+) smoothly—even when homeowners are out of state ([houzz.com](https://houzz.com/professionals/general-contractors/navarro-construction-pfvwus-pf~941121799)).
+
+---
+
+### **3. S N Design Remodeling Inc.**
+* **Specialty:** Kitchens, bathrooms, basements, room additions, and exterior decks
+* **Why They’re Top-Rated:**
+  * **Four Decades of Experience:** A family-owned Pasadena business operating for over 40 years ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)).
+  * **All-In-One Trade Services:** In addition to structural design and remodeling, their in-house team directly handles electrical, plumbing, cabinetry, and roofing work, minimizing sub-contractor friction ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)).
+
+---
+
+### **4. Romano Builders Inc.**
+* **Specialty:** Kitchen &amp; bath remodels, room additions, outdoor living spaces, 3D visualization
+* **Why They’re Top-Rated:**
+  * **High Customer Satisfaction:** Maintains a near-perfect rating across major review platforms (Google, Facebook, Yelp) and multiple *Best of Houzz* awards ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena), [houzz.com](https://houzz.com/professionals/kitchen-and-bath-remodelers/romano-builders-inc-pfvwus-pf~2081112689)).
+  * **Visualization Capabilities:** They offer 3D project modeling so clients can preview exact layout changes, materials, and finishes before demolition begins ([houzz.com](https://houzz.com/professionals/kitchen-and-bath-remodelers/romano-builders-inc-pfvwus-pf~2081112689)).
+
+---
+
+### **5. Kitchen By Design**
+* **Specialty:** Kitchens, cabinetry, and specialized bathroom renovations
+* **Why They’re Top-Rated:**
+  * **Unblemished Local Review Score:** Holds a 5.0-star rating on Google and local business platforms for high-end kitchen transformations ([exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2C3w9wyjkrb6g%2Cvbx5ns625mm%2Ch000z76bbm6%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Ckmkwv9yyyfl%2Cm8nd007kkny)).
+  * **Central Location:** Located directly on Colorado Blvd, making it easy for Pasadena residents to view hardware, tile, and layout samples in person ([exa.ai](https://exa.ai/library/places?ids=jn5l1jmp7hh%2Cbgtqfnzgmsx%2Cd9rrbq3fkbz%2C3w9wyjkrb6g%2Cvbx5ns625mm%2Ch000z76bbm6%2Cc9nym5zg0w0%2Cc2dc3fsqnl7%2Ckmkwv9yyyfl%2Cm8nd007kkny)).
+
+---
+
+### **6. PCI Builders**
+* **Specialty:** Indoor/outdoor kitchens, bathroom remodels, ADUs, home theaters
+* **Why They’re Top-Rated:**
+  * **Experienced Leadership:** A woman-owned firm led by Allison Allain, who brings over 20 years of hands-on project management experience to every job ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)).
+  * **Versatility:** Known for taking on unique spaces beyond standard rooms, including tailored home theater setups and modern ADU additions ([expertise.com](https://expertise.com/home-improvement/remodeling/california/pasadena)).
+
+---
+
+### **Tips for Choosing the Right Contractor in Pasadena:**
+1. **Verify Licensing:** Always double-check their active license status, workers&#x27; compensation, and general liability insurance via the **California Contractors State License Board (CSLB)** ([houzz.com](https://houzz.com/professionals/pasadena-ca-us-probr0-bo~r_5381396), [houzz.com](https://houzz.com/professionals/general-contractors/navarro-construction-pfvwus-pf~941121799)).
+2. **Historic District Awareness:** If your home is in a Pasadena historic preservation overlay zone (e.g., Bungalow Heaven, Craftsman homes), confirm the contractor has experience dealing</pre></details></div><div class='who'><b>Perplexity</b> Tulip Remodeling, Evergreen Remodeling &amp; Construction, Gold Standard Builders Inc, RELA Remodeling Inc, Ivy Builders, Vision Home Remodeling, Inc., Goldenline Remodeling, Pristine Construction Inc<details><summary>Read the full answer</summary><pre class='ans2'>Here are the **top-rated remodeling contractors in Pasadena** from the search results, with the main reasons they stand out:
+
+- **Tulip Remodeling** — Rated **5.0** on Thumbtack and marked **Top Pro**, which Thumbtack says means the highest-rated, most popular pros on the platform.[1][4][5]
+- **Evergreen Remodeling &amp; Construction** — Rated **4.9** with **82 reviews**, and it appears repeatedly across Thumbtack’s Pasadena remodeling, contractor, home improvement, and construction lists, suggesting broad local demand and consistent ratings.[1][2][3][4][9][12]
+- **Gold Standard Builders Inc** — Rated **4.9** with **50 reviews** and labeled **Top Pro**, which is a strong combination of high score and meaningful review volume.[1][2][4][12]
+- **RELA Remodeling Inc** — Labeled **Top Pro** across multiple Pasadena Thumbtack lists, which indicates strong platform performance even where the visible review count is not shown in the snippet.[2][4][8][9]
+- **Ivy Builders** — Marked **Top Pro** on Thumbtack and appears in both contractor and construction-service lists, which suggests it is a recurring local option for remodeling-related work.[2][9][12]
+- **Vision Home Remodeling, Inc.** — Houzz shows an average rating of **5.0** with **80 reviews**, making it one of the strongest-rated Pasadena-area remodelers in the results.[17]
+- **Goldenline Remodeling** — Houzz identifies it as **Best of Houzz winner** and shows high ratings/reviews in Pasadena home remodeler listings, which is a strong quality signal beyond simple star rating.[16][17]
+- **Pristine Construction Inc** — HomeAdvisor lists it at **4.9** with **212 reviews** for major renovation/multiple-room work in Pasadena, giving it unusually strong review volume.[18]
+
+A practical way to interpret the “best” options is:
+
+- If you want the **highest visible star rating**, **Tulip Remodeling** and **Vision Home Remodeling, Inc.** stand out at **5.0**.[1][17]
+- If you want **high ratings plus more review volume**, **Evergreen Remodeling &amp; Construction**, **Gold Standard Builders Inc**, and **Pristine Construction Inc** are especially compelling.[1][4][18]
+- If you want contractors recognized by **editorial or platform-based quality signals**, **Goldenline Remodeling** and other **Best of Houzz / Top Pro** firms deserve attention.[16][17]
+
+If you want, I can turn this into a **shortlist by project type**—for example **kitchen remodel, bathroom remodel, whole-home renovation, or design-build**.</pre></details></div></details></div></section>
+
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for remodeling contractors in Pasadena and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for First Choice Construction &amp; Remodeling and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>

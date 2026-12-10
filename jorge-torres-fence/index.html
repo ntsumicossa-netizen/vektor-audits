@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jorge Torres Fence AI Audit</title>
+<meta name="description" content="How Jorge Torres Fence shows up when people ask AI assistants for fence companies in Garden Oaks, Houston.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for Jorge Torres Fence &middot; Garden Oaks, Houston</span><h1>Jorge Torres Fence</h1><p class="sub">fence companies &middot; AI search results</p><p class="verdict">We asked 3 AI assistants for fence companies in Garden Oaks, Houston 5 different ways, and none of them recommended Jorge Torres Fence.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>0 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>15</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for fence companies in Garden Oaks, Houston, these are the names that come up.</p><div class='rk'><div><b>Advantage Fence, Inc.</b><div class='ct'>named in 13 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Garage &amp; Gate Service Pros</b><div class='ct'>named in 10 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Rodolfo Fence LLC</b><div class='ct'>named in 8 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Anchor Fence Houston</b><div class='ct'>named in 7 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Midway Fence</b><div class='ct'>named in 7 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Southwestern Fence Company</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Texas Fence</b><div class='ct'>named in 4 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>DT Fence</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk me'><div><b>Jorge Torres Fence</b><div class='ct'>named in 0 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class=''>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best fence companies in Garden Oaks, Houston?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Garage &amp; Gate Service Pros, Anchor Fence Houston, Advantage Fence, Inc., Rodolfo Fence LLC, Penco Gate and Fence<details><summary>Read the full answer</summary><pre class='ans2'>In Garden Oaks, Houston, several fence companies are highly rated and offer a range of services. Here are some of the best options:
+
+1. **Garage &amp; Gate Service Pros**: Located at 814 Thornton Rd, this company is highly rated with a 4.8-star rating from 329 reviews. They offer services as a fence contractor and garage door supplier. They are open Monday through Saturday and closed on Sundays. More details can be found on their [website](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business) [garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business).
+
+2. **Anchor Fence Houston**: This company, located at 803 E Whitney St, has a 4.6-star rating from 10 reviews. They are open Monday through Friday. More information is available on their [website](http://www.anchortexas.com/) [anchortexas.com](http://www.anchortexas.com/).
+
+3. **Advantage Fence, Inc.**: Situated at 1415 N Loop W Suite 300-08, this company also holds a 4.6-star rating from 17 reviews. They operate Monday through Friday. You can learn more on their [website](https://www.advantage-fence.com/) [advantage-fence.com](https://www.advantage-fence.com/).
+
+4. **Rodolfo Fence LLC**: With a 4.8-star rating from 61 reviews, this company is located at 101 Wellington St. They are open Monday through Friday. More details can be found on the [Houston Home Services Guide](https://houstonhomeservicesguide.com/fence-builders/garden-oaks/rodolfo-fence-llc/).
+
+5. **Penco Gate and Fence**: Although not located directly in Garden Oaks, Penco serves the area and has 25 years of experience. They offer a wide range of fencing solutions and are known for their customer service. More information is available on their [website](https://pencogateandfence.com/).
+
+These companies are well-regarded for their quality of work and customer service, making them excellent choices for fencing needs in Garden Oaks, Houston.</pre></details></div><div class='who'><b>Gemini</b> Midway Fence, Garage &amp; Gate Service Pros, Rodolfo Fence, LLC, Advantage Fence, Inc., Penco Gate &amp; Fence<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the top-rated fence companies serving the **Garden Oaks** and surrounding Greater Heights/Oak Forest areas in Houston:
+
+---
+
+### 1. **Midway Fence**
+* **Specialty:** Wood fencing, custom gates, and residential repairs.
+* **Why local homeowners recommend them:** Located directly in the Oak Forest/Garden Oaks area, Midway Fence has over 25 years of experience serving nearby neighborhoods. They specialize in small-to-large residential projects and are known for attentive, local customer service.
+* **Contact:** (832) 844-8177 | [midwayfence.net](https://www.midwayfence.net/)
+
+---
+
+### 2. **Garage &amp; Gate Service Pros**
+* **Location:** 814 Thornton Rd, Houston, TX 77018
+* **Rating:** 4.8 / 5 (300+ reviews)
+* **Specialty:** Driveway gates, automatic gate operators, metal/wrought iron fencing, and custom fence repairs.
+* **Why local homeowners recommend them:** Positioned right in the 77018 zip code, they are a go-to choice if your project involves automatic gates, iron fencing, or integrated garage and perimeter security.
+* **Contact:** (281) 247-3071 | [garageservicepros.com](https://www.garageservicepros.com/)
+
+---
+
+### 3. **Rodolfo Fence, LLC**
+* **Rating:** 4.9 / 5 (BBB Accredited A+)
+* **Specialty:** Cedar wood fences, wrought iron, aluminum gates, staining, painting, and fence replacements.
+* **Why local homeowners recommend them:** Known across Near Northside, Garden Oaks, and Oak Forest for fair pricing, fast turnaround times, and durable cedar fencing craftsmanship.
+* **Contact:** (713) 513-0974 | [bbb.org Profile](https://www.bbb.org/us/tx/houston/profile/fence-contractors/rodolfo-fence-llc-0915-90042196)
+
+---
+
+### 4. **Advantage Fence, Inc.**
+* **Location:** 1415 N Loop W, Houston, TX 77008
+* **Rating:** 4.6 / 5
+* **Specialty:** Residential and commercial security fencing, ornamental iron, wood, and chain-link fences.
+* **Why local homeowners recommend them:** Situated along the North Loop, Advantage Fence is an established contractor with decades of experience handling both standard home privacy fences and heavy-duty commercial installations.
+* **Contact:** (713) 426-0670 | [advantage-fence.com](https://www.advantage-fence.com/)
+
+---
+
+### 5. **Penco Gate &amp; Fence**
+* **Specialty:** Custom wood, wrought iron, vinyl, brick/stone combo fencing, and access control systems.
+* **Why local homeowners recommend them:** Penco focuses heavily on Central Houston neighborhoods (Garden Oaks, Heights, Montrose) and offers manufacturer-backed warranties with comprehensive diagnostic project quotes.
+* **Contact:** (281) 888-1056 | [pencogateandfence.com](https://pencogateandfence.com/)
+
+---
+
+### Tips for Garden Oaks Homeowners Before Hiring:
+* **Deed Restrictions:** Garden Oaks has active civic club guidelines and specific lot boundaries. Ensure your fence contractor pulls necessary city permits and adheres to local height/material rules (especially along front property lines).
+* **Survey:** Always verify property lines using your home boundary survey before digging post holes to avoid boundary disputes with neighbors.</pre></details></div><div class='who'><b>Perplexity</b> Texas Fence, Southwestern Fence Company, Advantage Fence, Robust Fence, Post Oak Remodeling<details><summary>Read the full answer</summary><pre class='ans2'>If you want the **best fence companies serving Garden Oaks, Houston**, the strongest options from the results are **Texas Fence**, **Southwestern Fence Company**, **Advantage Fence**, **Robust Fence**, and **Post Oak Remodeling**. These companies are explicitly listed as serving **Garden Oaks / Oak Forest** or the broader Houston area that includes Garden Oaks.[1][3][5][6][17]
+
+A practical shortlist:
+
+- **Texas Fence** — repeatedly appears in “best” lists and has strong Houston-specific recognition; it is also described as a trusted local contractor serving Houston since 2003.[8][11][13][17]
+- **Southwestern Fence Company** — specifically listed for **Garden Oaks &amp; Oak Forest** in Houston365’s neighborhood coverage.[1]
+- **Advantage Fence** — serves **Garden Oaks** and is listed as providing fence solutions across Houston for homeowners, businesses, and HOAs.[3]
+- **Robust Fence** — says it works in **Garden Oaks** and **Oak Forest** and offers installation and repair.[5]
+- **Post Oak Remodeling** — lists **Garden Oaks &amp; Oak Forest** among its fence project areas.[6]
+- **Astro Fence Company** — appears in Houston365 as serving **Garden Oaks &amp; Oak Forest** with commercial fencing and access control.[1]
+
+If you want the **most reputable overall picks** based on broader Houston rankings and review-based directories, **Texas Fence** and **Southland Fence &amp; Supply Co** show up most consistently in best-of lists and Houzz rankings.[8][11][19] For a **neighborhood-specific** choice, **Southwestern Fence Company** and **Advantage Fence** are the clearest matches for Garden Oaks.[1][3]
+
+If you want, I can narrow this down further by:
+- **best for wood privacy fences**
+- **best for wrought iron / aluminum**
+- **best for repairs**
+- **best budget option**
+- **best-reviewed near Garden Oaks**</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable fence companies in Garden Oaks, Houston?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Rodolfo Fence, LLC, Midway Fence, Garage &amp; Gate Service Pros, Anchor Fence Houston, Penco Gate and Fence<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! Here are some reliable fence companies in the Garden Oaks area of Houston:
+
+1. **Rodolfo Fence, LLC**: This company specializes in the sales and installation of wood, iron, and aluminum gates, as well as staining, painting, repairs, and replacement of fencing services. They are BBB accredited with an A+ rating and have received positive customer reviews for their quality work and professionalism [bbb.org](https://www.bbb.org/us/tx/houston/profile/fence-contractors/rodolfo-fence-llc-0915-90042196).
+
+2. **Midway Fence**: A small fence contractor with over 25 years of experience, Midway Fence offers a comprehensive approach to contracting and specializes in a wide range of fence options. They are known for their competitive rates and attention to detail [midwayfence.net](https://www.midwayfence.net/).
+
+3. **Garage &amp; Gate Service Pros**: Located at 814 Thornton Rd, this company is highly rated with a 4.8-star rating from 329 reviews. They provide fence contracting services along with garage door solutions [garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business).
+
+4. **Anchor Fence Houston**: With a 4.6-star rating, Anchor Fence Houston offers reliable fencing services and is located at 803 E Whitney St [anchortexas.com](http://www.anchortexas.com/).
+
+5. **Penco Gate and Fence**: With 25 years of experience, Penco offers a range of fencing solutions including wood, wrought iron, aluminum, and more. They focus on providing quality installations and repairs in the Houston area [pencogateandfence.com](https://pencogateandfence.com/).
+
+These companies have a strong reputation for quality service and customer satisfaction in the Garden Oaks area.</pre></details></div><div class='who'><b>Gemini</b> JT Wood Fencing, Midway Fence, Penco Gate &amp; Fence, Rodolfo Fence, LLC, Garage &amp; Gate Service Pros<details><summary>Read the full answer</summary><pre class='ans2'>Here are several reliable, well-reviewed fence companies that serve the **Garden Oaks and Oak Forest** area in Houston:
+
+### 1. **JT Wood Fencing**
+* **Specialties:** Wood privacy fences (cedar and pressure-treated pine), custom gates, rot boards, and fence repairs designed for Houston&#x27;s clay soil and weather.
+* **Why Consider Them:** Garden Oaks and Oak Forest are in their core service area, allowing for quick scheduling and short lead times. They offer free on-site estimates, post setting in concrete, and a 10% senior discount [jtwoodfencing.com](https://jtwoodfencing.com/locations/houston).
+* **Contact:** (713) 516-7960 | [jtwoodfencing.com](https://jtwoodfencing.com/locations/houston)
+
+### 2. **Midway Fence**
+* **Specialties:** Residential wood fencing, gate installations, and small-to-medium repair jobs.
+* **Why Consider Them:** A local contractor with over 25 years of experience specifically focusing on the Garden Oaks, Oak Forest, and Heights neighborhoods [midwayfence.net](https://www.midwayfence.net/). They handle both small repairs and full project builds [midwayfence.net](https://www.midwayfence.net/).
+* **Contact:** (832) 844-8177 | [midwayfence.net](https://www.midwayfence.net/)
+
+### 3. **Penco Gate &amp; Fence**
+* **Specialties:** Custom gates, access control/automatic operators, wrought iron, aluminum, vinyl, and wood fencing [pencogateandfence.com](https://pencogateandfence.com/).
+* **Why Consider Them:** Ideal if you are looking for automated driveway gates or specialized materials beyond traditional wood [pencogateandfence.com](https://pencogateandfence.com/). They have over 25 years of experience serving Central Houston neighborhoods, including Garden Oaks [pencogateandfence.com](https://pencogateandfence.com/).
+* **Contact:** (281) 888-1056 | [pencogateandfence.com](https://pencogateandfence.com/)
+
+### 4. **Rodolfo Fence, LLC**
+* **Specialties:** Wood, iron, and aluminum gates; wood privacy fences; staining, painting, and repairs [bbb.org](https://www.bbb.org/us/tx/houston/profile/fence-contractors/rodolfo-fence-llc-0915-90042196).
+* **Why Consider Them:** Located nearby off Wellington St, they are a BBB A+ accredited contractor with strong local reviews for fast turnaround and quality workmanship [bbb.org](https://www.bbb.org/us/tx/houston/profile/fence-contractors/rodolfo-fence-llc-0915-90042196).
+* **Contact:** (713) 513-0974
+
+### 5. **Garage &amp; Gate Service Pros**
+* **Specialties:** Metal fencing, automatic gates, and custom perimeter security options.
+* **Why Consider Them:** Located right on Thornton Rd on the edge of Garden Oaks, making them extremely convenient for quick service visits. Highly rated for driveway gate installations and repairs [garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business).
+* **Contact:** (281) 247-3071 | [garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business)
+
+---
+
+### Tips for Hiring in Garden Oaks:
+* **Check Deed Restrictions:** Garden Oaks has specific Section Restrictions (Sections 1–5). Ensure your proposed fence height, placement (especially relative to property lines and front setbacks), and materials comply with the Garden Oaks Civic Club guidelines.
+* **Property Lines:** Many older homes in the neighborhood share property lines without clear modern boundary markers. Request a land survey or double-check property pins before setting posts.
+* **Soil &amp; Moisture:** Ensure your contractor uses pressure-treated rot boards at the base and sets posts deeply in concrete to handle Houston’s shifting clay soil and heavy rain.</pre></details></div><div class='who'><b>Perplexity</b> Southwestern Fence Company, Astro Fence Company, Robust Fence, Advantage Fence, DT Fence, Houston Fence Company, Mr. Handyman of NW Houston and Jersey Village, Ace Handyman Services Central Houston<details><summary>Read the full answer</summary><pre class='ans2'>Yes—based on local listings and contractor directories, these look like **reliable fence companies serving Garden Oaks, Houston**:
+
+- **Southwestern Fence Company** — Listed as serving **Garden Oaks &amp; Oak Forest** and described as Houston’s trusted fence contractor since 1937.[1]
+- **Astro Fence Company** — Listed as serving **Garden Oaks &amp; Oak Forest** with commercial fencing and access control services.[1]
+- **Robust Fence** — Says it works in **Garden Oaks** and nearby Houston neighborhoods, including Oak Forest and Spring Branch.[3]
+- **Advantage Fence** — Lists **Garden Oaks** among the Houston-area neighborhoods it serves.[2]
+- **DT Fence** — Yellow Pages lists it in **Oak Forest - Garden Oaks**, with a Houston address in the 77018 area.[4]
+- **Houston Fence Company** — Lists **Garden Oaks** among its Houston neighborhoods served.[6]
+- **Mr. Handyman of NW Houston and Jersey Village** — Covers **Garden Oaks** and nearby areas, and explicitly offers fence installation/repair.[5]
+- **Ace Handyman Services Central Houston** — Serves Houston neighborhoods including the Heights and nearby central areas, and offers fence repair/installation.[11]
+
+If you want the safest short list, I’d start with **Southwestern Fence Company**, **Astro Fence Company**, and **Robust Fence** because they explicitly mention **Garden Oaks** coverage in the results.[1][3]
+
+If you’d like, I can also narrow this to:
+- **best for wood privacy fences**
+- **best for chain-link or security fencing**
+- **best reviewed companies**
+- **companies nearest to Garden Oaks with phone numbers**</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of fence companies in Garden Oaks, Houston that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Garage &amp; Gate Service Pros, Fence Guy, Anchor Fence Houston, Advantage Fence, Inc., Midway Fence<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of fence companies in Garden Oaks, Houston that you might consider:
+
+1. **Garage &amp; Gate Service Pros**  
+   - Address: 814 Thornton Rd, Houston, TX 77018  
+   - Rating: 4.8 stars from 329 ratings  
+   - [garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business)
+
+2. **Fence Guy**  
+   - Address: 1727 1/2 W 34th St, Houston, TX 77018  
+   - [exa.ai](https://exa.ai/library/places?ids=svr1mbd4q1x%2C1rx78y45fl8%2C4w3ssvl0sv0%2C01hr24pnnwd%2Chh471c8t9bl%2Cmk8dsxjhw3s%2Cmyfkq195ky9%2C11zhlprjz4p%2Cx5wr8n71s8p%2Cjpycj63mtth)
+
+3. **Anchor Fence Houston**  
+   - Address: 803 E Whitney St, Houston, TX 77022  
+   - Rating: 4.6 stars from 10 ratings  
+   - [anchortexas.com](http://www.anchortexas.com/)
+
+4. **Advantage Fence, Inc.**  
+   - Address: 1415 N Loop W Suite 300-08, Houston, TX 77008  
+   - Rating: 4.6 stars from 17 ratings  
+   - [advantage-fence.com](https://www.advantage-fence.com/)
+
+5. **Midway Fence**  
+   - Specializes in a wide range of fence options with over 25 years of experience  
+   - [midwayfence.net](https://www.midwayfence.net/)
+
+These companies have been noted for their experience and customer satisfaction in the Garden Oaks area.</pre></details></div><div class='who'><b>Gemini</b> Midway Fence, JT Wood Fencing, Advantage Fence, Inc., Penco Gate &amp; Fence, Garage &amp; Gate Service Pros<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of fence companies serving the **Garden Oaks** area in Houston, offering services ranging from custom wood privacy fencing and driveway gates to repairs and access control systems:
+
+### 1. **Midway Fence**
+* **Specialty:** Local neighborhood fence contractor specializing in wood privacy, iron, and custom fencing.
+* **Why Consider:** Midway Fence focuses directly on Garden Oaks, Oak Forest, and The Heights [midwayfence.net](https://www.midwayfence.net/). With over 25 years of experience, they are a great local option for personalized service and small-to-midsize residential projects [midwayfence.net](https://www.midwayfence.net/).
+* **Contact:** (832) 844-8177 | [midwayfence.net](https://www.midwayfence.net/)
+
+### 2. **JT Wood Fencing**
+* **Specialty:** Cedar and pressure-treated pine privacy fences, gate builds, and storm repair [jtwoodfencing.com](https://jtwoodfencing.com/locations/houston).
+* **Why Consider:** Based on the north side near Garden Oaks, they offer quick scheduling for the neighborhood [jtwoodfencing.com](https://jtwoodfencing.com/locations/houston). They specifically design their installations for Houston soil and weather conditions (setting posts in concrete with treated rot boards to prevent bottom-picket rot) [jtwoodfencing.com](https://jtwoodfencing.com/locations/houston).
+* **Contact:** (713) 516-7960 | [jtwoodfencing.com](https://jtwoodfencing.com/locations/houston)
+
+### 3. **Advantage Fence, Inc.**
+* **Specialty:** Commercial and residential fence installations.
+* **Why Consider:** Located nearby off the North Loop (1415 N Loop W), Advantage Fence has strong ratings and long-standing experience handling wood, chain-link, and decorative iron fencing around inner-loop neighborhoods. 
+* **Contact:** (713) 426-0670 | [advantage-fence.com](https://www.advantage-fence.com/)
+
+### 4. **Penco Gate &amp; Fence**
+* **Specialty:** Custom wood, wrought iron, aluminum, vinyl, and automated driveway gates/access control systems [pencogateandfence.com](https://pencogateandfence.com/).
+* **Why Consider:** Penco specifically services central Houston neighborhoods including Garden Oaks and Oak Forest [pencogateandfence.com](https://pencogateandfence.com/). They provide warranty-backed products and comprehensive diagnostic plans for new builds or motor/gate repairs [pencogateandfence.com](https://pencogateandfence.com/).
+* **Contact:** (281) 888-1056 | [pencogateandfence.com](https://pencogateandfence.com/)
+
+### 5. **Garage &amp; Gate Service Pros**
+* **Specialty:** Custom automatic drive gates, fence repairs, and garage doors.
+* **Why Consider:** Located right on Thornton Rd in the adjacent Oak Forest/Garden Oaks border area, they carry high customer ratings and are ideal if your project involves high-end metal fencing, automatic driveway gates, or gate motor automation.
+* **Contact:** (281) 247-3071 | [garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business)
+
+---
+
+### Tips for Getting Quotes in Garden Oaks:
+* **Rot Boards:** Make sure contractors include a treated 2x6 rot board along the bottom of wood fences so the pickets don&#x27;t touch damp soil.
+* **HOA / Civic Association Guidelines:** Check Garden Oaks Civic Association (GOCA) rules or your specific section Deed Restrictions regarding fence height and setback requirements before starting work.</pre></details></div><div class='who'><b>Perplexity</b> Astro Fence Company, Southwestern Fence Company, Midway Fence, Advantage Fence, Robust Fence, Houston TX Fence, DT Fence, Mr. Handyman of NW Houston and Jersey Village<details><summary>Read the full answer</summary><pre class='ans2'>Here’s a short list of **fence companies to consider in Garden Oaks, Houston**:
+
+- **Astro Fence Company** — listed as serving **Garden Oaks &amp; Oak Forest** and focused on commercial fencing and access control.[1]
+- **Southwestern Fence Company** — listed as serving **Garden Oaks &amp; Oak Forest** and described as a Houston fence contractor since 1937.[1]
+- **Midway Fence** — says it serves **Oak Forest, Garden Oaks, Heights, and surrounding areas**.[2]
+- **Advantage Fence** — provides fence installation and repair in Houston, including **Garden Oaks**.[3]
+- **Robust Fence** — lists **Garden Oaks** among the neighborhoods it works in.[6]
+- **Houston TX Fence** — lists **Garden Oaks** in its Houston neighborhoods served.[7]
+- **DT Fence** — Yellow Pages listing shows **Oak Forest - Garden Oaks** in its neighborhood coverage.[4]
+- **Mr. Handyman of NW Houston and Jersey Village** — offers fence installation and repair and lists **Garden Oaks** in its service area.[11]
+
+If you want, I can also narrow this to the **best options for wood fences, privacy fences, or fence repair**.</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which fence companies in Garden Oaks, Houston have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Garage &amp; Gate Service Pros, Rodolfo Fence, LLC, Anchor Fence Houston, Advantage Fence, Inc.<details><summary>Read the full answer</summary><pre class='ans2'>In Garden Oaks, Houston, several fence companies have established a strong reputation based on customer reviews and ratings:
+
+1. **Garage &amp; Gate Service Pros**: This company is highly rated with a 4.8-star rating from 329 reviews. They are known for their professionalism and quality service in fence and gate repairs ([garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business)).
+
+2. **Rodolfo Fence, LLC**: This company holds an A+ rating from the Better Business Bureau and is praised for its excellent workmanship and professional service. They have a 4.8-star rating from 61 reviews ([bbb.org](https://www.bbb.org/us/tx/houston/profile/fence-contractors/rodolfo-fence-llc-0915-90042196), [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/fence-builders/garden-oaks/rodolfo-fence-llc/)).
+
+3. **Anchor Fence Houston**: With a 4.6-star rating from 10 reviews, this company is recognized for its reliable service and quality fence installations ([anchortexas.com](http://www.anchortexas.com/)).
+
+4. **Advantage Fence, Inc.**: Also rated 4.6 stars from 17 reviews, Advantage Fence is noted for its quality service and customer satisfaction ([advantage-fence.com](https://www.advantage-fence.com/)).
+
+These companies are well-regarded in the Garden Oaks area for their expertise and customer service in fence installation and repair.</pre></details></div><div class='who'><b>Gemini</b> Rodolfo Fence, LLC, Garage &amp; Gate Service Pros, Advantage Fence, Inc., Anchor Fence Houston<details><summary>Read the full answer</summary><pre class='ans2'>Several fence and gate contractors serving the **Garden Oaks** area (and nearby Oak Forest / Greater Heights) stand out for their strong reputation, quality workmanship, and solid customer reviews:
+
+### **Top-Rated Local Fence &amp; Gate Companies**
+
+1. **Rodolfo Fence, LLC** ([bbb.org](https://www.bbb.org/us/tx/houston/profile/fence-contractors/rodolfo-fence-llc-0915-90042196), [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/fence-builders/garden-oaks/rodolfo-fence-llc/))
+   * **Reputation:** A+ Rating with the BBB and 4.8/5 stars across Google reviews.
+   * **Specialties:** Custom cedar and wood privacy fencing, iron and aluminum gates, fence repairs, staining, and post-storm restoration. 
+   * **What customers say:** Highly praised for prompt service, professional installation crews, cleanup after jobs, and durable materials.
+
+2. **Garage &amp; Gate Service Pros** ([garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business))
+   * **Location:** Right in the neighborhood at 814 Thornton Rd, Houston, TX 77018.
+   * **Reputation:** 4.8/5 stars with over 300 reviews.
+   * **Specialties:** Automatic driveway gates, wrought iron fencing, electronic access controls, and gate repair/refurbishment.
+   * **What customers say:** Known for fast response times and solid technical service on automatic gates, though pricing quotes should be reviewed carefully prior to job approval.
+
+3. **Advantage Fence, Inc.** ([advantage-fence.com](https://www.advantage-fence.com/))
+   * **Location:** Located nearby off North Loop W (77008).
+   * **Reputation:** 4.6/5 stars across customer feedback.
+   * **Specialties:** Residential and commercial perimeter fencing, decorative metal, chain-link, and wood fences.
+   * **What customers say:** Recognized for professional project planning, straightforward communication, and reliability. *(Note: Make sure to contact Advantage Fence, Inc. on North Loop W, as there are distinct companies with similar names in the area).*
+
+4. **Anchor Fence Houston** ([anchortexas.com](http://www.anchortexas.com/))
+   * **Location:** Located nearby on E Whitney St (77022).
+   * **Reputation:** 4.6/5 stars.
+   * **Specialties:** Commercial and residential fencing, security gates, and heavy-duty enclosures.
+   * **What customers say:** Valued for long-term regional experience and sturdy material quality.
+
+---
+
+### **Tips for Hiring in Garden Oaks**
+* **Deed Restrictions &amp; Historic/Neighborhood Guidelines:** Garden Oaks has specific civic club guidelines and deed restrictions regarding fence heights, setback lines, and visible front-yard fencing. Make sure your contractor checks local rules before building.
+* **Get Multiple On-Site Estimates:** Compare quotes covering both material grade (e.g., Western Red Cedar vs. treated pine) and post depth/concrete footings.</pre></details></div><div class='who'><b>Perplexity</b> Texas Fence, Southwestern Fence Company, Advantage Fence<details><summary>Read the full answer</summary><pre class='ans2'>The **best-reputation fence companies near Garden Oaks, Houston** in your results are **Texas Fence**, **Southwestern Fence Company**, and **Advantage Fence**. Texas Fence has the strongest third-party reputation signal overall, while Southwestern and Advantage are clearly listed as serving Garden Oaks specifically.[7][9][18][3]
+
+- **Texas Fence** — repeatedly appears in “best” and “top-rated” Houston lists, including Best Pick Reports (4.8/5 from 220 reviews) and Houzz (4.7/5), and it is also described by its own site as a trusted local contractor serving Houston since 2003.[9][7][18]
+- **Southwestern Fence Company** — listed by Houston365 as serving **Garden Oaks &amp; Oak Forest** and described there as “Houston’s trusted fence contractor since 1937,” which is a strong longevity/reputation signal.[1]
+- **Advantage Fence** — explicitly serves **Garden Oaks** and Houston, and is presented as an expert fence solution provider for homeowners, businesses, and HOAs.[3]
+- **Robust Fence** — serves **Garden Oaks** and Oak Forest in its Houston service area listing, making it a plausible local option, though the provided results do not show review scores for it.[5]
+- **Post Oak Remodeling** — says it builds fence projects in **Garden Oaks &amp; Oak Forest**, but the results shown do not include reputation metrics or reviews.[6]
+- **Astro Fence Company** — listed on Houston365 as serving **Garden Oaks &amp; Oak Forest**, but again without review data in the provided results.[1]
+
+If you want the **single safest pick based on reputation alone**, I’d choose **Texas Fence** because it has the strongest cross-platform reputation evidence in the search results.[9][7][18]
+
+If you want, I can also narrow this to:
+- **best for wood fences**
+- **best for wrought iron / gates**
+- **best for repair**
+- **best local company within Garden Oaks specifically**</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated fence companies in Garden Oaks, Houston, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Garage &amp; Gate Service Pros, Anchor Fence Houston, Advantage Fence, Inc., Rodolfo Fence LLC, Texas Fence<details><summary>Read the full answer</summary><pre class='ans2'>Here are some top-rated fence companies in Garden Oaks, Houston, along with reasons for their high ratings:
+
+1. **Garage &amp; Gate Service Pros**
+   - **Rating**: 4.8 stars from 329 ratings
+   - **Reasons**: Known for their comprehensive services as a fence contractor and garage door supplier. They are praised for their professionalism and quality of service. They offer a wide range of services, including gate repair and installation, which adds to their versatility and appeal to customers [garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business).
+
+2. **Anchor Fence Houston**
+   - **Rating**: 4.6 stars from 10 ratings
+   - **Reasons**: Customers appreciate their reliable service and quality workmanship. They are known for their expertise in fence installation and repair, which has earned them a solid reputation in the community [anchortexas.com](http://www.anchortexas.com/).
+
+3. **Advantage Fence, Inc.**
+   - **Rating**: 4.6 stars from 17 ratings
+   - **Reasons**: Advantage Fence is recognized for their skilled installation teams and use of quality materials. They provide a range of fencing options, which makes them a preferred choice for many homeowners in the area [advantage-fence.com](https://www.advantage-fence.com/).
+
+4. **Rodolfo Fence LLC**
+   - **Rating**: 4.8 stars from 61 reviews
+   - **Reasons**: Customers frequently mention their excellent workmanship and professional crew. They are particularly noted for their fence repair services and knowledgeable staff, which contributes to their high customer satisfaction [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/fence-builders/garden-oaks/rodolfo-fence-llc/).
+
+5. **Texas Fence**
+   - **Rating**: 4.8 stars from 220 reviews
+   - **Reasons**: Texas Fence is celebrated for their beautiful, well-built fences and gates. They have been awarded the Angie&#x27;s List Super Service Award multiple times, reflecting their commitment to quality and customer service. They offer a wide variety of fencing materials and styles, catering to both residential and commercial needs [bestpickreports.com](https://www.bestpickreports.com/fences/houston/texas-fence).
+
+These companies are highly rated due to their commitment to quality, customer service, and a wide range of services offered.</pre></details></div><div class='who'><b>Gemini</b> Garage &amp; Gate Service Pros, Midway Fence, Rodolfo Fence, LLC, Anchor Fence Houston, Advantage Fence, Inc.<details><summary>Read the full answer</summary><pre class='ans2'>Here are top-rated fence contractors serving the **Garden Oaks** neighborhood in Houston, Texas, along with reasons why each is highly recommended:
+
+---
+
+### 1. Garage &amp; Gate Service Pros
+* **Location:** 814 Thornton Rd, Houston, TX 77018 *(Located right in the Garden Oaks area)*
+* **Rating:** 4.8 / 5 (300+ reviews)
+* **Phone:** (281) 247-3071
+* **Why Choose Them:** 
+  * **Local Presence:** Operating directly out of 77018, they offer fast response times for Garden Oaks residents [garageservicepros.com](https://www.garageservicepros.com/gate-repair-houston/?utm_source=organic&amp;utm_medium=GMB&amp;utm_campaign=Google%20My%20Business).
+  * **Specialization:** Excellent choice if your fencing project includes custom driveway gates, automatic gate operators, metal fencing, or integrated garage door solutions.
+
+---
+
+### 2. Midway Fence
+* **Location:** Serving Garden Oaks, Oak Forest, &amp; The Heights
+* **Phone:** (832) 844-8177
+* **Website:** [midwayfence.net](https://www.midwayfence.net/)
+* **Why Choose Them:**
+  * **Neighborhood Focus:** They specifically focus on the immediate Garden Oaks, Oak Forest, and Heights communities.
+  * **Decades of Experience:** Backed by over 25 years in the fence industry, specializing in everything from small repairs to complete custom wood and iron installations [midwayfence.net](https://www.midwayfence.net/).
+
+---
+
+### 3. Rodolfo Fence, LLC
+* **Location:** 101 Wellington St, Houston, TX 77076 *(Serving Garden Oaks &amp; nearby neighborhoods)*
+* **Rating:** 4.9 / 5 (80+ reviews) | **BBB Rating:** A+ Accredited [bbb.org](https://www.bbb.org/us/tx/houston/profile/fence-contractors/rodolfo-fence-llc-0915-90042196)
+* **Phone:** (713) 513-0974
+* **Why Choose Them:**
+  * **Honesty &amp; Workmanship:** Customers frequently praise them for fair quotes, honesty regarding repair vs. full replacement, and quick turnaround times (often finishing replacement jobs in 1–2 days) [bestprosintown.com](https://www.bestprosintown.com/tx/houston/rodolfo-fence-llc-/), [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/fence-builders/garden-oaks/rodolfo-fence-llc/).
+  * **Versatility:** Offers cedar wood fencing, iron/aluminum gates, staining, and post-storm repairs [bbb.org](https://www.bbb.org/us/tx/houston/profile/fence-contractors/rodolfo-fence-llc-0915-90042196).
+
+---
+
+### 4. Anchor Fence Houston
+* **Location:** 803 E Whitney St, Houston, TX 77022 *(Just east of Garden Oaks)*
+* **Rating:** 4.6 / 5
+* **Phone:** (713) 699-0723
+* **Website:** [anchortexas.com](http://www.anchortexas.com/)
+* **Why Choose Them:**
+  * **Proximity &amp; Reliability:** Situated right near Northline/Garden Oaks, offering convenient site visits and estimates.
+  * **Commercial &amp; Residential:** Longstanding local contractor capable of handling residential boundary fencing as well as heavy-duty security fencing.
+
+---
+
+### 5. Advantage Fence, Inc.
+* **Location:** 1415 N Loop W Suite 300-08, Houston, TX 77008 *(Just south of Garden Oaks along 610)*
+* **Rating:** 4.6 / 5
+* **Phone:** (713) 426-0670
+* **Website:** [advantage-fence.com](https://www.advantage-fence.com/)
+* **Why Choose Them:**
+  * **Professional Standards:** Highly rated for structured, professional installations and clear contract terms.
+  * **Range of Options:** Well-suited for high-quality wood privacy fences, custom gates, and decorative perimeter fencing tailored to Greater Heights and Garden Oaks properties.
+
+---
+
+### Quick Tips for Hiring in Garden Oaks:
+* **Garden Oaks Civic Club / Deed Restrictions:** Make sure to check any specific neighborhood deed restrictions or setback rules regarding fence height and materials before starting construction.
+* **Property Lines:** Many historic plots in Garden Oaks have mature trees and shared boundary lines—ask contractors if they handle boundary line confirmation and utility locating (811) prior to digging post holes.</pre></details></div><div class='who'><b>Perplexity</b> Texas Fence, Southwestern Fence Company, Advantage Fence, Superior Fence &amp; Rail, DT FENCE<details><summary>Read the full answer</summary><pre class='ans2'>For **Garden Oaks, Houston**, the strongest options in the results are **Texas Fence**, **Southwestern Fence Company**, **Advantage Fence**, **Superior Fence &amp; Rail**, and **Houston-based local pros like DT FENCE**. These stand out for a mix of ratings, local service area coverage, review volume, and long-standing reputations.[2][3][4][5][8][12][17]
+
+- **Texas Fence** — Best overall pick for broad credibility. It appears repeatedly in Houston fence rankings, has a **4.8 rating with 220 reviews** on Best Pick Reports, and is described there as a local Houston company focused on residential and commercial fencing with strong customer service.[12][13] It also shows up in Houzz Houston listings with a **4.7 average rating** and 3 reviews, which supports its presence in the metro market.[4]
+
+- **Southwestern Fence Company** — Best for longevity and local trust. Houston365 lists it as a **“trusted fence contractor since 1937”** serving Garden Oaks &amp; Oak Forest, which is a strong signal for neighborhood relevance and long operating history.[2]
+
+- **Advantage Fence** — Best for neighborhood service coverage. Its Houston page explicitly says it serves **Garden Oaks** as part of the areas covered in Houston, which makes it a relevant option for residents in the neighborhood.[3]
+
+- **Superior Fence &amp; Rail** — Best for reputation at scale. The company says it has **36,217 certified reviews** and a **4.8 average star rating**, which is a strong indicator of consistent customer satisfaction, though the page is for Southeast Houston rather than Garden Oaks specifically.[8]
+
+- **DT FENCE** — Best local neighborhood match. Yellow Pages lists DT FENCE in Houston with the neighborhood tags **Oak Forest - Garden Oaks** and an address on **W 34th St**, placing it very close to the area you asked about.[5]
+
+- **Site Solutions of Houston LLC** — Strong if you want a highly rated installer. Houzz lists it at **5.0 stars** with **15 reviews** among Houston fence companies and installers, though the result is Houston-wide rather than Garden Oaks-specific.[4][14]
+
+- **Mendiola Remodeling &amp; Construction LLC** — Another top-rated Houston option. Houzz shows it at **5.0 stars** with **23 reviews**, suggesting strong customer feedback for fence-related work in the Houston area.[4][14]
+
+- **Southland Fence &amp; Supply Co** — Solid established Houston option. Houzz lists it at **4.6 stars** with **18 reviews**, and it appears in multiple Houston-area fence directories.[4][11][19]
+
+If you want the **best short list for Garden Oaks specifically**, I’d start with **Southwestern Fence Company**, **Advantage Fence**, and **DT FENCE** for neighborhood fit, then compare them with **Texas Fence** and **Superior Fence &amp; Rail** for broader review strength and scale.[2][3][5][8][12]
+
+If you want, I can also turn this into a **ranked top 5 by value, quality, and Garden Oaks proximity**.</pre></details></div></details></div></section>
+
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for fence companies in Garden Oaks, Houston and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for Jorge Torres Fence and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>

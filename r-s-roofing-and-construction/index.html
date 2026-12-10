@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>R&amp;S Roofing and Construction AI Audit</title>
+<meta name="description" content="How R&amp;S Roofing and Construction shows up when people ask AI assistants for roofing contractors in Katy.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for R&amp;S Roofing and Construction &middot; Katy</span><h1>R&amp;S Roofing and Construction</h1><p class="sub">roofing contractors &middot; AI search results</p><p class="verdict">We asked 3 AI assistants for roofing contractors in Katy 5 different ways, and none of them recommended R&amp;S Roofing and Construction.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>0 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>15</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for roofing contractors in Katy, these are the names that come up.</p><div class='rk'><div><b>Texas Roofing &amp; Leak Repair</b><div class='ct'>named in 11 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Apex Roofing Solutions, Inc.</b><div class='ct'>named in 10 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Remedy Roofing</b><div class='ct'>named in 10 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Texan Roofing</b><div class='ct'>named in 10 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Onit Roofing</b><div class='ct'>named in 7 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Craddock Roofing</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Rose Roofing Inc.</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Holden Roofing</b><div class='ct'>named in 4 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk me'><div><b>R&amp;S Roofing and Construction</b><div class='ct'>named in 0 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class=''>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best roofing contractors in Katy?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Texan Roofing, Apex Roofing Solutions, Inc., Texas Roofing &amp; Leak Repair, Remedy Roofing, Waggoner Roofing &amp; Restorations LLC<details><summary>Read the full answer</summary><pre class='ans2'>If you&#x27;re looking for top-rated roofing contractors in Katy, Texas, here are some of the best options based on customer reviews and ratings:
+
+1. **Texan Roofing** - Located at 6819 Hwy Blvd #590, Texan Roofing is highly rated with a 5.0-star rating from 321 reviews. They offer 24-hour service throughout the week [exa.ai](https://exa.ai/library/places?ids=q0kwnbx45lr%2Cnzk9h2kfxct%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Cksrfg4c1r19%2Cz1q5gn64sj4%2Ccm6f9tbmzsq%2Clv99qddc1bn).
+
+2. **Apex Roofing Solutions, Inc.** - This contractor is located at 1002 Drexel Dr and also boasts a 5.0-star rating from 212 reviews. They are open 24 hours every day [exa.ai](https://exa.ai/library/places?ids=q0kwnbx45lr%2Cnzk9h2kfxct%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Cksrfg4c1r19%2Cz1q5gn64sj4%2Ccm6f9tbmzsq%2Clv99qddc1bn).
+
+3. **Texas Roofing &amp; Leak Repair** - With a 4.9-star rating from 235 reviews, this company is located at 25145 Star Ln #1102. They are open Monday through Friday [exa.ai](https://exa.ai/library/places?ids=q0kwnbx45lr%2Cnzk9h2kfxct%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Cksrfg4c1r19%2Cz1q5gn64sj4%2Ccm6f9tbmzsq%2Clv99qddc1bn).
+
+4. **Remedy Roofing** - Located at 1626 Avenue D, Remedy Roofing has a 4.6-star rating from 439 reviews and is open every day [exa.ai](https://exa.ai/library/places?ids=q0kwnbx45lr%2Cnzk9h2kfxct%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Cksrfg4c1r19%2Cz1q5gn64sj4%2Ccm6f9tbmzsq%2Clv99qddc1bn).
+
+5. **Waggoner Roofing &amp; Restorations LLC** - This company is rated 5.0 stars from 132 reviews and is located at 25311 Kingsland Blvd #110. They offer services Monday through Saturday [exa.ai](https://exa.ai/library/places?ids=q0kwnbx45lr%2Cnzk9h2kfxct%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Cksrfg4c1r19%2Cz1q5gn64sj4%2Ccm6f9tbmzsq%2Clv99qddc1bn).
+
+These contractors are well-regarded for their quality of service and customer satisfaction. Be sure to contact them directly for more information on their services and availability.</pre></details></div><div class='who'><b>Gemini</b> Texan Roofing, Apex Roofing Solutions, Inc., Onit Roofing, Texas Roofing &amp; Leak Repair, Remedy Roofing, R&amp;S Roofing, Waggoner Roofing &amp; Restorations<details><summary>Read the full answer</summary><pre class='ans2'>Several highly rated roofing contractors in Katy, Texas, consistently receive top reviews for repairs, full replacements, and storm damage assessments:
+
+### **Top-Rated Local Roofers**
+
+1. **Texan Roofing**
+   * **Location:** 6819 Hwy Blvd, Katy
+   * **Overview:** One of Katy&#x27;s most well-known roofing companies, holding a 5.0-star rating across hundreds of reviews. They offer 24/7 service for emergency roof repairs, storm damage inspections, and full replacements.
+   * **BBB Rating:** A+
+
+2. **Apex Roofing Solutions, Inc.**
+   * **Location:** 1002 Drexel Dr, Katy
+   * **Overview:** Maintains a 5.0-star rating across local review platforms. Known for reliable residential roofing services, clear communication, and quick project turnarounds.
+
+3. **Onit Roofing**
+   * **Location:** Katy, TX
+   * **Overview:** Extremely well-reviewed locally with over 300 5-star ratings. They specialize in residential shingle roofing, inspections, and insurance claims assistance.
+
+4. **Texas Roofing &amp; Leak Repair**
+   * **Location:** 25145 Star Ln, Katy
+   * **Overview:** A top pick specifically for leak diagnostics and targeted roof repairs, as well as full roof replacements.
+
+5. **Remedy Roofing**
+   * **Location:** 1626 Avenue D, Katy
+   * **Overview:** A long-standing, established roofing and home restoration company in the Katy area with a large team capable of handling both residential and commercial projects.
+   * **BBB Rating:** A+
+
+6. **R&amp;S Roofing**
+   * **Location:** 535 E Fernhurst Dr, Katy
+   * **Overview:** Consistently rated 5 stars for high-quality workmanship, gutter installations, and full re-roofs.
+
+7. **Waggoner Roofing &amp; Restorations**
+   * **Location:** 25311 Kingsland Blvd, Katy
+   * **Overview:** A popular local contractor with perfect customer review scores, focusing on residential roofing, restorations, and exterior cleaning.
+
+---
+
+### **Tips for Choosing a Contractor in Katy**
+* **Check Insurance &amp; Licensing:** Texas does not require a state-level license for roofer registration, so make sure your contractor carries sufficient general liability and workers&#x27; compensation insurance.
+* **Get Multiple Estimates:** Ask for itemized written quotes from at least 2–3 contractors before committing.
+* **Insurance Claims:** If you are dealing with hail or storm damage (common in the Greater Houston area), select a roofer experienced in working directly with your homeowner&#x27;s insurance adjuster.</pre></details></div><div class='who'><b>Perplexity</b> RJ Brothers Contractors and Roof, Holden Roofing, 314 Roofing, Brinkmann Quality Roofing Services, Craddock Roofing, Surface Roofing &amp; Construction, Rose Roofing, Remedy Roofing<details><summary>Read the full answer</summary><pre class='ans2'>The **best roofing contractors in Katy** depend on what you value most—reviews, warranty coverage, storm-response experience, or a Katy-local office. Based on the results provided, the strongest repeatedly mentioned names are **RJ Brothers Contractors and Roof**, **Holden Roofing**, **314 Roofing**, **Brinkmann Quality Roofing Services**, **Craddock Roofing**, **Surface Roofing &amp; Construction**, **Rose Roofing**, and **Remedy Roofing**.[1][3][5][6][10][13]
+
+A practical shortlist from the search results would be:
+
+- **RJ Brothers Contractors and Roof** — highlighted as having the **most customer reviews** in one Katy ranking, with **380 reviews** and a **4.9/5 average**.[1]
+- **Holden Roofing** — singled out in one guide as best for **City of Katy permits**, with **957 Google reviews** and Owens Corning’s **Platinum Preferred** tier.[5][8]
+- **314 Roofing** — described as strong for **documented inspections** and a very large review base, with about **1,190 reviews** and a **5.0 average**.[5]
+- **Craddock Roofing** — noted for **no-deposit re-roofing** and strong local recognition in Katy-area lists.[5][10]
+- **Surface Roofing &amp; Construction** — presented as a good fit for a **Katy office** and locally focused repair service.[6]
+- **Rose Roofing** — named **best overall Katy roofing company** in one local roundup.[10]
+- **Remedy Roofing** — says it is a **GAF Master Elite Contractor** and was voted “**Best Roofing Company**” by *LIVING magazine* and *The Katy Times*.[13]
+- **Katy Roofing and Remodeling** — listed by GAF as a Katy contractor and associated with GAF’s best-warranty-eligible tiering.[20]
+
+If you want the **most reliable way to choose**, prioritize contractors that show:
+- a strong recent review record,
+- manufacturer certification such as **GAF Master Elite** or **Owens Corning Platinum Preferred**,
+- clear workmanship warranty terms,
+- and a local presence or proven permit-handling experience in Katy.[2][5][8][11][20]
+
+A caution from the City of Katy guidance surfaced in Angi: avoid contractors who **solicit door-to-door after storms** or **demand full payment upfront**.[2]
+
+If you want, I can turn this into a **ranked top 5** based on **reviews**, **warranty**, or **best for storm damage repair**.</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable roofing contractors in Katy?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Texan Roofing, Apex Roofing Solutions, Inc., Remedy Roofing, Texas Roofing &amp; Leak Repair, Rose Roofing Inc., Craddock Roofing<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! Here are some reliable roofing contractors in Katy, Texas, based on customer reviews and ratings:
+
+1. **Texan Roofing** - Located at 6819 Hwy Blvd #590, this company has a 5.0 rating from 321 reviews. They are known for their quality service and reliability.
+
+2. **Apex Roofing Solutions, Inc.** - Situated at 1002 Drexel Dr, Apex Roofing Solutions also boasts a 5.0 rating from 212 reviews. They are praised for their professionalism and efficient service.
+
+3. **Remedy Roofing** - Found at 1626 Avenue D, Remedy Roofing has a 4.6 rating from 439 reviews. They are well-regarded for their comprehensive roofing services and customer satisfaction.
+
+4. **Texas Roofing &amp; Leak Repair** - Located at 25145 Star Ln #1102, this company has a 4.9 rating from 235 reviews. They specialize in leak repairs and have a strong reputation for quality work.
+
+5. **Rose Roofing Inc.** - Although not located directly in Katy, Rose Roofing is highly recommended for their long-standing reputation and quality service. They offer lifetime shingle coverage and have been serving the area since 1972. They hold an A+ rating with the BBB and have a 4.9 rating on Google from 415 reviews [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html).
+
+6. **Craddock Roofing** - Another top choice, Craddock Roofing has over 40 years of experience and offers 24/7 emergency services. They are BBB-accredited with an A+ rating and have a 4.9-star rating on Google [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html).
+
+These companies have been evaluated based on customer feedback, BBB accreditation, and their service offerings, making them reliable choices for roofing needs in Katy.</pre></details></div><div class='who'><b>Gemini</b> Remedy Roofing, Texan Roofing, Apex Roofing Solutions, Inc., R&amp;S Roofing, Texas Roofing &amp; Leak Repair, Rose Roofing Inc., Craddock Roofing<details><summary>Read the full answer</summary><pre class='ans2'>Several highly-rated and reliable roofing contractors operate in and around the Katy, Texas area [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html):
+
+---
+
+### **Top Local Katy Contractors**
+
+1. **Remedy Roofing**
+   * **Location:** 1626 Avenue D, Katy, TX [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html, bbb.org)
+   * **Rating:** BBB A+ Accredited [bbb.org](https://www.bbb.org/us/tx/katy/category/roofing-contractors), highly rated locally.
+   * **Services:** Full residential &amp; commercial roofing services, storm damage repair, full replacements.
+
+2. **Texan Roofing**
+   * **Location:** Katy, TX [prosgrade.com](https://prosgrade.com/roofers/katy)
+   * **Rating:** 5.0 stars (300+ reviews) [prosgrade.com](https://prosgrade.com/roofers/katy)
+   * **Services:** Roof installation, leak repairs, storm damage inspections, and shingle replacements.
+
+3. **Apex Roofing Solutions, Inc.**
+   * **Location:** 1002 Drexel Dr, Katy, TX
+   * **Rating:** 5.0 stars (200+ reviews) [prosgrade.com](https://prosgrade.com/roofers/katy)
+   * **Services:** Residential re-roofing, maintenance, emergency repairs, and insurance claim assistance.
+
+4. **R&amp;S Roofing**
+   * **Location:** 535 E Fernhurst Dr, Katy, TX [reviews.birdeye.com](https://reviews.birdeye.com/d/roofing/katy-tx/)
+   * **Rating:** 5.0 stars (300+ reviews) [reviews.birdeye.com](https://reviews.birdeye.com/d/roofing/katy-tx/)
+   * **Services:** Comprehensive home roofing, leak detection, flashing, and full tear-offs.
+
+5. **Texas Roofing &amp; Leak Repair**
+   * **Location:** 25145 Star Ln, Katy, TX [reviews.birdeye.com](https://reviews.birdeye.com/d/roofing/katy-tx/)
+   * **Rating:** 4.9 stars (200+ reviews) [reviews.birdeye.com](https://reviews.birdeye.com/d/roofing/katy-tx/)
+   * **Services:** Specialized leak repair, maintenance, and full roof replacement.
+
+---
+
+### **Established Houston-Area Roofers Serving Katy**
+
+* **Rose Roofing Inc.**
+  * Family-owned since 1972, holding an **Owens Corning Platinum Preferred** certification [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html). They offer lifetime shingle warranties, require no deposit upfront, and maintain an BBB A+ rating [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html).
+* **Craddock Roofing**
+  * In business for over 40 years [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html). They are certified as a **GAF Master Elite Contractor** and offer 24/7 emergency response services [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html).
+
+---
+
+### **Tips for Hiring a Roofer in Texas**
+* **Check for Professional Certifications:** Because Texas does not issue a statewide general contractor license for roofers [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html), prioritize companies certified by the **Roofing Contractors Association of Texas (RCAT)** or holding manufacturer statuses (like Owens Corning Platinum or GAF Master Elite) [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html).
+* **Avoid Large Upfront Deposits:** Trustworthy companies generally do not ask for a major initial deposit before materials or crews arrive on site [local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html).
+* **Verify Insurance:** Always request proof of general liability and workers&#x27; compensation insurance before signing a contract.</pre></details></div><div class='who'><b>Perplexity</b> Holden Roofing, Rose Roofing, Craddock Roofing, R&amp;S Roofing, Remedy Roofing, Reliable Roofing &amp; Restoration, Katy Roofing &amp; Remodeling, Texas Premier Contractors<details><summary>Read the full answer</summary><pre class='ans2'>Yes — based on the results, these appear to be the most **reliable roofing contractors in Katy** to start with:
+
+- **Holden Roofing** — strong ratings and a long history; one guide lists it as a top Katy roofer with **4.8 stars from 957 reviews** and **Owens Corning Platinum Preferred** status.[8]
+- **Rose Roofing** — highlighted by a local roundup as the **best overall Katy roofing company** and described as having a long-standing reputation for quality materials and customer service.[2][11]
+- **Craddock Roofing** — another top Katy pick in the local roundup, with **40+ years of experience** and membership in the **NRCA** and **RCAT**.[2]
+- **R&amp;S Roofing** — shows **5.0 stars from 312 Google reviews**, **BBB A+ accreditation**, and **GAF certification**.[4]
+- **Remedy Roofing** — appears in both the **GAF** contractor directory and local Katy rankings, suggesting solid local presence and certification.[7][3]
+- **Reliable Roofing &amp; Restoration** — listed in Katy-specific directories and review sites with **4.7 stars** and local service in Katy.[9][16][13]
+- **Katy Roofing &amp; Remodeling** — listed by GAF with **4.7 stars** and a Katy address, which is a useful credibility signal.[14]
+- **Texas Premier Contractors** — listed by Owens Corning among Katy-area contractors meeting its standards.[1]
+
+A practical way to narrow your choice is to prioritize contractors with at least one of these signals: **manufacturer certification** such as Owens Corning or GAF, **BBB accreditation**, and **many recent reviews**.[1][4][7][8] The City of Katy Building Department also advises avoiding contractors who solicit door-to-door after storms or demand full payment upfront.[6]
+
+If you want, I can turn this into a short **top 3 recommendation list** based on whether you care most about **price, storm repair, premium warranties, or fastest availability**.</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of roofing contractors in Katy that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Texan Roofing, Apex Roofing Solutions, Inc., Remedy Roofing, Texas Roofing &amp; Leak Repair, Terzo Roofing LLC<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of roofing contractors in Katy, Texas, that you might consider:
+
+1. **Texan Roofing**  
+   - Address: 6819 Hwy Blvd #590, Katy, TX 77493  
+   - Rating: 5.0 stars from 321 reviews  
+   - [Website](http://www.texanroofinginc.com/)
+
+2. **Apex Roofing Solutions, Inc.**  
+   - Address: 1002 Drexel Dr, Katy, TX 77493  
+   - Rating: 5.0 stars from 212 reviews  
+   - [Website](http://apex-roofs.com/)
+
+3. **Remedy Roofing**  
+   - Address: 1626 Avenue D, Katy, TX 77493  
+   - Rating: 4.6 stars from 439 reviews  
+   - [Website](https://remedyroofing.com/)
+
+4. **Texas Roofing &amp; Leak Repair**  
+   - Address: 25145 Star Ln #1102, Katy, TX 77494  
+   - Rating: 4.9 stars from 235 reviews  
+   - [Website](https://texasroofingandleakrepair.com/)
+
+5. **Terzo Roofing LLC**  
+   - Address: 1415 East Ave Suite A, Katy, TX 77493  
+   - Rating: 5.0 stars from 37 reviews  
+   - [Website](https://www.terzoroofingtexas.com/)
+
+These contractors are highly rated and offer a range of roofing services in the Katy area.</pre></details></div><div class='who'><b>Gemini</b> Texan Roofing, Remedy Roofing, Apex Roofing Solutions, Inc., Level Up Roofing &amp; Construction, Texas Roofing &amp; Leak Repair<details><summary>Read the full answer</summary><pre class='ans2'>Here is a curated short list of top-rated, locally established roofing contractors in Katy, TX [prosgrade.com](https://prosgrade.com/roofers/katy):
+
+### 1. **Texan Roofing**
+* **Specialties:** Residential roof replacement, repairs, storm damage repair, leak inspections.
+* **Why consider them:** Long-standing local Katy presence with outstanding 5.0-star customer feedback across hundreds of reviews [prosgrade.com](https://prosgrade.com/roofers/katy). Known for prompt communication and clean job sites.
+* **Phone:** (281) 391-9600 [bbb.org](https://www.bbb.org/us/tx/katy/category/roofing-contractors)
+
+### 2. **Remedy Roofing**
+* **Specialties:** Full residential and commercial roofing, storm restoration, insurance claim navigation.
+* **Why consider them:** Headquartered right in Katy (Avenue D), Remedy Roofing is one of the largest and most established roofing companies in the area [bestofkaty.org](https://www.bestofkaty.org/category/11714/home-services-real-estate/best-roofing-company). Holds an A+ BBB rating [bbb.org](https://www.bbb.org/us/tx/katy/category/roofing-contractors) and frequently earns local community awards [bestofkaty.org](https://www.bestofkaty.org/category/11714/home-services-real-estate/best-roofing-company).
+* **Phone:** (281) 391-8555 [bestofkaty.org](https://www.bestofkaty.org/category/11714/home-services-real-estate/best-roofing-company)
+
+### 3. **Apex Roofing Solutions, Inc.**
+* **Specialties:** Residential roof replacement, shingle repairs, gutter installation.
+* **Why consider them:** Active Katy Chamber of Commerce member [bestofkaty.org](https://www.bestofkaty.org/category/11714/home-services-real-estate/best-roofing-company) with consistently high ratings [birdeye.com](https://reviews.birdeye.com/d/roofing/katy-tx/). Recognized for detailed estimates, transparent pricing, and quality workmanship.
+* **Phone:** (281) 744-9841 [bestofkaty.org](https://www.bestofkaty.org/category/11714/home-services-real-estate/best-roofing-company)
+
+### 4. **Level Up Roofing &amp; Construction**
+* **Specialties:** Residential roofing, GAF Master Elite® certified installations, exterior repairs.
+* **Why consider them:** Holding the GAF Master Elite® designation places them in the top tier of factory-certified roofers, allowing them to offer enhanced manufacturer warranties on shingle installations [bestofkaty.org](https://www.bestofkaty.org/category/11714/home-services-real-estate/best-roofing-company).
+* **Phone:** (346) 608-4834 [bestofkaty.org](https://www.bestofkaty.org/category/11714/home-services-real-estate/best-roofing-company)
+
+### 5. **Texas Roofing &amp; Leak Repair**
+* **Specialties:** Emergency leak repair, preventative maintenance, full roof replacements.
+* **Why consider them:** Highly rated choice if you are dealing with an active leak or localized storm damage [prosgrade.com](https://prosgrade.com/roofers/katy). They specialize in pinpointing hard-to-find roof leaks before recommending a complete teardown.
+* **Phone:** (832) 947-3783
+
+---
+
+### Tips Before You Hire:
+* **Get 2–3 Quotes:** Have a few contractors perform a free inspection and provide written estimates detailing materials, labor, and clean-up costs.
+* **Verify Insurance &amp; Licensing:** Ensure the company carries general liability insurance and workers&#x27; compensation coverage suitable for Texas residential work.
+* **Ask About Warranties:** Compare both the **manufacturer warranty** (on materials) and the **workmanship warranty** (offered by the contractor for labor).</pre></details></div><div class='who'><b>Perplexity</b> Heritage Roofing &amp; Construction, Callen Roofing Co., Quick Roofing, Fire-Tec Roofing and Construction LLC, Onit Roofing, Remedy Roofing, Reynolds Roofing TX, Katy Roofing &amp; Remodeling<details><summary>Read the full answer</summary><pre class='ans2'>Here’s a **short list of Katy roofing contractors** worth considering, based on the directories and contractor listings in the search results:
+
+- **Heritage Roofing &amp; Construction** — listed by Owens Corning as a Katy contractor and shown as an Owens Corning Platinum Preferred contractor.[1]
+- **Callen Roofing Co.** — listed by Owens Corning in Katy and also appears in other Katy roofer directories.[1][2]
+- **Quick Roofing** — listed by Owens Corning and Call Chang as a Katy roofer.[1][2]
+- **Fire-Tec Roofing and Construction LLC** — listed by Owens Corning and Call Chang.[1][2]
+- **Onit Roofing** — listed by Owens Corning, Call Chang, and Expertise’s Katy roofer roundup.[1][2][6]
+- **Remedy Roofing** — listed by GAF as a best roofer in Katy with a 4.6 rating from 447 reviews.[8]
+- **Reynolds Roofing TX** — featured by Expertise as a “Best Roofers Serving Katy.”[6]
+- **Katy Roofing &amp; Remodeling** — appears in BBB and Yellow Pages listings, and the company identifies itself as an established roofer in Katy.[10][11][15]
+
+If you want, I can also narrow this to the **best-reviewed**, **certified**, or **local family-owned** options.</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which roofing contractors in Katy have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Onit Roofing, Texan Roofing, Apex Roofing Solutions, Inc., R&amp;S Roofing, Texas Roofing &amp; Leak Repair<details><summary>Read the full answer</summary><pre class='ans2'>In Katy, several roofing contractors are highly regarded for their excellent reputation. Here are some of the top-rated options:
+
+1. **Onit Roofing** - Known for its outstanding service, Onit Roofing has a perfect 5.0 rating from 329 reviews, making it one of the most reputable roofing contractors in Katy [prosgrade.com](https://prosgrade.com/roofers/katy).
+
+2. **Texan Roofing** - This contractor also boasts a 5.0 rating, with 321 reviews highlighting their reliability and quality of work [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Ccm6f9tbmzsq%2Cmqr6mby425p%2Cksrfg4c1r19%2Ccg3kqpb5tlp%2Cz1q5gn64sj4).
+
+3. **Apex Roofing Solutions, Inc.** - With a 5.0 rating from 212 reviews, Apex Roofing Solutions is praised for their professionalism and customer service [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Ccm6f9tbmzsq%2Cmqr6mby425p%2Cksrfg4c1r19%2Ccg3kqpb5tlp%2Cz1q5gn64sj4).
+
+4. **R&amp;S Roofing** - This company also maintains a 5.0 rating, backed by 276 reviews, indicating a strong reputation in the community [prosgrade.com](https://prosgrade.com/roofers/katy).
+
+5. **Texas Roofing &amp; Leak Repair** - With a 4.9 rating from 235 reviews, this contractor is noted for their expertise in leak repairs and overall roofing services [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Ccm6f9tbmzsq%2Cmqr6mby425p%2Cksrfg4c1r19%2Ccg3kqpb5tlp%2Cz1q5gn64sj4).
+
+These contractors are highly recommended based on customer reviews and ratings, indicating their strong reputation in the Katy area.</pre></details></div><div class='who'><b>Gemini</b> Rose Roofing Inc., Texan Roofing, Apex Roofing Solutions, Inc., Onit Roofing, Texas Roofing &amp; Leak Repair, R&amp;S Roofing, Craddock Roofing<details><summary>Read the full answer</summary><pre class='ans2'>Several local roofing contractors in Katy, Texas, consistently receive high praise from homeowners for their workmanship, customer service, and reliability. These companies have established strong reputations across platforms like Google, the Better Business Bureau (BBB), Angi, and local review sites:
+
+### Highly-Rated Katy-Area Roofers
+* **Rose Roofing Inc.** ([local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html)) 
+  * **Highlights:** Family-owned through three generations since 1972. They are an Owens Corning Platinum Preferred Contractor with an A+ BBB rating and consistently maintain near-perfect ratings across major review platforms.
+* **Texan Roofing** ([prosgrade.com](https://prosgrade.com/roofers/katy))
+  * **Highlights:** Holds a 5.0 rating with over 300 customer reviews. Known for responsive customer service and 24/7 availability for emergency roof repairs.
+* **Apex Roofing Solutions, Inc.** ([bestprosintown.com](https://www.bestprosintown.com/tx/katy/roofing/))
+  * **Highlights:** Maintains a 5.0 rating across hundreds of reviews. Frequently recommended in local forums for navigating complex insurance claims and hail damage restoration.
+* **Onit Roofing** ([prosgrade.com](https://prosgrade.com/roofers/katy))
+  * **Highlights:** Extremely high review volume with a 5.0 average rating. Recognized locally for strong community ties and thorough post-installation check-ins.
+* **Texas Roofing &amp; Leak Repair** ([bestprosintown.com](https://www.bestprosintown.com/tx/katy/roofing/))
+  * **Highlights:** Maintains a 4.9+ rating and is widely praised for fast diagnostic inspections, quick turnarounds on leak fixes, and fair pricing.
+* **R&amp;S Roofing** ([prosgrade.com](https://prosgrade.com/roofers/katy))
+  * **Highlights:** Consistently rated 5 stars across hundreds of local reviews for quality full-roof replacements and customer communication.
+* **Craddock Roofing** ([local.yahoo.com](https://local.yahoo.com/roofing/article/best-roofing-companies-katy-texas-100042280.html))
+  * **Highlights:** Serving Katy and Greater Houston for over 40 years. Certified as a GAF Master Elite Contractor and CertainTeed Select ShingleMaster with an A+ BBB rating.
+
+---
+
+### Tips for Choosing the Right Katy Roofer:
+1. **Manufacturer Certifications:** Look for contractors certified as GAF Master Elite, Owens Corning Platinum Preferred, or CertainTeed Select ShingleMaster, as these allow companies to offer extended manufacturer warranties.
+2. **Local License &amp; Insurance:** Verify that the company carries sufficient general liability insurance and workers&#x27; compensation.
+3. **Storm Damage Expertise:** Given the severe weather and hail standard in Katy, ensure your chosen contractor has specific experience assisting with insurance claims and adjuster walkthroughs.</pre></details></div><div class='who'><b>Perplexity</b> RJ Brothers Contractors and Roof, Holden Roofing, Remedy Roofing, Katy Roofing and Remodeling<details><summary>Read the full answer</summary><pre class='ans2'>If you want the **best reputation**, the strongest names in Katy from the results are **RJ Brothers Contractors and Roof**, **Holden Roofing**, **Remedy Roofing**, and **Katy Roofing and Remodeling**. These stand out because they appear in “best of” or highly rated contractor listings and/or hold premium manufacturer credentials like GAF Master Elite or Owens Corning Preferred/Platinum status.[1][3][5][8][13][20]
+
+A practical shortlist from the search results would be:
+
+- **RJ Brothers Contractors and Roof** — listed as the “Best Roofing Company” in Best of Katy, and also noted as having the most customer reviews in one Katy ranking with **380 reviews** and a **4.9/5 average**.[1][3]
+- **Holden Roofing** — highlighted in a 2026 Katy roofer guide as having **957 Google reviews** and Owens Corning’s **Platinum Preferred** tier, which the manufacturer says is a top-tier status for professionalism and reliability.[5][8]
+- **Remedy Roofing** — says it is GAF Master Elite, has a BBB Gold Star Award since 2006, and was voted “Best Roofing Company” by local publications.[13]
+- **Katy Roofing and Remodeling** — shown on GAF’s contractor directory, which indicates it is part of GAF’s Master Elite network associated with the company’s best warranties.[20]
+- **Rose Roofing** — selected as “best overall Katy roofing company” in one local roundup, though that source is more editorial than review-based.[10]
+
+If you want the **most reputation-backed choice**, I’d weight the list this way:
+
+1. **RJ Brothers Contractors and Roof** for volume of positive customer feedback.[1][3]
+2. **Holden Roofing** for review volume plus elite manufacturer status.[5][8]
+3. **Remedy Roofing** for long-running local recognition and BBB/GAF credentials.[13]
+4. **Katy Roofing and Remodeling** for GAF elite status.[20]
+
+If you’d like, I can also narrow this to the **best roofers for storm damage**, **best for warranties**, or **best for budget pricing** in Katy.</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated roofing contractors in Katy, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Apex Roofing Solutions, Inc., Texan Roofing, Onit Roofing, Texas Roofing &amp; Leak Repair, Waggoner Roofing &amp; Restorations LLC<details><summary>Read the full answer</summary><pre class='ans2'>When looking for top-rated roofing contractors in Katy, Texas, several companies stand out due to their excellent customer reviews, service quality, and reliability. Here are some of the top-rated roofing contractors in the area:
+
+1. **Apex Roofing Solutions, Inc.**  
+   Apex Roofing Solutions is highly rated with a perfect score of 5.0 from 212 reviews. Customers appreciate their prompt service, attention to detail, and the personal involvement of the owner in resolving issues. They are known for handling insurance claims efficiently and providing thorough inspections and repairs [apex-roofs.com](https://apex-roofs.com/reviews).
+
+2. **Texan Roofing**  
+   Texan Roofing also boasts a 5.0 rating from 321 reviews. They are praised for their comprehensive service, which includes thorough inspections and clear communication about repair versus replacement options. Their ability to handle storm damage quickly and efficiently is a noted strength [prosgrade.com](https://prosgrade.com/roofers/katy).
+
+3. **Onit Roofing**  
+   Onit Roofing is another top contender with a 5.0 rating from 373 reviews. Customers highlight their professionalism, attention to detail, and excellent customer service. They are known for providing detailed photo documentation of repairs and maintaining clear communication throughout the process [birdeye.com](https://reviews.birdeye.com/onit-roofing-164723207370484).
+
+4. **Texas Roofing &amp; Leak Repair**  
+   With a rating of 4.9 from 235 reviews, Texas Roofing &amp; Leak Repair is recognized for their quick response times and thorough inspections. They are particularly noted for their ability to handle both minor repairs and full roof replacements efficiently [bestprosintown.com](https://www.bestprosintown.com/tx/katy/roofing/).
+
+5. **Waggoner Roofing &amp; Restorations LLC**  
+   This company has a perfect 5.0 rating from 132 reviews. They are appreciated for their professional cleaning services in addition to roofing, and their ability to handle complex restoration projects [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Ccm6f9tbmzsq%2Cmqr6mby425p%2Cksrfg4c1r19%2Clv99qddc1bn%2Cz1q5gn64sj4).
+
+These contractors are highly recommended for their reliability, quality of work, and customer satisfaction. When choosing a roofing contractor, consider their ability to handle local weather conditions, their response times, and the comprehensiveness of their service offerings.</pre></details></div><div class='who'><b>Gemini</b> Apex Roofing Solutions, Inc., Texan Roofing, Onit Roofing, Texas Roofing &amp; Leak Repair<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the top-rated roofing contractors serving Katy, Texas, along with key details about their reputations and services:
+
+---
+
+### **1. Apex Roofing Solutions, Inc.**
+* **Rating:** 5.0 ★ (200+ reviews) [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Ccm6f9tbmzsq%2Cksrfg4c1r19%2Clv99qddc1bn%2Cz1q5gn64sj4), [apex-roofs.com](https://apex-roofs.com/roofing-katy-tx)
+* **Location:** 1002 Drexel Dr, Katy, TX 77493 [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Ccm6f9tbmzsq%2Cksrfg4c1r19%2Clv99qddc1bn%2Cz1q5gn64sj4)
+* **Why focus on them:** 
+  * **Local Ownership:** Founded by a Katy native, they operate locally with a physical shop in Katy [apex-roofs.com](https://apex-roofs.com/roofing-katy-tx).
+  * **Strong Workmanship Warranty:** Offers a lifetime labor/workmanship warranty on full roof replacements [apex-roofs.com](https://apex-roofs.com/roofing-katy-tx).
+  * **Insurance Guidance:** Highly praised by homeowners for walking clients through complex storm and hail damage insurance claim processes [bestprosintown.com](https://www.bestprosintown.com/tx/katy/roofing/).
+
+---
+
+### **2. Texan Roofing**
+* **Rating:** 5.0 ★ (300+ reviews) [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Ccm6f9tbmzsq%2Cksrfg4c1r19%2Clv99qddc1bn%2Cz1q5gn64sj4)
+* **Location:** 6819 Hwy Blvd #590, Katy, TX 77493 [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Ccm6f9tbmzsq%2Cksrfg4c1r19%2Clv99qddc1bn%2Cz1q5gn64sj4)
+* **Why focus on them:** 
+  * **Consistently High Ratings:** Maintains near-perfect customer satisfaction across hundreds of review platforms [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Ccm6f9tbmzsq%2Cksrfg4c1r19%2Clv99qddc1bn%2Cz1q5gn64sj4), [prosgrade.com](https://prosgrade.com/roofers/katy).
+  * **Comprehensive Services:** Handles both residential and commercial roof installs, maintenance, and emergency storm repairs.
+  * **Speed &amp; Reliability:** Frequently highlighted by customers for fast turnaround times and detailed site cleanups.
+
+---
+
+### **3. Onit Roofing**
+* **Rating:** 5.0 ★ (300+ reviews) [prosgrade.com](https://prosgrade.com/roofers/katy), [reviews.birdeye.com](https://reviews.birdeye.com/d/roofing/katy-tx/)
+* **Location:** 29310 Kindle Way, Katy, TX 77494 [bestprosintown.com](https://www.bestprosintown.com/tx/katy/roofing/), [reviews.birdeye.com](https://reviews.birdeye.com/d/roofing/katy-tx/)
+* **Why focus on them:** 
+  * **Community Reputation:** Highly recognized across Katy neighborhood boards and local business networks [bestprosintown.com](https://www.bestprosintown.com/tx/katy/roofing/).
+  * **Responsive Communication:** Known for prompt initial inspections, detailed video/photo breakdowns of roof condition, and transparent pricing [bestprosintown.com](https://www.bestprosintown.com/tx/katy/roofing/).
+
+---
+
+### **4. Texas Roofing &amp; Leak Repair**
+* **Rating:** 4.9 ★ (200+ reviews) [exa.ai](https://exa.ai/library/places?ids=nzk9h2kfxct%2Cq0kwnbx45lr%2Cr0chwbj0m3w%2Ckl77msj3cx3%2Cwsfq7ww7kmg%2Cmqr6mby425p%2Ccm6f9tbmzsq%2Cksrfg4c1r19%2Clv99qddc1bn%2Cz1q5gn64sj4)
+* **Location:** 25145 Star Ln #1102, Katy, TX 77494 [exa.ai](https://exa.ai/library/places?ids=nzk9h2</pre></details></div><div class='who'><b>Perplexity</b> Holden Roofing, Onit Roofing, R&amp;S Roofing, Texas Roofing &amp; Leak Repair, Craddock Roofing<details><summary>Read the full answer</summary><pre class='ans2'>Here are **top-rated roofing contractors in Katy** based on the most consistently high ratings, review counts, and trade credentials in the provided results. The strongest overall candidates are **Holden Roofing, Onit Roofing, R&amp;S Roofing, Texas Roofing &amp; Leak Repair, and Craddock Roofing**.[1][2][11][12][17]
+
+| Contractor | Why it stands out |
+|---|---|
+| **Holden Roofing** | Listed as the **#1 rated roofer in Katy** in a 2026 ranking, with **4.8 stars from 957 Google reviews**, **Owens Corning Platinum Preferred** status, and a long company history dating to **1961**.[1] |
+| **Onit Roofing** | Ranked top on one directory for Katy with a **5.0 rating from 353 reviews**, which is a strong combination of perfect score and substantial review volume.[2] |
+| **R&amp;S Roofing** | Shows **5.0 stars from 306 reviews** on Birdeye and is described on its own site as a **5.0-star rated** Houston-area roofer serving Katy.[11][12] |
+| **Texas Roofing &amp; Leak Repair** | Appears repeatedly across Katy roofer directories and is described as **highly accredited**, with **BBB A+**, **CertainTeed Master Shingle Applicator**, and positive local reputation.[17] |
+| **Craddock Roofing** | Included among the **5 best rated roofers in Katy** and highlighted by local roundup coverage and association membership in the **National Roofing Contractors Association** and **Roofing Contractors Association of Texas**.[1][7] |
+
+A few other names also appear as strong contenders depending on what you value most:
+
+- **Rose Roofing** is identified by Yahoo Local as the **best overall Katy roofing company** for its long history, family leadership, and service variety.[7]
+- **Level Up Roofing &amp; Construction** is described as a **GAF Master Elite** contractor and **BBB A+ rated**, which are both meaningful quality signals.[8]
+- **M&amp;M Roofing Siding &amp; Windows** appears in GAF’s contractor directory for Katy, which suggests manufacturer recognition.[6]
+- **Katy Roofing and Remodeling** has a **4.7 rating from 25 reviews** on GAF, but the review volume is lower than the top names above.[18]
+
+If you want, I can also narrow this to:
+- **best for storm damage**
+- **best for roof replacement**
+- **best budget option**
+- **best with strongest warranty/credentials**</pre></details></div></details></div></section>
+
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for roofing contractors in Katy and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for R&amp;S Roofing and Construction and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>

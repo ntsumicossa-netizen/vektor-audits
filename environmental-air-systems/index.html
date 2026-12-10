@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Environmental Air Systems AI Audit</title>
+<meta name="description" content="How Environmental Air Systems shows up when people ask AI assistants for HVAC companies in Northwest Houston.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for Environmental Air Systems &middot; Northwest Houston</span><h1>Environmental Air Systems</h1><p class="sub">HVAC companies &middot; AI search results</p><p class="verdict">We asked 3 AI assistants for HVAC companies in Northwest Houston 5 different ways, and none of them recommended Environmental Air Systems.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>0 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>15</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for HVAC companies in Northwest Houston, these are the names that come up.</p><div class='rk'><div><b>Aire Serv of Houston Northwest</b><div class='ct'>named in 10 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Air Star Now</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Spring Branch AC</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Be Cool AC &amp; Heating</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Cool Master Air-conditioning &amp; Heating LLC</b><div class='ct'>named in 4 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>TemperaturePro Katy-Cypress / Houston NW</b><div class='ct'>named in 4 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Air Tech of Houston AC &amp; Plumbing</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Blue Label Services</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk me'><div><b>Environmental Air Systems</b><div class='ct'>named in 0 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class=''>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best HVAC companies in Northwest Houston?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Air Star Now, Spring Branch AC, Cool Master Air-conditioning &amp; Heating LLC, ELL Industries LLC, TruFlo Mechanical LLC<details><summary>Read the full answer</summary><pre class='ans2'>In Northwest Houston, several HVAC companies are highly rated for their services. Here are some of the top options:
+
+1. **Air Star Now** - Located at 6607 Flintlock Rd, this company is highly rated with a 5.0-star rating from 780 reviews. They offer 24-hour service throughout the week and are known for their professional cleaning services as well as HVAC solutions. More details can be found on their [website](https://www.airstarnow.com/?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=gbp-listing).
+
+2. **Spring Branch AC** - Situated at 6817 Flintlock Rd E, this company has a 4.9-star rating from 418 reviews. They are family-owned and veteran-operated, providing honest service with no sales pressure. They are open 24 hours from Monday to Saturday. Visit their [website](https://www.springbranchac.com/) for more information.
+
+3. **Cool Master Air-conditioning &amp; Heating LLC** - This company is located at 6999 W Little York Rd Unite E1 and has a 4.9-star rating from 150 reviews. They offer a range of services including professional cleaning and home improvement. Their [website](https://cool-master.us/) provides additional details.
+
+4. **ELL Industries LLC** - With a perfect 5.0-star rating from 22 reviews, ELL Industries is located at 13201 Northwest Fwy. They specialize in HVAC services and more information can be found on their [website](https://www.ellindustries.com/).
+
+5. **TruFlo Mechanical LLC** - This company also boasts a 5.0-star rating from 17 reviews and is located at 7025 W Tidwell Rd Ste h111. They offer 24-hour service every day of the week.
+
+These companies are known for their reliability, quality service, and customer satisfaction in the Northwest Houston area.</pre></details></div><div class='who'><b>Gemini</b> Air Star Now, Spring Branch AC, Mr. Cool AC &amp; Heating, Malek Service Company, Aire Serv of Houston Northwest, Blue Label Services<details><summary>Read the full answer</summary><pre class='ans2'>Several highly rated HVAC companies serve the Northwest Houston area (including Cypress, Jersey Village, Spring Branch, Tomball, and the NW Freeway corridor). 
+
+### 1. Air Star Now
+* **Location / Coverage:** Northwest Houston (Flintlock Rd / NW Freeway area) [[exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Cv5y3js3m79f)]
+* **Highlights:** Holds a 5.0-star rating across hundreds of reviews [[exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Cv5y3js3m79f)]. Operates 24/7 offering full HVAC services and indoor air quality/cleaning [[exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Cv5y3js3m79f)].
+
+### 2. Spring Branch AC
+* **Location / Coverage:** Spring Branch and Northwest Houston [[exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Cv5y3js3m79f)]
+* **Highlights:** Rated 4.9 stars with over 400 reviews [[exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Cv5y3js3m79f)]. Known for reliable 24-hour repair and service Monday through Saturday [[exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Cv5y3js3m79f)].
+
+### 3. Mr. Cool AC &amp; Heating
+* **Location / Coverage:** Cypress, Jersey Village, Copperfield, Bear Creek, Katy, and NW Houston [[mrcoolair.com](https://mrcoolair.com/)]
+* **Highlights:** Family-owned local provider operating since 1979 (45+ years of experience) [[mrcoolair.com](https://mrcoolair.com/)]. Offers same-day/next-day service with upfront pricing and no overtime fees for evenings or weekends [[mrcoolair.com](https://mrcoolair.com/)].
+
+### 4. Malek Service Company
+* **Location / Coverage:** Northwest Houston corridor (Cypress, Tomball, Spring, The Woodlands) [[malekservice.com](https://malekservice.com/lp/ac-repair-in-northwest-houston/)]
+* **Highlights:** Independent, family-owned business established in 1989 [[malekservice.com](https://malekservice.com/lp/ac-repair-in-northwest-houston/)]. Rated 4.7 stars across 1,400+ reviews, providing 24/7 emergency service and same-day scheduling [[malekservice.com](https://malekservice.com/lp/ac-repair-in-northwest-houston/)].
+
+### 5. Aire Serv of Houston Northwest
+* **Location / Coverage:** Cypress, Hockley, and Northwest Houston [[reviews.birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/cypress-tx/), [aireserv.com](https://www.aireserv.com/houston-northwest/)]
+* **Highlights:** Consistently rated 4.9 stars across 800+ customer reviews [[reviews.birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/cypress-tx/), [aireserv.com](https://www.aireserv.com/houston-northwest/)]. Known for flat-rate, upfront pricing by the job rather than the hour [[aireserv.com](https://www.aireserv.com/houston-northwest/)].
+
+### 6. Blue Label Services
+* **Location / Coverage:** Cypress / NW Houston [[reviews.birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/cypress-tx/)]
+* **Highlights:** 4.9-star rating with nearly 1,000 customer reviews, specializing in residential heating, AC repair, and maintenance [[reviews.birdeye.com](</pre></details></div><div class='who'><b>Perplexity</b> Be Cool AC &amp; Heating, Aire Serv of Houston Northwest, TemperaturePro Katy-Cypress / Houston NW, Air Tech of Houston AC &amp; Plumbing, Air Texas Mechanical<details><summary>Read the full answer</summary><pre class='ans2'>If you mean the *best HVAC companies that serve Northwest Houston*, the strongest options in the results are **Be Cool AC &amp; Heating**, **Aire Serv of Houston Northwest**, **TemperaturePro Katy-Cypress / Houston NW**, **Air Tech of Houston AC &amp; Plumbing**, and **Air Texas Mechanical**.[14][17][2][1][12]
+
+A practical shortlist, based on the results, would be:
+
+- **Be Cool AC &amp; Heating** — consistently positioned as a top Northwest Houston provider, with service in Champion Forest, Cypress, Spring, Tomball, Westfield, and Willowbrook, plus 24/7 emergency repairs and broad residential/commercial coverage.[14][5][7]
+- **Aire Serv of Houston Northwest** — explicitly branded for Northwest Houston HVAC service and described as serving both commercial and residential customers with dependable heating and cooling support.[17][6]
+- **TemperaturePro Katy-Cypress / Houston NW** — claims to be the number-one heating and central air conditioning provider in Northwest Houston, and says it was rated top HVAC provider by *Living Magazine* in 2024 and 2025.[2][9]
+- **Air Tech of Houston AC &amp; Plumbing** — a high-volume Houston company with a strong rating in the 2026 roundup, and a Northwest Houston branch serving the Champions/FM 1960 area with AC, heating, heat pumps, ductless systems, and 24/7 calls.[1]
+- **Air Texas Mechanical** — appears in Northwest Houston contractor listings and is described as a long-running Houston HVAC provider focused on repair and maintenance.[12]
+
+If you want the **best fit by need**, the results point to these distinctions:
+
+| Company | Best for | Why it stands out |
+|---|---|---|
+| Be Cool AC &amp; Heating | Northwest Houston homeowners wanting local coverage | Strong Northwest Houston focus, wide neighborhood coverage, 24/7 emergency service.[14][5] |
+| Aire Serv of Houston Northwest | Reliable standard HVAC service | Dedicated Northwest Houston branch with residential/commercial offerings.[17] |
+| TemperaturePro Katy-Cypress | Local reputation in NW Houston | Claims top local ranking and magazine recognition.[2] |
+| Air Tech of Houston AC &amp; Plumbing | Full-service coverage | Large review volume and broad HVAC/plumbing support.[1] |
+| Air Texas Mechanical | Traditional HVAC contractor | Listed among Northwest Houston contractors with long experience.[12] |
+
+A few caveats: some results are editorial “best of” lists, while others are company self-descriptions or directory listings, so the rankings are not fully standardized across sources.[1][6][14][17] If you want, I can narrow this to the **best 3 for emergency repair**, **best for replacements**, or **best budget-friendly options** in Northwest Houston.</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable HVAC companies in Northwest Houston?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Northwest Services, The Lee Thompson Co, Hi-Tech Mechanical Air Conditioning &amp; Heating, Aire Serv of Houston Northwest, RF Specialist<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! Here are some reliable HVAC companies in Northwest Houston:
+
+1. **Northwest Services**: This family-owned and operated company has been providing quality HVAC solutions since 1985. They offer a range of services for both residential and commercial properties, ensuring high standards of customer satisfaction [aplushouston.com](https://aplushouston.com/).
+
+2. **The Lee Thompson Co**: Known for their professional and knowledgeable technicians, The Lee Thompson Co offers efficient and prompt services with same-day appointments available. They are highly rated with a 4.9 out of 5 from 533 reviews and operate 24/7 [exa.ai](https://exa.ai/library/place/ky010bn50c2).
+
+3. **Hi-Tech Mechanical Air Conditioning &amp; Heating**: Established in 1992, this company combines state-of-the-art equipment with highly trained technicians. They are a Gold Star Member with the Better Business Bureau and provide services without unnecessary upselling [linkedin.com](https://linkedin.com/company/hi-tech-mechanical-air-conditioning-&amp;-heating).
+
+4. **Aire Serv of Houston Northwest**: Aire Serv provides high-quality, dependable HVAC services with upfront pricing. They offer a wide range of services including emergency HVAC services, maintenance, and air purification [aireserv.com](https://www.aireserv.com/houston-northwest/).
+
+5. **RF Specialist**: With 25 years of experience, RF Specialist offers both residential and commercial HVAC services, including air conditioning, heating, and duct cleaning. They are licensed in Texas and serve a wide area including Houston, Cypress, and The Woodlands [rfspecialist.com](https://www.rfspecialist.com/).
+
+These companies are well-regarded for their expertise and customer service, making them reliable choices for HVAC needs in Northwest Houston.</pre></details></div><div class='who'><b>Gemini</b> Mr. Cool AC &amp; Heating, Turbo Home Services, Texas Star Heating &amp; Cooling, Hi-Tech Mechanical Air Conditioning &amp; Heating<details><summary>Read the full answer</summary><pre class='ans2'>Here are several highly rated and established HVAC companies serving the Northwest Houston area (including Cypress, Jersey Village, Copperfield, Willowbrook, and Bear Creek):
+
+### 1. **Mr. Cool AC &amp; Heating**
+* **Known For:** Exceptional longevity, transparency, and quick response times.
+* **Key Highlights:** 
+  * Family-owned and operating in Northwest Houston since 1979 [mrcoolair.com].
+  * Offers same-day and next-day service options [mrcoolair.com].
+  * Flat-rate pricing with **no overtime fees** for evenings or weekends [mrcoolair.com].
+* **Areas Served:** Cypress, Jersey Village, Katy, and NW Houston (ZIPs 77040, 77041, 77065, 77084, 77095, etc.) [mrcoolair.com].
+* **License:** Licensed and insured (TACLB24041E), BBB Accredited [mrcoolair.com].
+
+### 2. **Turbo Home Services**
+* **Known For:** Transparent pricing and comprehensive home services (HVAC + Plumbing) [turbohomeservices.com].
+* **Key Highlights:** 
+  * **Free residential service calls and diagnostics** [turbohomeservices.com].
+  * Clear upfront written quotes before any work begins [turbohomeservices.com].
+  * Highly rated by local homeowners with a ~4.9 rating across hundreds of reviews [turbohomeservices.com].
+* **Location &amp; Contact:** Based on Breen Drive in NW Houston (77064) [turbohomeservices.com].
+* **License:** TACLB00084395E [turbohomeservices.com].
+
+### 3. **Texas Star Heating &amp; Cooling**
+* **Known For:** Hands-on service and personalized care [texasstarhvacr.com].
+* **Key Highlights:** 
+  * In business since 1981, offering owner-operated service [texasstarhvacr.com].
+  * Open 7 days a week (7 AM–6 PM) with same-day emergency repairs [texasstarhvacr.com].
+  * Specializes in central AC/furnace repair, maintenance tune-ups, and American Standard system installs [texasstarhvacr.com].
+* **Areas Served:** Cypress, Jersey Village, Copperfield, Bear Creek, Fairbanks, and Willowbrook [texasstarhvacr.com].
+* **License:** TACLA 27731C [texasstarhvacr.com].
+
+### 4. **Hi-Tech Mechanical Air Conditioning &amp; Heating**
+* **Known For:** Technical expertise and certified technicians [linkedin.com].
+* **Key Highlights:** 
+  * Serving NW Houston since 1992 [linkedin.com].
+  * BBB Gold Star Member with an A+ accreditation [linkedin.com].
+  * Employs NATE-certified technicians registered with the state of Texas [linkedin.com].
+  * Focuses on residential and light commercial systems [linkedin.com].
+
+---
+
+### Tips When Choosing an HVAC Contractor in Texas:
+1. **Verify the License:** Texas requires HVAC contractors to hold an active license from the *Texas Department of Licensing and Regulation (TDLR)*. Licenses generally start with &quot;TACLA&quot; or &quot;TACLB&quot; followed by numbers.
+2. **Upfront Estimates:** Always ask if the company charges a diagnostic fee and whether that fee is waived or applied toward the total cost if you approve the repair.
+3. **Warranties:** Confirm the warranty length on both the replacement parts (manufacturer) and labor (contractor guarantee).</pre></details></div><div class='who'><b>Perplexity</b> TemperaturePro Katy-Cypress, Be Cool AC &amp; Heating, Aire Serv of Houston Northwest, Northwind Air Conditioning, Heating &amp; Mechanical Services, Mr. Cool AC &amp; Heating, Superior Solutions, The Lee Thompson Co.<details><summary>Read the full answer</summary><pre class='ans2'>Yes—based on the results, these look like the more **reliable HVAC companies serving Northwest Houston**:
+
+- **TemperaturePro Katy-Cypress** — Positioned as a top HVAC provider in Northwest Houston, with strong customer ratings for work quality, professionalism, and responsiveness.[1]
+- **Be Cool AC &amp; Heating** — Serves Northwest Houston and markets itself as licensed and insured; it also appears in third-party review listings.[4][8]
+- **Aire Serv of Houston Northwest** — Described as dependable, backed by hundreds of positive reviews, and listed in a 2026 Houston HVAC roundup with a strong review score.[6][14]
+- **Northwind Air Conditioning, Heating &amp; Mechanical Services** — A locally owned company serving West and Northwest Houston, with claims of 24/7 availability and reliability in customer feedback.[5][12]
+- **Mr. Cool AC &amp; Heating** — Family-owned, serving Cypress and Northwest Houston since 1979, with same-day and next-day service claims.[11]
+- **Superior Solutions** — Based in Northwest Houston and presented as a reliable air conditioning and heating contractor.[3]
+- **The Lee Thompson Co.** — Serves Hockley and surrounding Northwest Houston communities, with service pages emphasizing fast, reliable work.[10]
+
+If you want, I can also narrow this to:
+- **best for emergency repairs**
+- **best for whole-home replacements**
+- **best-reviewed by customers**
+- **best options in Cypress, Katy, Jersey Village, or Willowbrook**</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of HVAC companies in Northwest Houston that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Air Innovations LLC, American Comfort Experts, TemperaturePro Northwest Houston, D Medina’s AC and Heating, Aire Serv of Houston Northwest<details><summary>Read the full answer</summary><pre class='ans2'>Here are some HVAC companies in Northwest Houston that you might consider:
+
+1. **Air Innovations LLC** - Known for a strong 4.7-star rating from over 1,300 reviews, located at 12507 Telge Rd, Cypress, TX 77429. Contact: (281) 830-2412 [houstonhomeservicedirectory.com](https://houstonhomeservicedirectory.com/nw-houston).
+
+2. **American Comfort Experts** - Holds a 4.9-star rating from nearly 600 reviews, located at 19518 Cypress Church Rd, Cypress, TX 77433. Contact: (281) 256-3433 [ratingsnearme.com](https://ratingsnearme.com/cypress-tx/hvac-reviews).
+
+3. **TemperaturePro Northwest Houston** - Offers 24/7 services and is located at 18701 Clay Rd Suite #800, Houston, TX 77084. Contact: (281) 201-5181 [temperaturepro.com](https://temperaturepro.com/katy-tx/service-area-northwest-houston/).
+
+4. **D Medina’s AC and Heating** - Provides a range of HVAC services with a focus on honest and reliable service, located at 14150 Huffmeister Rd Suite 200 #1029, Cypress, TX 77429. Contact: (713) 203-1593 [dmedinashvac.com](https://dmedinashvac.com/service-areas/northwest-houston-tx).
+
+5. **Aire Serv of Houston Northwest** - Offers a variety of HVAC services with upfront pricing, serving the Northwest Houston area. [aireserv.com](https://www.aireserv.com/houston-northwest/).</pre></details></div><div class='who'><b>Gemini</b> Air Innovations LLC, American Comfort Experts, Blue Label Services, TemperaturePro Northwest Houston, D Medina’s AC &amp; Heating<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of highly rated and established HVAC companies serving Northwest Houston (including the Cypress, US-290, and Beltway 8 corridors):
+
+1. **Air Innovations LLC** [ratingsnearme.com](https://ratingsnearme.com/cypress-tx/hvac-reviews)
+   * **Highlights:** One of the highest-rated and most-reviewed HVAC providers in the Northwest Houston area, known for comprehensive AC and heating repairs and system installations.
+   * **Phone:** (281) 830-2412 [houstonhomeservicedirectory.com](https://houstonhomeservicedirectory.com/nw-houston)
+
+2. **American Comfort Experts** [ratingsnearme.com](https://ratingsnearme.com/cypress-tx/hvac-reviews)
+   * **Highlights:** Consistently holds a ~4.9-star rating with hundreds of reviews, specializing in residential cooling, heating, ductwork, and emergency repairs.
+   * **Phone:** (281) 256-3433 [houstonhomeservicedirectory.com](https://houstonhomeservicedirectory.com/nw-houston)
+
+3. **Blue Label Services** [ratingsnearme.com](https://ratingsnearme.com/cypress-tx/hvac-reviews)
+   * **Highlights:** Excellent local customer sentiment, providing full-service HVAC maintenance, system replacements, and indoor air quality services across NW Houston.
+   * **Phone:** (832) 429-2209 [ratingsnearme.com](https://ratingsnearme.com/cypress-tx/hvac-reviews)
+
+4. **TemperaturePro Northwest Houston** [temperaturepro.com](https://temperaturepro.com/katy-tx/service-area-northwest-houston/)
+   * **Highlights:** Offers 24/7 emergency service, duct installation, and energy audits, serving areas like Copperfield, Willowbrook, Jersey Village, and Cypress.
+   * **Phone:** (281) 201-5181 [temperaturepro.com](https://temperaturepro.com/katy-tx/service-area-northwest-houston/)
+
+5. **D Medina’s AC &amp; Heating** [dmedinashvac.com](https://dmedinashvac.com/service-areas/northwest-houston-tx)
+   * **Highlights:** A family/locally owned business focusing heavily on Northwest Houston’s older housing stock and commercial corridors, offering honest, straightforward repair vs. replace assessments.
+   * **Phone:** (713) 203-1593 [dmedinashvac.com](https://dmedinashvac.com/service-areas/northwest-houston-tx)
+
+*Tip: Before booking, verify that the company holds an active Texas Department of Licensing and Regulation (TDLR) HVAC license and provides upfront estimates.*</pre></details></div><div class='who'><b>Perplexity</b> John Moore Services, Cool Care Heating and Air Conditioning, Primo Air Masters, Northwind Air Conditioning, Heating &amp; Mechanical Services, Inc., Aire Serv of Houston Northwest, Be Cool AC &amp; Heating, TemperaturePro of Houston NW, Northwest Services<details><summary>Read the full answer</summary><pre class='ans2'>Here’s a **short list of HVAC companies to consider in Northwest Houston**, based on local directory listings and company pages:
+
+- **John Moore Services** — listed in Northwest Houston HVAC directories with a Northwest Houston address.[1]
+- **Cool Care Heating and Air Conditioning** — appears in Northwest Houston heating contractor listings.[1]
+- **Primo Air Masters** — appears in Northwest Houston heating contractor listings.[1]
+- **Northwind Air Conditioning, Heating &amp; Mechanical Services, Inc.** — says it serves West Houston and Northwest Houston.[5]
+- **Aire Serv of Houston Northwest** — advertises HVAC and AC repair services for Northwest Houston.[13][19]
+- **Be Cool AC &amp; Heating** — described as a licensed and insured family-owned company serving Northwest Houston and surrounding areas.[3][18]
+- **TemperaturePro of Houston NW** — listed in Northwest Houston repair directories and associated with Northwest Houston service areas.[6][17]
+- **Northwest Services** — listed in Port Northwest Houston repair directories and described as family-owned and licensed since 1985.[6][20]
+
+If you want, I can also narrow this to **best-reviewed**, **24/7 emergency**, or **budget-friendly** options.</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which HVAC companies in Northwest Houston have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Air Star Now, Spring Branch AC, Aire Serv of Houston Northwest, Cool Master Air-conditioning &amp; Heating LLC, Malek Service Company<details><summary>Read the full answer</summary><pre class='ans2'>In Northwest Houston, several HVAC companies have established strong reputations based on customer reviews and ratings. Here are some of the top-rated companies:
+
+1. **Air Star Now** - This company is highly rated with a perfect score of 5.0 from 780 reviews. They offer 24-hour services throughout the week, making them a reliable choice for HVAC needs ([exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2Cd4g8wv62l9y%2C3fd7m62sfx9%2Cmpyxt4m1cpz%2Cjx8sxl2rjmj%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Ckvzb2cky3fz)).
+
+2. **Spring Branch AC** - With a rating of 4.9 from 418 reviews, Spring Branch AC is another reputable HVAC contractor in the area. They are open 24 hours from Monday to Saturday ([exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2Cd4g8wv62l9y%2C3fd7m62sfx9%2Cmpyxt4m1cpz%2Cjx8sxl2rjmj%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Ckvzb2cky3fz)).
+
+3. **Aire Serv of Houston Northwest** - This company has a strong reputation with a 4.9 rating from 831 reviews. They are known for their high-quality service and customer satisfaction ([birdeye.com](https://reviews.birdeye.com/aire-serv-of-houston-northwest-165400003187092)).
+
+4. **Cool Master Air-conditioning &amp; Heating LLC** - Rated 4.9 from 150 reviews, Cool Master offers professional HVAC services and is well-regarded in the community ([exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2Cd4g8wv62l9y%2C3fd7m62sfx9%2Cmpyxt4m1cpz%2Cjx8sxl2rjmj%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Ckvzb2cky3fz)).
+
+5. **Malek Service Company** - With a 4.7-star rating from over 1,456 reviews, Malek Service Company is a family-owned business known for its reliable and honest service in the Northwest Houston area ([malekservice.com](https://malekservice.com/lp/ac-repair-in-northwest-houston/)).
+
+These companies are recognized for their excellent customer service, reliability, and expertise in HVAC services.</pre></details></div><div class='who'><b>Gemini</b> Air Star Now, Blue Label Services, Aire Serv of Houston Northwest, Air Depot Cooling &amp; Heating, Spring Branch AC, Malek Service Company<details><summary>Read the full answer</summary><pre class='ans2'>Several HVAC companies serving Northwest Houston (including Cypress, Spring, Tomball, and the Jersey Village/77040 area) have established excellent reputations based on high customer satisfaction ratings and strong review volume:
+
+### **Top-Rated HVAC Companies in Northwest Houston**
+
+1. **Air Star Now** 
+   * **Reputation:** Consistently holds a **5.0/5 star rating** with nearly 800 reviews [exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2Cd4g8wv62l9y%2C3fd7m62sfx9%2Cmpyxt4m1cpz%2Cjx8sxl2rjmj%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Ckvzb2cky3fz). 
+   * **Specialties:** 24/7 emergency AC/heating repair, maintenance, and air duct cleaning in the Northwest Houston area.
+
+2. **Blue Label Services** 
+   * **Reputation:** Highly rated at **4.9/5 stars** with close to 1,000 reviews [reviews.birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/cypress-tx/).
+   * **Specialties:** Comprehensive HVAC installation, maintenance, and residential air conditioning services across Northwest Houston and Cypress.
+
+3. **Aire Serv of Houston Northwest** 
+   * **Reputation:** Maintains a **4.9/5 star rating** across 800+ customer reviews [reviews.birdeye.com](https://reviews.birdeye.com/aire-serv-of-houston-northwest-165400003187092).
+   * **Specialties:** Upfront fixed pricing (pay by the job, not the hour) [aireserv.com](https://www.aireserv.com/houston-northwest/), system replacements, and routine maintenance plans.
+
+4. **Air Depot Cooling &amp; Heating**
+   * **Reputation:** Rated **4.8/5 stars** with over 700 reviews [reviews.birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/cypress-tx/).
+   * **Specialties:** Long-standing local service in Cypress and NW Houston, specializing in system upgrades and rapid repairs.
+
+5. **Spring Branch AC** 
+   * **Reputation:** Rated **4.9/5 stars** with over 400 reviews [exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2Cd4g8wv62l9y%2C3fd7m62sfx9%2Cmpyxt4m1cpz%2Cjx8sxl2rjmj%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Ckvzb2cky3fz).
+   * **Specialties:** Emergency AC repair, heating maintenance, and system diagnostics with 24-hour service Monday–Saturday [exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2Cd4g8wv62l9y%2C3fd7m62sfx9%2Cmpyxt4m1cpz%2Cjx8sxl2rjmj%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Ckvzb2cky3fz).
+
+6. **Malek Service Company**
+   * **Reputation:** A family-owned business operating since 1989 with a **4.7/5 star rating** from over 1,400 reviews [malekservice.com](https://malekservice.com/lp/ac-repair-in-northwest-houston/).
+   * **Specialties:** Same-day repairs, maintenance agreements, and no-pressure pricing covering Cypress, Tomball, Spring, and surrounding NW Houston communities [malekservice.com](https://malekservice.com/lp/ac-repair-in-northwest-houston/).
+
+---
+
+### **Tips for Choosing the Right Provider**
+* **Emergency Needs:** Companies like *Air Star Now* and *Spring Branch AC* offer 24-hour availability [exa.ai](https://exa.ai/library/places?ids=9mb7kt1pjsh%2Ctbwplrrcvwm%2Cd4g8wv62l9y%2C3fd7m62sfx9%2Cmpyxt4m1cpz%2Cjx8sxl2rjmj%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Ctbx7vp7195g%2Ckvzb2cky3fz).
+* **Pricing Models:** If you prefer flat-rate job quotes over hourly charges, look into providers like *Aire Serv* [aireserv.com](https://www.aireserv.com/houston-northwest/).
+* **Licensing:** Always verify that the company holds an active Texas Department of Licensing and Regulation (TDLR) Air Conditioning and Refrigeration license.</pre></details></div><div class='who'><b>Perplexity</b> Be Cool AC &amp; Heating, TemperaturePro Katy-Cypress / Houston NW, Aire Serv of Houston Northwest, Air Tech of Houston, Air Texas Mechanical<details><summary>Read the full answer</summary><pre class='ans2'>If you mean **Northwest Houston specifically**, the strongest-reputation names in the search results are **Be Cool AC &amp; Heating**, **TemperaturePro Katy-Cypress / Houston NW**, **Aire Serv of Houston Northwest**, **Air Tech of Houston**, and **Air Texas Mechanical**.[14][2][17][1][12]
+
+A practical way to read the results is:
+
+- **Be Cool AC &amp; Heating** — repeatedly described as **#1 rated** in Northwest Houston, with claims of serving the area since 2010 and coverage of neighborhoods like Cypress, Spring, Tomball, Westfield, and Willowbrook.[14][5][7]
+- **TemperaturePro Katy-Cypress / Houston NW** — says it is the **number one provider** in Northwest Houston and cites local recognition from Living Magazine in 2024 and 2025.[2]
+- **Aire Serv of Houston Northwest** — appears on multiple “best” lists and is described as backed by **hundreds of positive reviews**.[6][17]
+- **Air Tech of Houston** — has very high volume review strength in Houston-wide rankings, with a **4.8 Google rating from 6,758 reviews** and a northwest Houston branch in Champions/FM 1960.[1]
+- **Air Texas Mechanical** — shows up in Northwest Houston contractor listings and is described as a long-running Houston HVAC provider with **41 years** in business.[12]
+
+For a more neutral ranking based on visible review volume and reputation signals, **Air Tech of Houston** and **Aire Serv of Houston Northwest** have the clearest third-party credibility in the results because they are featured on independent local roundup pages and review-based listings, while **Be Cool** and **TemperaturePro** rely more on their own marketing claims and local testimonial pages.[1][6][14][17]
+
+If you want, I can turn this into a **shortlist by neighborhood** like Cypress, Champions/FM 1960, Willowbrook, or Tomball.</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated HVAC companies in Northwest Houston, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Air Star Now, Spring Branch AC, Cool Master Air-conditioning &amp; Heating LLC, ELL Industries LLC, TruFlo Mechanical LLC<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the top-rated HVAC companies in Northwest Houston, along with reasons for their high ratings:
+
+1. **Air Star Now**: Located at 6607 Flintlock Rd, this company is highly rated with a 5.0-star rating from 780 reviews. They offer 24/7 service, which is a significant advantage for emergency situations. Customers appreciate their prompt service and professional staff, as highlighted in numerous reviews. They are known for their excellent customer service and ability to handle warranty issues effectively ([airstarnow.com](https://www.airstarnow.com/about-us/reviews/), [birdeye.com](https://reviews.birdeye.com/air-star-now-166817958867786)).
+
+2. **Spring Branch AC**: This company, located at 6817 Flintlock Rd E, has a 4.9-star rating from 418 reviews. They are praised for their prompt service delivery and comprehensive range of services, including duct cleaning, furnace repair, and AC installation. Their ability to handle emergency services efficiently is also a noted advantage ([todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/hvac/)).
+
+3. **Cool Master Air-conditioning &amp; Heating LLC**: With a 4.9-star rating from 150 reviews, this company is located at 6999 W Little York Rd Unite E1. They are recognized for their professional cleaning services and home improvement capabilities, which complement their HVAC offerings ([exa.ai](https://exa.ai/library/places?ids=tbwplrrcvwm%2C9mb7kt1pjsh%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Cv5y3js3m79f%2Cbhvhrmjtdst)).
+
+4. **ELL Industries LLC**: This company, located at 13201 Northwest Fwy, holds a perfect 5.0-star rating from 22 reviews. Customers appreciate their specialized HVAC services and the quality of their work ([exa.ai](https://exa.ai/library/places?ids=tbwplrrcvwm%2C9mb7kt1pjsh%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Cv5y3js3m79f%2Cbhvhrmjtdst)).
+
+5. **TruFlo Mechanical LLC**: With a 5.0-star rating from 17 reviews, TruFlo is located at 7025 W Tidwell Rd Ste h111. They offer 24/7 service, which is highly valued by customers needing immediate assistance ([exa.ai](https://exa.ai/library/places?ids=tbwplrrcvwm%2C9mb7kt1pjsh%2C3fd7m62sfx9%2Cd4g8wv62l9y%2Cjx8sxl2rjmj%2Cmpyxt4m1cpz%2Cd8gzzskxp9h%2Clk0bpxnv5dk%2Cv5y3js3m79f%2Cbhvhrmjtdst)).
+
+These companies are distinguished by their high customer satisfaction ratings, comprehensive service offerings, and the ability to provide timely and effective HVAC solutions.</pre></details></div><div class='who'><b>Gemini</b> Air Star Now, Spring Branch AC, Aire Serv of Houston Northwest, The Lee Thompson Co., Cool Master Air-Conditioning &amp; Heating LLC<details><summary>Read the full answer</summary><pre class='ans2'>Here are the top-rated HVAC companies serving Northwest Houston, along with key reasons why homeowners and businesses recommend them:
+
+### 1. Air Star Now
+* **Location:** Northwest Houston (Flintlock Rd)
+* **Rating:** 5.0 / 5 stars (750+ reviews)
+* **Key Reasons:** 
+  * **24/7 Availability:** Known for fast, round-the-clock response times during emergencies.
+  * **Top-Tier Reputation:** Consistently holds flawless customer ratings across review platforms.
+  * **Comprehensive Care:** Offers both full HVAC installation/repair and indoor air/duct cleaning services.
+
+### 2. Spring Branch AC
+* **Location:** Northwest Houston / Spring Branch area
+* **Rating:** 4.9 / 5 stars (400+ reviews)
+* **Key Reasons:**
+  * **Local Reliability:** A long-standing staple in the Spring Branch and NW Houston communities with high customer retention.
+  * **Transparent Service:** Frequently praised for honest diagnostics, upfront repair quotes, and no pushy sales tactics.
+  * **Rapid Repair Work:** Strong focus on quick turnaround times for residential AC outages.
+
+### 3. Aire Serv of Houston Northwest
+* **Location:** Northwest Houston / Cypress
+* **Rating:** 4.9 / 5 stars (800+ reviews)
+* **Key Reasons:**
+  * **Flat-Rate Pricing:** Charges by the job rather than by the hour, preventing unexpected cost surprises.
+  * **&quot;Done Right Promise&quot;:** Backed by a national guarantee network for labor and parts safety.
+  * **Maintenance Plans:** Offers robust preventative maintenance programs (Advantage Plan) to keep older systems running through hot Texas summers.
+
+### 4. The Lee Thompson Co.
+* **Location:** NW Houston (Spring Branch Gardens)
+* **Rating:** 4.9 / 5 stars (500+ reviews) [exa.ai](https://exa.ai/library/place/ky010bn50c2)
+* **Key Reasons:**
+  * **No Upselling:** Highly rated for providing straightforward, honest advice on whether to repair or replace equipment without pressure tactics.
+  * **Clean &amp; Professional:** Technicians are noted for leaving job sites spotless and thoroughly explaining system diagnostics before starting work.
+  * **Same-Day Service:** Offers flexible scheduling and prompt response times for emergency cooling repairs.
+
+### 5. Cool Master Air-Conditioning &amp; Heating LLC
+* **Location:** NW Houston (W. Little York Rd)
+* **Rating:** 4.9 / 5 stars (150+ reviews)
+* **Key Reasons:**
+  * **Versatile Expertise:** Handles both residential HVAC systems and specialized indoor air quality/cleaning setups.
+  * **Customer-Centric Technicians:** Highly reviewed for clear communication, detailed system inspections, and fair pricing.
+
+---
+
+### Tips for Choosing:
+* **For 24/7 Emergencies:** Look to **Air Star Now** or **Spring Branch AC**.
+* **For Clear Guarantees &amp; Flat Rates:** Consider **Aire Serv of Houston Northwest**.
+* **For Unbiased Opinions &amp; No Pressure:** **The Lee Thompson Co.** is a top choice for diagnostic calls.</pre></details></div><div class='who'><b>Perplexity</b> TemperaturePro Katy-Cypress, Air Tech of Houston AC &amp; Plumbing, All Star A/C, Plumbing &amp; Electrical, Be Cool AC &amp; Heating, Northwind AC<details><summary>Read the full answer</summary><pre class='ans2'>If you want **top-rated HVAC companies in Northwest Houston**, the strongest options in the search results are **TemperaturePro Katy-Cypress**, **Air Tech of Houston AC &amp; Plumbing**, **All Star A/C, Plumbing &amp; Electrical**, **Be Cool AC &amp; Heating**, and **Northwind AC**. The best choice depends on whether you value review volume, local reputation, emergency availability, or family-owned service. [1][2][4][6][14][16]
+
+- **TemperaturePro Katy-Cypress** — Rated **4.9** on Thumbtack, and the listing says Northwest Houston residents rated it the top HVAC provider according to Living Magazine in 2024 and 2025; customers also rated it highly for work quality, professionalism, and responsiveness. [1]
+- **Air Tech of Houston AC &amp; Plumbing** — Strong for **scale and reputation**, with **5,784 reviews** at **4.9** in the search results, and it is described as having multiple locations in inner northwest Houston. [2][6]
+- **All Star A/C, Plumbing &amp; Electrical** — Noted as the **current #1 map-pack result** in one Houston market analysis, with **1,809 reviews** and **4.9**, plus 24-hour availability and owner-run positioning. [2][6]
+- **Be Cool AC &amp; Heating** — Appears repeatedly as a **Northwest Houston-focused** company, with a **5.0** rating in one directory and claims of being voted **#1 in the 77095 area** on Nextdoor and holding an **A+ BBB rating**. [3][4][12][14]
+- **Northwind AC** — A locally owned company serving West Houston and Northwest Houston, with strong testimonial-style feedback emphasizing punctuality and expertise. [16]
+
+A practical way to choose is:
+
+- For the **best overall reputation signal**, look at **Air Tech of Houston AC &amp; Plumbing** because it combines a very high rating with a large review count. [2][6]
+- For **hyper-local Northwest Houston service**, **TemperaturePro Katy-Cypress** and **Be Cool AC &amp; Heating** stand out because their pages specifically emphasize Northwest Houston coverage and local recognition. [1][4][12][14]
+- For **24/7 or emergency coverage**, **All Star A/C** and **Air Tech of Houston** are highlighted as open 24 hours in the market analysis. [2][6]
+- For a **small, owner-led company** feel, **Be Cool AC &amp; Heating** and **Northwind AC** look strongest in the results. [3][4][16]
+
+If you want, I can turn this into a **ranked shortlist by neighborhood** such as Cypress, Spring Branch, Katy, or FM 1960.</pre></details></div></details></div></section>
+
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for HVAC companies in Northwest Houston and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for Environmental Air Systems and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>

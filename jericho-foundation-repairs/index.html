@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jericho Foundation Repairs AI Audit</title>
+<meta name="description" content="How Jericho Foundation Repairs shows up when people ask AI assistants for foundation repair companies in Sharpstown.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for Jericho Foundation Repairs &middot; Sharpstown</span><h1>Jericho Foundation Repairs</h1><p class="sub">foundation repair companies &middot; AI search results</p><p class="verdict">We asked 3 AI assistants for foundation repair companies in Sharpstown 5 different ways, and none of them recommended Jericho Foundation Repairs.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>0 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>15</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for foundation repair companies in Sharpstown, these are the names that come up.</p><div class='rk'><div><b>Jack It Up Foundation Specialists</b><div class='ct'>named in 10 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Groundworks</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Crosstown Engineering and Home Inspection</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Rite-Way Foundation</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Dura Pier Foundation Repair</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Duratech Foundation Repair</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Fix My Slab</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>H&amp;D Brick Repair &amp; Masonry Services</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk me'><div><b>Jericho Foundation Repairs</b><div class='ct'>named in 0 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class=''>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best foundation repair companies in Sharpstown?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Jericho Foundation Repair, Jack It Up Foundation Specialists, Crosstown Engineering and Home Inspection<details><summary>Read the full answer</summary><pre class='ans2'>In Sharpstown, some of the top-rated foundation repair companies include:
+
+1. **Jericho Foundation Repair**: Located at 9430 White Chapel Ln, Houston, TX 77074, Jericho Foundation Repair has a rating of 4.3 based on 50 reviews. They are known for their foundation repair services and offer a range of related services such as home foundation inspections and estimates. They are open Monday through Friday from 8:00 AM to 5:00 PM [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/).
+
+2. **Jack It Up Foundation Specialists**: While not located directly in Sharpstown, they serve the area and have a strong reputation in southwest Houston. They offer a variety of services including slab foundation repair, pier and beam repair, and house leveling. They are known for their lifetime transferable warranty and straightforward pricing [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+
+3. **Crosstown Engineering and Home Inspection**: This company is highly recommended for their thorough inspections and detailed reports, which can help avoid unnecessary foundation work. They have a strong reputation in the Houston area with a 4.9 rating from 191 reviews [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+
+These companies are recognized for their quality service and customer satisfaction in foundation repair within the Sharpstown area and surrounding regions.</pre></details></div><div class='who'><b>Gemini</b> Jericho Foundation Repair, Jack It Up Foundation Specialists, Olshan Foundation Repair, Groundworks, Leon Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>When dealing with foundation repair in **Sharpstown** (Houston, TX), it is important to work with specialists familiar with the neighborhood&#x27;s heavy expansive clay soil and common 1950s–1960s slab-on-grade foundations.
+
+Here are some of the top-rated foundation repair companies operating directly in and around the Sharpstown area:
+
+---
+
+### 1. **Jericho Foundation Repair**
+* **Location:** 9430 White Chapel Ln, Houston, TX 77074 (Located directly in Sharpstown)
+* **Rating:** 4.3★ (50+ reviews)
+* **Phone:** (713) 772-7522
+* **Overview:** A locally based specialist right in the neighborhood. Customers frequently mention their honest assessments, timely completion, home foundation inspections, and reliable guarantees on leveling work.
+
+---
+
+### 2. **Jack It Up Foundation Specialists**
+* **Location:** Serving Southwest Houston &amp; Sharpstown (77036, 77074)
+* **Rating:** 4.9★ (70+ reviews)
+* **Phone:** (281) 757-2283
+* **Overview:** Highly rated across Southwest Houston for working with older 1950s–1960s Sharpstown slabs. They offer free foundation evaluations, pressed concrete piers, house leveling, root barriers, and lifetime transferable warranties ([jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/)).
+
+---
+
+### 3. **Olshan Foundation Repair**
+* **Location:** 5902 W 34th St, Houston, TX 77092 (Serving all of Houston)
+* **Rating:** 4.8★ (High volume of local reviews)
+* **Phone:** (713) 223-1900
+* **Overview:** One of the most established foundation repair brands in Texas, operating since 1933 ([todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/)). They offer slab repair, plumbing/leak-related foundation stabilization, drainage solutions, free estimates, and structured warranty plans.
+
+---
+
+### 4. **Groundworks**
+* **Location:** 7738 Wright Rd, Houston, TX 77041 (Serving Greater Houston)
+* **Rating:** Top-rated on HomeAdvisor &amp; Google
+* **Phone:** (713) 589-7197
+* **Overview:** A major regional contractor known for comprehensive slab stabilization, pier systems, crawl space/pier-and-beam repairs, and free detailed inspections ([todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/)).
+
+---
+
+### 5. **Leon Foundation Repair**
+* **Location:** Serving Houston &amp; Sharpstown
+* **Rating:** 4.8★ (160+ reviews on HomeAdvisor)
+* **Overview:** A trusted Houston-area contractor in business for nearly two decades ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html)). Known for offering free estimates, fair pricing, and specializing in concrete slab repairs.
+
+---
+
+### Tips Before Hiring in Sharpstown:
+1. **Get an Independent Engineering Assessment (Optional but Recommended):** In older neighborhoods like Sharpstown, plumbing leaks under the slab (especially with older cast iron pipes) are a frequent cause of foundation movement. Having an independent structural engineer inspect first can tell you if you truly need foundation piers or just plumbing repair.
+2. **Verify Warranties:** Ensure the company offers a **lifetime transferable warranty** so the protection carries over if you decide to sell the home.
+3. **Compare Quotes:** Get at least 2–3 free written evaluations to compare pier count, depth recommendations, and pricing.</pre></details></div><div class='who'><b>Perplexity</b> Groundworks, Rite-Way Foundation, Dura Pier Foundation Repair, Olshan Foundation Repair Co. of Houston<details><summary>Read the full answer</summary><pre class='ans2'>For **Sharpstown**, the strongest options in the results are **Groundworks**, **Rite-Way Foundation**, **Dura Pier Foundation Repair**, and **Olshan Foundation Repair** because they appear in BBB local listings for the area and/or have strong third-party ratings. [4][6][1][2]
+
+A practical shortlist:
+
+- **Groundworks** — listed by BBB near Sharpstown and carries a **BBB rating of A+** in the local crawl-space and concrete-related listings. [4][6][13]
+- **Rite-Way Foundation** — listed repeatedly in BBB Sharpstown categories and has a **BBB rating of A+**. [4][6][10]
+- **Dura Pier Foundation Repair** — appears in BBB Sharpstown foundation listings and is also highlighted by Best Pick Reports as a **Certified Pro** with a strong review profile. [1][16]
+- **Olshan Foundation Repair Co. of Houston** — appears in BBB Sharpstown contractor listings and is a well-known Houston-area foundation repair company. [2][18]
+- **A&amp;S Reyes Foundation Leveling Excavation** — has a Yelp listing showing **5.0 stars** from 1 review and is located in Houston’s Sharpstown area. [5]
+
+If you want the **best overall fit**, I’d prioritize **Groundworks** and **Rite-Way Foundation** for broader local credibility, then compare them with **Dura Pier** and **Olshan** for quotes and warranty terms. [4][6][16][18]
+
+If you want, I can also narrow this to the **best budget option**, **best for slab foundation repair**, or **best BBB-rated companies only**.</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable foundation repair companies in Sharpstown?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Jack It Up Foundation Specialists, Jericho Foundation Repair, Duratech Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! Here are a few reliable foundation repair companies that serve the Sharpstown area in Houston:
+
+1. **Jack It Up Foundation Specialists**: They offer a range of foundation repair services including slab foundation repair and pier and beam repair. They have a 4.9-star rating on Google and provide a lifetime transferable warranty on their repairs. They also offer free evaluations and straightforward pricing [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+
+2. **Jericho Foundation Repair**: Located in Sharpstown, they have a 4.3-star rating based on 50 reviews. Customers have praised them for timely completion and fair pricing. They offer foundation repair services and home foundation inspections [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/).
+
+3. **Duratech Foundation Repair**: They provide local foundation repair services in Sharpstown with free inspections and written warranty details. They address common foundation issues such as cracks and sloping floors [duratechfoundationservices.com](https://duratechfoundationservices.com/service-area-houston-sharpstown.html).
+
+These companies have good reputations and offer various services to address foundation issues. It&#x27;s always a good idea to contact them directly for more detailed information and to schedule an evaluation.</pre></details></div><div class='who'><b>Gemini</b> Jericho Foundation Repair, Jack It Up Foundation Specialists, Hy-Tech Foundations, Inc., Crosstown Engineering<details><summary>Read the full answer</summary><pre class='ans2'>When looking for reliable foundation repair companies to handle homes in **Sharpstown** (ZIP codes 77036 and 77074), it helps to choose contractors who are familiar with the area&#x27;s specific conditions [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/). Sharpstown’s housing stock—predominantly 1950s and 1960s slab-on-grade homes—is known for sitting on heavy Gulf Coast clay soil, aging plumbing beneath the slab, and repeat settling over time [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+
+Here are a few well-regarded foundation repair options serving the Sharpstown area:
+
+---
+
+### 1. Jericho Foundation Repair
+* **Location:** Located right in Sharpstown (9430 White Chapel Ln, Houston, TX 77074) [bbb.org](https://www.bbb.org/us/tx/houston/category/foundation-contractors), [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/)
+* **Contact:** (713) 772-7522 [bbb.org](https://www.bbb.org/us/tx/houston/category/foundation-contractors)
+* **Highlights:** 
+  * Being locally based in the neighborhood, they have direct experience with Sharpstown homes [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/).
+  * Specializes in foundation inspections, concrete slab leveling, and repairs [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/).
+  * BBB-accredited with solid local reviews emphasizing clear estimates and prompt communication [bbb.org](https://www.bbb.org/us/tx/houston/category/foundation-contractors), [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/).
+
+---
+
+### 2. Jack It Up Foundation Specialists
+* **Service Area:** Actively serves Sharpstown, Westchase, Alief, and Meyerland [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+* **Contact:** (281) 757-2283 [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/)
+* **Highlights:** 
+  * Strong focus on mid-century slab foundations common to Sharpstown [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+  * Offers free initial foundation evaluations and straightforward written pricing [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+  * Provides lifetime transferable warranties on repairs (a key feature if you plan to sell the home later) [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+  * Handles City of Houston permitting requirements and structural engineering coordination [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+
+---
+
+### 3. Hy-Tech Foundations, Inc.
+* **Service Area:** Serves Greater Houston, including Sharpstown and Southwest Houston [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+* **Highlights:** 
+  * Established in 1991, offering decades of local experience dealing with Houston’s expansive clay soil [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+  * Consistently high customer feedback on platforms like HomeAdvisor for job site cleanliness and timely execution [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+  * Offers extensive repair warranties on concrete slab work [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+
+---
+
+### 4. Independent Engineering Option: Crosstown Engineering
+* **Service Area:** Serving Houston &amp; surrounding neighborhoods [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+* **Why consider them:** If you want an unbiased assessment *before* hiring a repair crew, an independent structural engineering firm like Crosstown can evaluate your foundation [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html). They do not perform the physical repair labor, meaning their report will tell you whether your home actually needs major pier work or if minor drainage/plumbing fixes will solve the issue [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+
+---
+
+### Best Practices Before Hiring in Sharpstown
+
+1. **City of Houston Permits:** Because Sharpstown is within Houston city limits, foundation repair work involving slab piers typically requires a permit from the City of Houston, along with stamped plans from a Texas-licensed Professional Engineer (PE) [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/). Confirm that the contractor will handle permitting [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+2. **Check for Under-Slab Plumbing Leaks:** In older Sharpstown homes (built 1950s–60s), foundation movement is frequently caused or aggravated by leaking cast-iron sewer lines beneath the slab [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/). Ask the contractor or a licensed plumber to run a hydrostatic test before doing structural repairs.
+3. **Compare Warranties:** Ensure any warranty offered is a **lifetime transferable warranty** in writing so that future buyers are protected [todayshomeowner.com](https://todayshomeowner.com/near-me/texas/houston/foundation-repair/), [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+4. **Get 2–3 Quotes:** Get multiple written estimates detailing the scope of work (number</pre></details></div><div class='who'><b>Perplexity</b> Groundworks, Rite-Way Foundation, Olshan Foundation Repair / Olshan Golden Triangle, Barton Creek Foundation Repair, Xpert Foundation Repair, LLC, Above All Foundation Repair, Jack It Up Foundation, Duratech Foundation Services<details><summary>Read the full answer</summary><pre class='ans2'>Yes — based on the results available, these **reputable foundation repair companies serve Sharpstown or the surrounding west Houston area**:
+
+- **Groundworks** — listed by BBB near Sharpstown and shows an **A+ BBB rating** in the surrounding Houston categories.[3][6][12][14]
+- **Rite-Way Foundation** — appears multiple times in BBB’s Sharpstown-area categories for foundation, waterproofing, crawl space, and house-leveling services.[3][4][6][8][15]
+- **Olshan Foundation Repair / Olshan Golden Triangle** — appears in BBB Sharpstown-area crawl space and basement waterproofing results, and also in Angi’s South Houston foundation-repair list.[3][7][16]
+- **Barton Creek Foundation Repair** — appears repeatedly in BBB’s Sharpstown-area categories for crawl space, waterproofing, and basement waterproofing.[3][6][7][8]
+- **Xpert Foundation Repair, LLC** — appears in BBB Sharpstown-area crawl space and basement waterproofing categories.[3][7]
+- **Above All Foundation Repair** — appears in BBB Sharpstown-area crawl space and foundation-related categories.[3][8]
+- **Jack It Up Foundation** — explicitly says it serves **Sharpstown** and west Houston, including nearby neighborhoods.[5]
+- **Duratech Foundation Services** — says it serves Houston neighborhoods including **Sharpstown**.[10]
+- **Amer Foundation Repair** — says its Houston office serves homeowners throughout Greater Houston and mentions **Sharpstown** in its service-area page.[11]
+- **A&amp;S Reyes Foundation Leveling Excavation** — has a Yelp listing showing a Houston address in the **Sharpstown** area and a 5.0 rating from 1 review.[2]
+
+If you want the safest shortlist, I’d start with **Groundworks, Rite-Way Foundation, and Jack It Up Foundation**, then get **at least 3 written estimates** and ask each company whether they provide:
+- a **transferable warranty**
+- a **soil/foundation diagnosis**
+- a **detailed repair plan**
+- proof of **license/insurance**
+- recent **local references**
+
+If you want, I can also narrow this to:
+- **best-rated options only**
+- **BBB-listed companies only**
+- **companies closest to Sharpstown**
+- **budget-friendly choices**</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of foundation repair companies in Sharpstown that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Jericho Foundation Repair, Duratech Foundation Repair, Jack It Up Foundation Specialists<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of foundation repair companies in Sharpstown that you might consider:
+
+1. **Jericho Foundation Repair**  
+   - Address: 9430 White Chapel Ln, Houston, TX 77074
+   - Phone: +1 713-772-7522
+   - Rating: 4.3 stars from 50 reviews
+   - [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/)
+
+2. **Duratech Foundation Repair**  
+   - Address: 14620 Hempstead Rd, Suite F, Houston, TX 77040
+   - Phone: +1 713-849-4040
+   - Offers free inspections and written warranty details
+   - [duratechfoundationservices.com](https://duratechfoundationservices.com/service-area-houston-sharpstown.html)
+
+3. **Jack It Up Foundation Specialists**  
+   - Address: 18120 W Bellfort Blvd, Suite B, Richmond, TX 77407
+   - Phone: +1 281-757-2283
+   - Offers a lifetime transferable warranty
+   - [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/)
+
+These companies are well-rated and offer various services that might suit your foundation repair needs.</pre></details></div><div class='who'><b>Gemini</b> Jericho Foundation Repair, Jack It Up Foundation Specialists, Duratech Foundation Repair, H&amp;D Brick Repair &amp; Masonry Services<details><summary>Read the full answer</summary><pre class='ans2'>Here is a curated short list of foundation repair contractors serving the **Sharpstown** area in Houston, TX, ranging from locally based businesses to top-rated regional specialists:
+
+### 1. **Jericho Foundation Repair**
+* **Location:** Located directly in Sharpstown (9430 White Chapel Ln, Houston, TX 77074)
+* **Phone:** (713) 772-7522
+* **Overview:** A hyper-local option specializing in foundation inspections, slab repair, and leveling. Being located right in the 77074 ZIP code makes them a convenient option for quick on-site evaluations for homes in the Sharpstown area.
+
+### 2. **Jack It Up Foundation Specialists**
+* **Phone:** (281) 757-2283
+* **Overview:** Highly rated (4.9 stars) across the Greater Houston area, with extensive experience dealing specifically with the 1950s–1960s slab-on-grade foundations common throughout Sharpstown. They offer:
+  * Free on-site foundation evaluations.
+  * Lifetime transferable warranties.
+  * Slab repair, pier and beam leveling, root barriers, and subsurface drainage solutions.
+
+### 3. **Duratech Foundation Repair**
+* **Phone:** (713) 849-4040
+* **Overview:** Duratech services the Sharpstown community and specializes in addressing local issues caused by Gulf Coast clay soils (such as slab heave, brick cracks, and sticking doors). They provide free on-site inspections and detailed written warranty terms for proposed repairs.
+
+### 4. **H&amp;D Brick Repair &amp; Masonry Services**
+* **Location:** Near Sharpstown (8011 La Roche Ln, Houston, TX 77036)
+* **Phone:** (832) 790-0852
+* **Overview:** Rated 4.8 stars, H&amp;D is a great local contractor to consider if your foundation movement has resulted in severe exterior brick or masonry damage (e.g., stair-step cracking along walls and brick veneers). 
+
+---
+
+### Tips for Hiring in Sharpstown:
+* **Check the Soil Type:** Sharpstown’s expansive clay soils contract during droughts and expand during heavy rains. Ask each contractor if their recommended solution accounts for seasonal soil movement.
+* **Get Multiple Estimates:** Most reputable foundation companies in Houston provide free estimates. Have 2 to 3 inspect your home to compare pier types (e.g., pressed concrete vs. steel piers) and warranty terms.
+* **Check for Plumbing Issues:** Since many Sharpstown homes were built in the 1950s and 60s, foundation shifts can often be linked to under-slab plumbing leaks. Ask contractors if they perform hydrostatic plumbing tests as part of their evaluation.</pre></details></div><div class='who'><b>Perplexity</b> STRONG House Leveling Houston, Rite-Way Foundation, Groundworks, HOUSTON FOUNDATION REPAIR COMPANY, LLC, A&amp;S Reyes Foundation Leveling Excavation, Amer Foundation Repair, Duratech Texas Foundation Repair, Lone Star Leveling LLC<details><summary>Read the full answer</summary><pre class='ans2'>Here are a few **foundation repair companies near Sharpstown** that you could consider:
+
+- **STRONG House Leveling Houston** — says it serves **Sharpstown** and is based in Houston near Bellaire Blvd.[4]
+- **Rite-Way Foundation** — appears repeatedly in BBB Sharpstown-area categories for foundation repair, waterproofing, and house leveling.[3][5][7][9][16]
+- **Groundworks** — listed by BBB across Sharpstown-area foundation, waterproofing, crawl space, and concrete categories.[5][7][8][12][15][17]
+- **HOUSTON FOUNDATION REPAIR COMPANY, LLC** — listed in BBB’s Sharpstown-area house leveling and concrete leveling categories.[1][16][17]
+- **A&amp;S Reyes Foundation Leveling Excavation** — listed on Yelp in **Sharpstown (Houston, TX 77036)** with foundation repair services.[2]
+- **Amer Foundation Repair** — says its Houston office serves **Sharpstown**.[11]
+- **Duratech Texas Foundation Repair** — lists **Sharpstown** among the Houston neighborhoods it serves.[10]
+- **Lone Star Leveling LLC** — appears in BBB Sharpstown-area concrete, foundation inspection, house leveling, and concrete leveling results.[14][15][16][17]
+
+If you want, I can also narrow this to the **best-reviewed**, **BBB-listed**, or **local-to-Sharpstown** options only.</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which foundation repair companies in Sharpstown have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Jericho Foundation Repair, H&amp;D Brick Repair &amp; Masonry Services, Allied Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>In Sharpstown, several foundation repair companies have garnered strong reputations based on customer reviews and ratings:
+
+1. **Jericho Foundation Repair**: Located at 9430 White Chapel Ln, Houston, TX, Jericho Foundation Repair has a rating of 4.3 out of 5 based on 50 reviews. Customers frequently mention their foundation repair services, home foundation inspections, and fair pricing. They are noted for timely completion and having an honest team ([houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/)).
+
+2. **H&amp;D Brick Repair &amp; Masonry Services**: Although primarily a masonry service, they are highly rated at 4.8 out of 5 from 61 reviews. They are known for their attention to detail and reasonable pricing, which could be beneficial for related foundation repair needs ([exa.ai](https://exa.ai/library/place/pgh1pmqp2z7)).
+
+3. **Allied Foundation Repair**: While not specifically located in Sharpstown, Allied Foundation Repair has a strong reputation in the broader Houston area. They are family-owned, have an A+ BBB rating, and have repaired over 75,000 homes with a 5.0 rating based on 1,384 verified reviews ([crackedslab.com](https://www.crackedslab.com/reviews/)).
+
+These companies are noted for their quality of service, customer satisfaction, and reliability in foundation repair services.</pre></details></div><div class='who'><b>Gemini</b> Life Time Construction, JMZ Elite Contractors LLC, H&amp;D Brick Repair &amp; Masonry Services, Fix My Slab, Leon Foundation Repair, Crosstown Engineering, Olshan Foundation Repair<details><summary>Read the full answer</summary><pre class='ans2'>Several local contractors and specialized foundation repair companies serving the **Sharpstown area in Houston, TX** have strong reputations, based on customer ratings, years of service, and industry reviews [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html):
+
+---
+
+### **Local Contractors Located in/near Sharpstown**
+
+1. **Life Time Construction** 
+   * **Location:** Wednesbury Ln, Sharpstown (77074)
+   * **Rating:** 5.0 / 5 (30+ reviews) [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/life-time-construction/)
+   * **Specialties:** General contracting, slab repair, and remodeling. Reviewers frequently highlight their work quality, punctuality, and professional project management [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/life-time-construction/).
+
+2. **JMZ Elite Contractors LLC**
+   * **Location:** Southwest Freeway, Sharpstown (77074)
+   * **Rating:** 5.0 / 5 [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jmz-elite-contractors-llc/)
+   * **Specialties:** Concrete, driveways, structural projects, and foundation repairs [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jmz-elite-contractors-llc/). Known for timely execution and clean post-job site management [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jmz-elite-contractors-llc/).
+
+3. **H&amp;D Brick Repair &amp; Masonry Services**
+   * **Location:** La Roche Ln, Sharpstown (77036)
+   * **Rating:** 4.8 / 5 (60+ reviews)
+   * **Specialties:** Masonry, structural brick repair, and foundation/wall stabilization related to brick setting [exa.ai](https://exa.ai/library/place/pgh1pmqp2z7). Highly praised for exact brick/mortar matching and fair pricing [exa.ai](https://exa.ai/library/place/pgh1pmqp2z7).
+
+---
+
+### **Top-Rated Houston Foundation Specialists Serving Sharpstown**
+
+Because foundation repair often requires specialized engineering, many Sharpstown homeowners also rely on established regional specialists with strong local ratings [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html):
+
+* **Fix My Slab:** Rated 4.7/5; highly regarded for transparent, honest evaluations (including advising homeowners when major repairs aren&#x27;t necessary) [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+* **Leon Foundation Repair:** Rated 4.9/5 with over 150+ reviews; commended for step-by-step communication during complex home leveling and slab repairs [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+* **Crosstown Engineering:** Rated 4.9/5; offers unbiased structural inspections and engineering reports to ensure you only pay for necessary repairs [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+* **Olshan Foundation Repair:** One of the oldest names in Houston foundation repair, offering long-term transferable warranties and structural leveling [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+
+---
+
+### **Tips for Hiring in Sharpstown**
+* **Check for Clay Soil Experience:** Sharpstown&#x27;s expansive Gulf Coast clay soil expands and contracts heavily with weather changes. Look for contractors who specialize in pressed concrete pilings or steel piers designed for local soil conditions.
+* **Get an Independent Engineering Report:** Before signing a repair contract, consider hiring an independent structural engineer (like Crosstown Engineering) for a unbiased assessment [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+* **Verify Warranties:** Ensure the contractor offers a transferable lifetime warranty, which is standard among reputable foundation repair providers in Houston [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).</pre></details></div><div class='who'><b>Perplexity</b> Groundworks, Rite-Way Foundation, Dura Pier Foundation Repair, A&amp;S Reyes Foundation Leveling Excavation<details><summary>Read the full answer</summary><pre class='ans2'>The **best-reputed foundation repair options in Sharpstown** appear to be **Groundworks**, **Rite-Way Foundation**, **Dura Pier Foundation Repair**, and **A&amp;S Reyes Foundation Leveling Excavation** based on the reputation signals available in the results. The strongest third-party credibility in the results comes from BBB listings and review-based directories, while the Sharpstown-specific Yelp result for A&amp;S Reyes shows a **5.0 rating** from **1 review**.[4][5][6][16][18]
+
+- **Groundworks**: BBB listings place it in Sharpstown-area categories and show an **A+ BBB rating**, which is a strong reputation signal.[4][6][8][13][14]
+- **Rite-Way Foundation**: Appears repeatedly across BBB Sharpstown category pages and is shown with an **A+ BBB rating** in the crawl-space and waterproofing categories.[4][6][11]
+- **Dura Pier Foundation Repair**: Listed on BBB Sharpstown pages and also appears on Best Pick Reports for Houston with **4.9 stars from 138 reviews**, which is a strong review-based reputation signal.[1][17][18]
+- **A&amp;S Reyes Foundation Leveling Excavation**: A Sharpstown Yelp listing shows **5.0 stars**, but this is based on only **1 review**, so it is less robust than the BBB and multi-review sources.[5]
+- **Two Brothers Foundation Repair LLC**: Shows up in BBB and Angi results, with Angi reporting **4.88 stars from 4 reviews** in the nearby South Houston market.[2][16]
+
+If you want the **best overall reputation**, I would prioritize **Groundworks** and **Rite-Way Foundation** for BBB strength, and **Dura Pier Foundation Repair** for the strongest combination of ratings and review volume in the results.[4][6][17][18]</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated foundation repair companies in Sharpstown, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Jericho Foundation Repair, Fix My Slab, Crosstown Engineering and Home Inspection, Jack It Up Foundation Specialists<details><summary>Read the full answer</summary><pre class='ans2'>When considering foundation repair companies in Sharpstown, several top-rated options stand out due to their customer satisfaction, service quality, and expertise. Here are some of the top-rated companies:
+
+1. **Jericho Foundation Repair**: Located in Sharpstown, Jericho Foundation Repair has a rating of 4.3 based on 50 reviews. Customers frequently mention their foundation repair services, home foundation inspections, and fair pricing. They are noted for their honest team and timely completion of projects, making them a reliable choice for foundation repairs in the area [houstonhomeservicesguide.com](https://houstonhomeservicesguide.com/foundation-repair/sharpstown/jericho-foundation-repair/).
+
+2. **Fix My Slab**: This company serves the broader Houston area, including Sharpstown. They have a rating of 4.7 and are praised for their honesty and practical advice, often suggesting cost-effective solutions for older homes. They offer free estimates and warranties, which adds value to their services [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+
+3. **Crosstown Engineering and Home Inspection**: With a high rating of 4.9, Crosstown Engineering is recognized for their thorough inspections and detailed reports. They help homeowners avoid unnecessary repairs by providing accurate assessments and recommendations for stabilizing foundations [homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html).
+
+4. **Jack It Up Foundation Specialists**: Known for their expertise in repairing older slabs and providing comprehensive foundation services, Jack It Up Foundation Specialists have a 4.9-star rating. They offer a lifetime transferable warranty and are praised for their professional and thorough service, making them a trusted choice for foundation repairs in southwest Houston, including Sharpstown [jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/).
+
+These companies are highly recommended due to their proven track record, customer satisfaction, and comprehensive service offerings in foundation repair.</pre></details></div><div class='who'><b>Gemini</b> Jack It Up Foundation Specialists, Fix My Slab, Crosstown Engineering, Two Brothers Foundation Repair, RoyalMade Foundation<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the top-rated foundation repair specialists and contractors serving the **Sharpstown area in Houston, TX**, along with the reasons why homeowners recommend them:
+
+---
+
+### 1. **Jack It Up Foundation Specialists**
+* **Rating:** 4.9 / 5 stars ([jackitupfoundation.com](https://jackitupfoundation.com/reviews/))
+* **Specialties:** Slab foundation repair, pier-and-beam leveling, pressed concrete piers, root barriers, and drainage solutions.
+* **Why They’re Top-Rated:**
+  * **Local Expertise:** They specialize in Southwest Houston homes (including Sharpstown’s 1950s–1960s mid-century slabs) affected by local expansive Gulf Coast clay soil ([jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/)).
+  * **Honesty &amp; Transparency:** Customers highlight that they provide straightforward evaluations without upselling unnecessary work—even identifying whether a problem is tied to plumbing or surface fault lines ([jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/)).
+  * **Lifetime Transferable Warranty:** Offers protection that transfers to future buyers if you sell your home ([jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/)).
+
+---
+
+### 2. **Fix My Slab**
+* **Rating:** 4.7+ / 5 stars ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html))
+* **Specialties:** Concrete slab repair, pier-and-beam leveling, and house leveling.
+* **Why They’re Top-Rated:**
+  * **Established Experience:** Operating in the Greater Houston area since 2008 ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html)).
+  * **Integrity:** Known for giving honest feedback—often advising cosmetic repairs when foundation work isn’t structurally necessary, saving homeowners money ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html)).
+  * **Free Estimates &amp; Warranties:** Offers free initial inspections and solid warranty options ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html)).
+
+---
+
+### 3. **Crosstown Engineering**
+* **Rating:** 4.9 / 5 stars ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html))
+* **Specialties:** Structural engineering assessments, foundation inspections, and repair planning.
+* **Why They’re Top-Rated:**
+  * **Unbiased Engineering Reports:** Because they specialize in engineering inspections, their assessments provide an unbiased evaluation of whether you actually need underpinning or just moisture management.
+  * **Fast Turnaround:** Highly rated for quick response times, thorough written reports, and clear recommendations to prevent unnecessary labor costs ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html)).
+
+---
+
+### 4. **Two Brothers Foundation Repair**
+* **Rating:** 5.0 / 5 stars ([mybesthouston.com](https://mybesthouston.com/foundation-repair/))
+* **Specialties:** Residential house leveling, pier installation, and slab restoration.
+* **Why They’re Top-Rated:**
+  * **Customer Satisfaction:** Consistently rated 5 stars across hundreds of local homeowner reviews ([mybesthouston.com](https://mybesthouston.com/foundation-repair/)).
+  * **Detail-Oriented Crews:** Praised for clean work sites, careful landscaping protection, and clear step-by-step communication during the repair process.
+
+---
+
+### 5. **RoyalMade Foundation**
+* **Rating:** High Customer Recommendation Rate ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html))
+* **Specialties:** Concrete foundation repair, emergency stabilization services, and leveling.
+* **Why They’re Top-Rated:**
+  * **Professional Courtesy:** Frequently noted in reviews for punctual, professional, and easy-to-work-with site managers ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html)).
+  * **Emergency Availability:** Provides rapid-response services for severe foundation settling or sudden structural shifts ([homeadvisor.com](https://www.homeadvisor.com/c.Foundations.Houston.TX.-12033.html)).
+
+---
+
+### Tips for Sharpstown Homeowners:
+* **Check the Plumbing:** Sharpstown’s homes (mostly built in the 1950s–1960s) often have original cast-iron drain lines ([jackitupfoundation.com](https://jackitupfoundation.com/foundation-repair-houston-tx/)). Ensure the foundation repair company performs a plumbing test (hydrostatic test) to confirm a underground leak isn&#x27;t driving the foundation shift.
+* **Get Multiple Quotes:** Always get 2–3 free inspections to compare pier counts, installation methods, and warranty terms before signing a contract.</pre></details></div><div class='who'><b>Perplexity</b> Dura Pier Foundation Repair, Groundworks, Rite-Way Foundation, Baird Foundation Repair, Olshan Foundation Repair / Olshan Golden Triangle, Jack It Up Foundation<details><summary>Read the full answer</summary><pre class='ans2'>Here are the **best-supported foundation repair options near Sharpstown** based on the search results, with the strongest available reasons for each. Because Sharpstown-specific “top-rated” rankings are limited in the results, I used nearby Houston-area directories and review platforms that explicitly include Sharpstown or the surrounding west/southwest Houston market.[1][2][4][12][17]
+
+| Company | Why it stands out | Evidence in results |
+|---|---|---|
+| **Dura Pier Foundation Repair** | Strong third-party visibility and repeated inclusion in BBB category listings for Sharpstown-area foundation repair; also appears in Houston-area “best” lists with high review volume. | BBB Sharpstown listings; Best Pick Reports Houston list with **4.9★ and 138 reviews**.[1][17] |
+| **Groundworks** | Broad service coverage across foundation repair, concrete, and waterproofing; repeatedly appears in Sharpstown BBB categories and Houston-area review lists, suggesting consistent regional presence. | BBB Sharpstown listings; Angi Houston listing with **4.79★ and 76 reviews**; Best Pick Reports Houston list with **4.8★ and 466 reviews**.[1][6][7][12][17] |
+| **Rite-Way Foundation** | One of the few firms in Sharpstown BBB categories with a clearly stated **A+ BBB rating**, and it appears across multiple related service categories, which is useful if your issue includes leveling or waterproofing. | BBB crawl space, waterproofing, crawl space encapsulation, and house-leveling listings; **A+ BBB rating** shown in BBB results.[3][7][8][10] |
+| **Baird Foundation Repair** | Appears in nearby Houston-area “best” lists and foundation-related directories, suggesting it is a recognized regional option with a foothold in the market. | BBB Sharpstown-related category listings; HomeGuide Houston top contractors; Best Pick Reports Houston context.[3][16][17] |
+| **Olshan Foundation Repair / Olshan Golden Triangle** | Frequently surfaces in BBB-related categories and is highlighted by national review guides for warranty value, which is useful if long-term protection matters. | BBB Sharpstown waterproofing/basement categories; Bob Vila names **Olshan Foundation Solutions** “Best Warranty.”[6][19] |
+| **Jack It Up Foundation** | Explicitly states service coverage for **Sharpstown** and adjacent west/southwest Houston neighborhoods, plus a strong Google rating and lifetime transferable warranty. | Company site says it serves Sharpstown; **4.9★ from 70 Google reviews**; free evaluations and lifetime transferable warranty.[4] |
+
+A few practical takeaways:
+
+- If you want the **strongest visible local reputation signal**, **Rite-Way Foundation** stands out because it has an **A+ BBB rating** in the Sharpstown area listings.[3][7][8]
+- If you want the **largest mix of reviews and broad service scope**, **Groundworks** and **Dura Pier Foundation Repair** are the most consistently surfaced across the results.[1][12][17]
+- If you want a company that **explicitly says it serves Sharpstown**, **Jack It Up Foundation** is the clearest match from the results.[4]
+
+If you want, I can turn this into a **shortlist of 3 companies** optimized for either **best reviews, best warranty, or best BBB profile**.</pre></details></div></details></div></section>
+
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for foundation repair companies in Sharpstown and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for Jericho Foundation Repairs and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>

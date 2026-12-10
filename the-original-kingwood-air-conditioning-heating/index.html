@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Original Kingwood Air Conditioning &amp; Heating AI Audit</title>
+<meta name="description" content="How The Original Kingwood Air Conditioning &amp; Heating shows up when people ask AI assistants for HVAC companies in Kingwood.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for The Original Kingwood Air Conditioning &amp; Heating &middot; Kingwood</span><h1>The Original Kingwood Air Conditioning &amp; Heating</h1><p class="sub">HVAC companies &middot; AI search results</p><p class="verdict">The Original Kingwood Air Conditioning &amp; Heating was recommended by 2 of 3 AI assistants we asked for HVAC companies in Kingwood, in 5 of 15 answers.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>2 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>15</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for HVAC companies in Kingwood, these are the names that come up.</p><div class='rk'><div><b>Madd Air Heating &amp; Cooling</b><div class='ct'>named in 15 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Uni-Serve Air Conditioning - Kingwood</b><div class='ct'>named in 7 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Kingwood AC Repair Pros</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Kingwood Air Solutions</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>PHR A/C &amp; Heating</b><div class='ct'>named in 6 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>COVINGTON COMFORT A/C &amp; HEATING</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>AKKO Air Conditioning &amp; Heating Services</b><div class='ct'>named in 4 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Famous A/C &amp; Heat</b><div class='ct'>named in 3 of 15 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk me'><div><b>The Original Kingwood Air Conditioning &amp; Heating</b><div class='ct'>named in 5 of 15 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Recommended you</b> in 1 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Recommended you</b> in 4 of 5 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best HVAC companies in Kingwood?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: <b>named you</b></p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Madd Air Heating &amp; Cooling, PHR A/C &amp; Heating, Famous A/C &amp; Heat, Kelly&#x27;s, AKKO Air Conditioning &amp; Heating Services<details><summary>Read the full answer</summary><pre class='ans2'>In Kingwood, TX, several HVAC companies are highly rated for their services. Here are some of the top options:
+
+1. **Madd Air Heating &amp; Cooling**: Known as the most trusted HVAC company in Kingwood, Madd Air offers quick response, quality service, and affordable pricing. They have a high customer satisfaction rating and provide a range of services including HVAC maintenance, AC repairs, and installations ([maddair.com](https://maddair.com/)).
+
+2. **PHR A/C &amp; Heating**: This company has been in business since 2001 and is recognized for its professional and courteous service. They offer free estimates and emergency services, and have received the Super Service Award ([angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm)).
+
+3. **Famous A/C &amp; Heat**: Operating since 1999, Famous A/C &amp; Heat is praised for their timely and quality work. They offer free estimates and emergency services, and have also won the Super Service Award ([angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm)).
+
+4. **Kelly&#x27;s**: With a long-standing reputation since 1995, Kelly&#x27;s provides a wide range of HVAC services and is known for excellent customer service. They offer free estimates and emergency services ([angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm)).
+
+5. **AKKO Air Conditioning &amp; Heating Services**: Established in 2019, AKKO is noted for their prompt and professional service. They offer warranties and emergency services ([angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm)).
+
+These companies are well-regarded in the Kingwood area for their expertise and customer service.</pre></details></div><div class='who'><b>Gemini</b> Madd Air Heating &amp; Cooling, Kingwood Air Conditioning &amp; Heating, Inc., PHR A/C &amp; Heating, Royal Flush A/C and Heating, Famous A/C &amp; Heat, AKKO Air Conditioning &amp; Heating Services<details><summary>Read the full answer</summary><pre class='ans2'>Several top-rated and highly reviewed HVAC companies serve the Kingwood, Texas area, offering air conditioning, heating installation, and repair services:
+
+### **1. Madd Air Heating &amp; Cooling**
+* **Highlights:** Widely recognized as one of the top HVAC providers locally, holding near-perfect 5-star ratings across hundreds of customer reviews on Google and [Birdeye](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/kingwood-tx/).
+* **Services:** Central A/C installation/repair, furnace and heating system installation, ductwork, and routine maintenance.
+* **Key Features:** Offers free estimates, warranties on work, and has been in business since 2009 [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+
+### **2. Kingwood Air Conditioning &amp; Heating, Inc.**
+* **Highlights:** A long-standing local company located right in Kingwood (Loop 494) with an **A+ rating from the Better Business Bureau (BBB)** [bbb.org](https://www.bbb.org/us/tx/kingwood/category/heating-and-air-conditioning/accredited).
+* **Services:** Full-service residential HVAC repair, maintenance, and system replacements.
+
+### **3. PHR A/C &amp; Heating**
+* **Highlights:** Has served the local area since 2001 with outstanding ratings on [Angi](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm) and [HomeAdvisor](https://www.homeadvisor.com/c.Heating-Furnace-Systems.Kingwood.TX.-12040.html). 
+* **Services:** Central A/C service/install, ductless mini-split systems, furnace installations, and emergency repairs.
+* **Key Features:** Known for detailed diagnostic work, prompt response times, and free estimates [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+
+### **4. Royal Flush A/C and Heating**
+* **Highlights:** Based in Kingwood, this company boasts over 1,000 customer reviews online with strong community ratings [reviews.birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/kingwood-tx/).
+* **Services:** Comprehensive heating and cooling repairs, maintenance packages, and system replacements.
+
+### **5. Famous A/C &amp; Heat**
+* **Highlights:** Serving the Kingwood and North Houston area since 1999, earning multiple Angi Super Service Awards [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+* **Services:** Gas and electric furnace repair, AC troubleshooting, and system installations [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+
+### **6. AKKO Air Conditioning &amp; Heating Services**
+* **Highlights:** High homeowner ratings (4.9/5) across major review sites [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+* **Services:** Duct cleaning, heat pump installation, central A/C repairs, and emergency service calls [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+
+---
+
+### **Tips for Choosing an HVAC Contractor:**
+* **Emergency Service:** Houston-area heat can be dangerous in the summer—verify if the contractor offers 24/7 emergency calls.
+* **Free Estimates:** Most reputable providers offer free estimates for complete system replacements.
+* **Licensing:** Ensure the company holds an active Texas Department of Licensing and Regulation (TDLR) HVAC license.</pre></details></div><div class='who'><b>Perplexity</b> Madd Air Heating &amp; Cooling, The Original Kingwood Air Conditioning &amp; Heating, Kingwood Air Solutions, Kingwood Air Conditioning &amp; Heating, Yukon Mechanical HVAC, Cypress Creek Air Conditioning &amp; Heating Co.<details><summary>Read the full answer</summary><pre class='ans2'>If you want the **best HVAC companies in Kingwood**, the strongest options in the search results are **Madd Air Heating &amp; Cooling**, **The Original Kingwood Air Conditioning &amp; Heating**, **Kingwood Air Solutions**, and **Kingwood Air Conditioning &amp; Heating**. These stand out because they appear in highly rated local directories, have strong review counts, or have long-standing local service histories.[1][8][12][15][18][19]
+
+A practical shortlist based on the results:
+
+- **Madd Air Heating &amp; Cooling** — shows a very high rating on Angi and a large review volume on Birdeye, which makes it one of the most visible top-rated options in Kingwood.[1][8]
+- **The Original Kingwood Air Conditioning &amp; Heating** — has served the Kingwood area since 1982, with local coverage noting its long community presence and reputation.[12][15][17][19]
+- **Kingwood Air Solutions** — listed by Carrier as a trusted HVAC service provider in Kingwood for installation, repair, and maintenance.[18]
+- **Kingwood Air Conditioning &amp; Heating** — appears in local Kingwood directories and community coverage as a long-serving area contractor.[13][17][19]
+- **Yukon Mechanical HVAC** — appears in local business directories and Yellow Pages listings for Kingwood-area HVAC services.[3][10]
+- **Cypress Creek Air Conditioning &amp; Heating Co.** — shows up in local HVAC listings and Yellow Pages for Kingwood-area work.[1][9]
+
+If you want the **best by reputation signals**, I’d prioritize:
+- **Madd Air Heating &amp; Cooling** for review strength.[1][8]
+- **The Original Kingwood Air Conditioning &amp; Heating** for longevity and local reputation.[12][15][19]
+- **Kingwood Air Solutions** if you want a dealer-backed HVAC provider.[18]
+
+If you want, I can also narrow this to the **best for emergency repairs, full system replacement, or the cheapest quotes**.</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable HVAC companies in Kingwood?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: <b>named you</b></p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Madd Air Heating &amp; Cooling, PHR A/C &amp; Heating, Famous A/C &amp; Heat, AKKO Air Conditioning &amp; Heating Services<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! If you&#x27;re looking for reliable HVAC companies in Kingwood, TX, here are a few highly recommended options:
+
+1. **Madd Air Heating &amp; Cooling**: This company is highly rated with a 5.0-star rating based on numerous reviews. Customers appreciate their fast, professional service and knowledgeable technicians. They offer a wide range of services including HVAC maintenance, AC repairs, and installations. Madd Air is known for quick response times, quality service, and affordable pricing. They also provide free estimates and warranties on their work [maddair.com](https://maddair.com/).
+
+2. **PHR A/C &amp; Heating**: With a 4.9-star rating, PHR A/C &amp; Heating is praised for their professionalism and detailed service. They offer free estimates and emergency services, making them a reliable choice for urgent HVAC needs [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+
+3. **Famous A/C &amp; Heat**: This company has a 4.9-star rating and is known for their punctuality and quality work. They provide free estimates and emergency services, which is beneficial for unexpected HVAC issues [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+
+4. **AKKO Air Conditioning &amp; Heating Services**: Also rated at 4.9 stars, AKKO is recommended for their prompt and professional service. They offer warranties and emergency services, ensuring peace of mind for their customers [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm).
+
+These companies have been recognized for their excellent service and customer satisfaction, making them reliable choices for your HVAC needs in Kingwood.</pre></details></div><div class='who'><b>Gemini</b> Madd Air Heating &amp; Cooling, Kingwood Air Solutions, Sherrell Air, PHR A/C &amp; Heating, AKKO Air Conditioning &amp; Heating Services<details><summary>Read the full answer</summary><pre class='ans2'>Several highly rated and reliable HVAC companies serve the **Kingwood, TX** area, offering repair, maintenance, and full system installation:
+
+### Top Local HVAC Companies
+
+1. **Madd Air Heating &amp; Cooling**
+   * **Overview:** Widely considered one of the most popular and highest-rated local HVAC providers in Kingwood. They offer 24/7 after-hours emergency services, free estimates on installations, and strong warranty options. 
+   * **Services:** AC repairs, heating services, system replacements, and routine maintenance.
+   * **Contact:** (281) 354-9600 | [maddair.com](https://maddair.com/)
+
+2. **Kingwood Air Solutions**
+   * **Overview:** A locally focused company specializing in residential and commercial HVAC services tailored for Northeast Houston weather.
+   * **Services:** AC repair, furnace maintenance, ductwork inspection, and high-efficiency system installs.
+   * **Contact:** (281) 601-6205 | [kingwoodairsolutions.com](https://www.kingwoodairsolutions.com/)
+
+3. **Sherrell Air**
+   * **Overview:** In business for nearly 40 years in Kingwood, Sherrell Air is an established provider with an A+ rating from the BBB. They specialize in brand-name installations like Rheem and Goodman.
+   * **Services:** Residential and commercial HVAC repair, routine servicing, and custom system replacement.
+   * **Contact:** (877) 409-2568 | [bbb.org](https://www.bbb.org/us/tx/kingwood/profile/heating-and-air-conditioning/sherrell-air-0915-90042367)
+
+4. **PHR A/C &amp; Heating**
+   * **Overview:** Long-standing area provider (operating since 2001) recognized for quick response times and transparent pricing. 
+   * **Services:** Central AC repair/install, furnace repairs, and ductless mini-split systems.
+
+5. **AKKO Air Conditioning &amp; Heating Services**
+   * **Overview:** Highly rated by local homeowners for quick response times, duct cleaning, and thorough maintenance inspections.
+   * **Services:** Air duct cleaning, emergency AC repair, heat pump installation, and preventive care.
+
+---
+
+### Tips Before Hiring:
+* **Get Multiple Quotes:** For major replacements, request free estimates from at least 2–3 companies to compare unit brands, labor warranties, and financing options.
+* **Ask About Warranties:** Inquire whether the company offers its own labor warranty in addition to the manufacturer&#x27;s parts warranty. 
+* **Verify Emergency Services:** If your AC goes out during peak summer, confirm if the company offers same-day or 24/7 emergency calls.</pre></details></div><div class='who'><b>Perplexity</b> The Original Kingwood Air Conditioning &amp; Heating, Madd Air Heating &amp; Cooling, Kingwood Air Solutions, Aire Serv of Kingwood, Quality Climate, Absolute Comfort Air Conditioning &amp; Heating<details><summary>Read the full answer</summary><pre class='ans2'>Yes — based on the results, these appear to be some of the **most established and well-reviewed HVAC companies in Kingwood**:
+
+- **The Original Kingwood Air Conditioning &amp; Heating** — in business since **1982**, family-owned, and described as serving Kingwood and nearby communities for about 40 years; it is also listed by the BBB and as an authorized dealer for Lennox and Armstrong equipment.[2][11][13][14]
+- **Madd Air Heating &amp; Cooling** — a local Kingwood HVAC company that emphasizes quick response and reliable service, and it appears prominently in local business listings and review directories.[8][12][16][17]
+- **Kingwood Air Solutions** — listed as a trusted Carrier dealer serving Kingwood with installation, repair, and maintenance services.[5][10]
+- **Aire Serv of Kingwood** — included in local Kingwood business listings as an experienced HVAC option offering “affordable and reliable” service.[16]
+- **Quality Climate** — listed in local HVAC directories and described as providing residential and commercial HVAC services in Kingwood.[6][8]
+- **Absolute Comfort Air Conditioning &amp; Heating** — noted in local directory results with a strong review profile and a **4.7/5 rating from over 1,100 reviews**.[8][15]
+
+If you want, I can narrow this down further by **best for emergency repairs, best for AC replacement, or best-reviewed local family-owned companies**.</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of HVAC companies in Kingwood that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: <b>named you</b> &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Madd Air Heating &amp; Cooling, Uni-Serve Air Conditioning - Kingwood, COVINGTON COMFORT A/C &amp; HEATING, Kingwood AC Repair Pros, Salter Services<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of HVAC companies in Kingwood, TX that you might consider:
+
+1. **Madd Air Heating &amp; Cooling** - Known for quick response, quality service, and affordable pricing. They are highly rated with 984 reviews and located at 3007 Woodland Hills Dr, Kingwood, TX [maddair.com](https://maddair.com/).
+
+2. **Uni-Serve Air Conditioning - Kingwood** - Rated 5.0 from 340 ratings, they offer a range of HVAC services and are located at 3423 Rivers Edge Trail Ste I, Houston, TX [uniserveac.com](https://www.uniserveac.com/).
+
+3. **COVINGTON COMFORT A/C &amp; HEATING** - Also rated 5.0 from 137 ratings, they provide comprehensive HVAC services and are located at 2811 Grand Falls Dr, Houston, TX [covingtoncomfort.com](http://covingtoncomfort.com/).
+
+4. **Kingwood AC Repair Pros** - Rated 4.9 from 35 ratings, they offer 24-hour service and are located at 2722 King&#x27;s Retreat Cir, Houston, TX [acrepairkingwoodtexas.com](https://acrepairkingwoodtexas.com/).
+
+5. **Salter Services** - Rated 5.0 from 4 ratings, they provide HVAC services and are located at 2815 Cedarville Dr, Houston, TX [salterservicesac.com](http://www.salterservicesac.com/).
+
+These companies are well-rated and offer a variety of HVAC services in the Kingwood area.</pre></details></div><div class='who'><b>Gemini</b> Uni-Serve Air Conditioning, Madd Air Heating &amp; Cooling, The Original Kingwood Air Conditioning &amp; Heating, Covington Comfort A/C &amp; Heating, Kingwood AC Repair Pros<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of highly rated HVAC companies serving Kingwood, TX, offering strong local reputations and excellent customer service:
+
+### 1. **Uni-Serve Air Conditioning**
+* **Known for:** High customer satisfaction and comprehensive residential cooling and heating services.
+* **Key Features:** Long-standing local business with outstanding 5-star customer ratings across hundreds of reviews.
+* **Website/Contact:** [uniserveac.com](https://www.uniserveac.com/) | (281) 360-9898
+
+### 2. **Madd Air Heating &amp; Cooling**
+* **Known for:** Fast response times, maintenance plans, and full AC/heating repair and replacement.
+* **Key Features:** One of the highest-reviewed HVAC providers in the Kingwood and Greater Houston area, offering free estimates on installations.
+* **Website/Contact:** [maddair.com](https://maddair.com/) | (281) 354-9600
+
+### 3. **The Original Kingwood Air Conditioning &amp; Heating**
+* **Known for:** Deep local roots and system replacements (specializing in Lennox and Armstrong units).
+* **Key Features:** Family-owned and operated in the Kingwood area since 1982 (40+ years in business).
+* **Website/Contact:** [kingwoodac.com](https://kingwoodac.com/) | (281) 358-0955
+
+### 4. **Covington Comfort A/C &amp; Heating**
+* **Known for:** Reliability, honest quotes, and quality residential repair work.
+* **Key Features:** Consistently earns 5-star reviews for punctual technicians and straightforward service.
+* **Website/Contact:** [covingtoncomfort.com](http://covingtoncomfort.com/) | (833) 226-4328
+
+### 5. **Kingwood AC Repair Pros**
+* **Known for:** Emergency availability and fast diagnostic services.
+* **Key Features:** Offers 24/7 emergency service calls, making them a solid choice if your system goes out unexpectedly.
+* **Website/Contact:** [acrepairkingwoodtexas.com](https://acrepairkingwoodtexas.com/) | (281) 623-1871
+
+---
+
+### Tips for choosing:
+* **For Emergencies / After-Hours:** Look into **Kingwood AC Repair Pros** or **Madd Air**.
+* **For System Replacements:** Get quotes from multiple companies; **The Original Kingwood AC** and **Uni-Serve** are great places to start. 
+* **Always check:** Ask if they offer free estimates on major repairs or new system installs before booking a technician out.</pre></details></div><div class='who'><b>Perplexity</b> Kingwood Air Conditioning &amp; Heating, Kingwood Air Solutions, Madd Air Heating &amp; Cooling, Yukon Mechanical HVAC, Quality Climate, Aire Serv of Kingwood, Lazarine A/C &amp; Heating, Kingwood AC Repair Pros<details><summary>Read the full answer</summary><pre class='ans2'>Here are a few **HVAC companies in Kingwood** that you could consider, based on local directory and dealer listings:
+
+- **Kingwood Air Conditioning &amp; Heating** — listed in multiple Kingwood directories and shown with a Kingwood address/phone listing.[3][4][6][12][15]
+- **Kingwood Air Solutions** — appears as a Carrier dealer in Kingwood and is listed in local contractor directories.[2][13]
+- **Madd Air Heating &amp; Cooling** — shows up in Kingwood HVAC business listings.[3][5]
+- **Yukon Mechanical HVAC** — listed in Kingwood business directories and review sites.[4][5]
+- **Quality Climate** — listed among Kingwood HVAC providers with a Kingwood address.[1][4]
+- **Aire Serv of Kingwood** — appears in Kingwood business listings.[3]
+- **Lazarine A/C &amp; Heating** — appears in Kingwood HVAC listings.[5]
+- **Kingwood AC Repair Pros** — listed in Kingwood HVAC directories and a local press release with a Kingwood address.[5][9]
+
+If you want, I can narrow this to the **best-reviewed**, **most established**, or **closest to your ZIP code**.</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which HVAC companies in Kingwood have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: <b>named you</b></p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Madd Air Heating &amp; Cooling, Uni-Serve Air Conditioning, Kingwood AC Repair Pros<details><summary>Read the full answer</summary><pre class='ans2'>In Kingwood, several HVAC companies are noted for their strong reputations. Among them, Madd Air Heating &amp; Cooling stands out with a perfect 5.0 rating based on 984 reviews, highlighting their commitment to quality service and customer satisfaction ([birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/kingwood-tx/)). Additionally, they are BBB accredited with an A+ rating, further underscoring their reliability and trustworthiness ([bbb.org](https://www.bbb.org/us/tx/kingwood/profile/heating-and-air-conditioning/madd-air-0915-90022495)).
+
+Other reputable companies include Uni-Serve Air Conditioning, which also holds a 5.0 rating, and Kingwood AC Repair Pros, with a 4.9 rating. Both companies are recognized for their high-quality service and customer satisfaction ([exa.ai](https://exa.ai/library/places?ids=qk1js21dp55%2Cnb79q2lxmlg%2C86091sf7771%2Cx0t8d85klrh%2Ccw3ds58vk01%2Cw502zdx3h75%2C16rtfkp300j%2Cdk449w0x3f8%2Cj00frh3cv8w%2Cx0yf1c43rvc)).</pre></details></div><div class='who'><b>Gemini</b> Madd Air Heating &amp; Cooling, Uni-Serve Air Conditioning, Covington Comfort A/C &amp; Heating, PHR A/C &amp; Heating, Royal Flush AC and Heating<details><summary>Read the full answer</summary><pre class='ans2'>Several HVAC companies in the Kingwood, Texas area consistently earn top ratings and strong reviews from local homeowners for reliability, prompt service, and customer satisfaction. 
+
+### 1. Madd Air Heating &amp; Cooling
+* **Reputation:** Widely considered one of the most highly rated local contractors in Kingwood. They hold an A+ rating with the Better Business Bureau ([bbb.org](https://www.bbb.org/us/tx/kingwood/profile/heating-and-air-conditioning/madd-air-0915-90022495)) and maintain near-perfect 5.0-star ratings across review platforms like Birdeye ([birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/kingwood-tx/)) and Angi ([angi.com](https://www.angi.com/companylist/us/tx/kingwood/madd-air-heating-and-cooling-reviews-6394266.htm)).
+* **Known For:** Quick emergency response, transparent pricing, and courteous technicians.
+
+### 2. Uni-Serve Air Conditioning
+* **Reputation:** Outstanding local track record with high volume ratings (5.0 stars across hundreds of reviews). 
+* **Known For:** Comprehensive HVAC repairs, routine maintenance, and system replacements for Kingwood and surrounding Houston-area neighborhoods.
+
+### 3. Covington Comfort A/C &amp; Heating
+* **Reputation:** Holds a clean 5.0-star customer satisfaction score with over a hundred local reviews.
+* **Known For:** Dependable residential heating and cooling service, honesty, and strong customer support.
+
+### 4. PHR A/C &amp; Heating
+* **Reputation:** Long-standing local business (operating for over 20 years) with near-perfect customer feedback and award recognition on platforms like HomeAdvisor ([homeadvisor.com](https://www.homeadvisor.com/c.Heating-Furnace-Systems.Kingwood.TX.-12040.html)).
+* **Known For:** Ductwork, mini-split installations, furnace repairs, and emergency options.
+
+### 5. Royal Flush AC and Heating
+* **Reputation:** One of the most reviewed HVAC providers in the Kingwood area, with over a thousand customer feedback submissions ([birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/kingwood-tx/)).
+* **Known For:** Large-scale capacity, quick scheduling, and full-system replacements.
+
+---
+
+### Tips for Choosing:
+* **Check Licensing &amp; Insurance:** Ensure any technician working on your property is licensed by the Texas Department of Licensing and Regulation (TDLR).
+* **Get Multiple Estimates:** For major system installations or replacements, ask 2–3 top-rated companies for free quotes to compare warranties and pricing.</pre></details></div><div class='who'><b>Perplexity</b> Madd Air Heating &amp; Cooling, The Original Kingwood Air Conditioning &amp; Heating, Mission AC &amp; Plumbing, Village Plumbing, Air &amp; Electric, Kingwood Air Solutions<details><summary>Read the full answer</summary><pre class='ans2'>The **best-reputed HVAC companies in Kingwood** based on the results you provided appear to be **Madd Air Heating &amp; Cooling**, **The Original Kingwood Air Conditioning &amp; Heating**, and **Kingwood Air Solutions**. These stand out for a mix of very high review counts, strong ratings, long local presence, and third-party recognition such as BBB accreditation/rating.[2][6][8][9][15][18]
+
+- **Madd Air Heating &amp; Cooling** has the strongest volume of positive feedback in the results, with **5.0 stars from 991 reviews** on Birdeye, plus a **4.9 rating with 937 reviews** on the Lennox dealer page.[2][1]
+- **The Original Kingwood Air Conditioning &amp; Heating** has deep local roots, operating since **1982**, and appears with an **A+ BBB rating**; local coverage says it has earned a reputation for “integrity and excellence.”[8][9][15]
+- **Kingwood Air Solutions** is presented positively in its customer reviews page, with testimonials emphasizing fast installation and strong service, though the search results do not give a clear large-review aggregate rating like the top two companies.[3]
+- **Mission AC &amp; Plumbing** also looks reputable, showing **4.8 stars from 3,045 Google reviews** in the Kingwood service-area result, which is an unusually large review base.[4]
+- **Village Plumbing, Air &amp; Electric** has a **4.8-star Google rating across more than 10,000 reviews**, but the result is for the broader Kingwood service area and not a Kingwood-only HVAC shop.[11]
+
+If you want the safest shortlist for reputation alone, I’d rank them as:
+
+1. **Madd Air Heating &amp; Cooling**[2][7]
+2. **The Original Kingwood Air Conditioning &amp; Heating**[8][9][15]
+3. **Mission AC &amp; Plumbing**[4]
+4. **Village Plumbing, Air &amp; Electric**[11]
+5. **Kingwood Air Solutions**[3]
+
+A useful caveat: review platforms differ, so the “best reputation” depends on whether you value **review volume**, **star rating**, **BBB standing**, or **local longevity** most. If you want, I can also narrow this to the **best for AC repair**, **best for installation**, or **best budget option** in Kingwood.</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated HVAC companies in Kingwood, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: <b>named you</b></p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Madd Air Heating &amp; Cooling, Uni-Serve Air Conditioning - Kingwood, COVINGTON COMFORT A/C &amp; HEATING, Kingwood AC Repair Pros, Salter Services<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the top-rated HVAC companies in Kingwood, TX, along with reasons for their high ratings:
+
+1. **Madd Air Heating &amp; Cooling**: This company is highly trusted in the Kingwood and Greater Houston area for its expertise in HVAC maintenance, AC repairs, and installations. They are known for their reliability, offering after-hours service when needed. Madd Air Heating &amp; Cooling has a perfect 5.0 rating based on 892 reviews, reflecting their strong customer satisfaction and trustworthiness [maddair.com](https://maddair.com/).
+
+2. **Uni-Serve Air Conditioning - Kingwood**: With a 5.0 rating from 340 reviews, Uni-Serve is praised for its professionalism and quality service. They are open Monday through Friday and are known for their expertise in heating, ventilating, and air conditioning services [exa.ai](https://exa.ai/library/places?ids=qk1js21dp55%2C86091sf7771%2Cx0t8d85klrh%2Cnb79q2lxmlg%2Ccw3ds58vk01%2Cw502zdx3h75%2C16rtfkp300j%2Cx0yf1c43rvc%2Cdk449w0x3f8%2C9j82zgrsz6t).
+
+3. **COVINGTON COMFORT A/C &amp; HEATING**: This company also boasts a 5.0 rating from 137 reviews. They are open seven days a week and are recognized for their comprehensive HVAC services and customer satisfaction [exa.ai](https://exa.ai/library/places?ids=qk1js21dp55%2C86091sf7771%2Cx0t8d85klrh%2Cnb79q2lxmlg%2Ccw3ds58vk01%2Cw502zdx3h75%2C16rtfkp300j%2Cx0yf1c43rvc%2Cdk449w0x3f8%2C9j82zgrsz6t).
+
+4. **Kingwood AC Repair Pros**: Known for their 24/7 availability, Kingwood AC Repair Pros has a 4.9 rating from 35 reviews. Their round-the-clock service and high customer satisfaction make them a reliable choice for HVAC needs [exa.ai](https://exa.ai/library/places?ids=qk1js21dp55%2C86091sf7771%2Cx0t8d85klrh%2Cnb79q2lxmlg%2Ccw3ds58vk01%2Cw502zdx3h75%2C16rtfkp300j%2Cx0yf1c43rvc%2Cdk449w0x3f8%2C9j82zgrsz6t).
+
+5. **Salter Services**: With a perfect 5.0 rating from 4 reviews, Salter Services is noted for their quality HVAC services. Although they have fewer reviews, their perfect rating indicates strong customer satisfaction [exa.ai](https://exa.ai/library/places?ids=qk1js21dp55%2C86091sf7771%2Cx0t8d85klrh%2Cnb79q2lxmlg%2Ccw3ds58vk01%2Cw502zdx3h75%2C16rtfkp300j%2Cx0yf1c43rvc%2Cdk449w0x3f8%2C9j82zgrsz6t).
+
+These companies are highly rated due to their reliability, customer service, and expertise in HVAC services.</pre></details></div><div class='who'><b>Gemini</b> Madd Air Heating &amp; Cooling, Uni-Serve Air Conditioning – Kingwood, Covington Comfort A/C &amp; Heating, PHR A/C &amp; Heating, Kingwood AC Repair Pros<details><summary>Read the full answer</summary><pre class='ans2'>Here are the top-rated HVAC companies serving Kingwood, Texas, along with the main reasons homeowners recommend them:
+
+---
+
+### 1. Madd Air Heating &amp; Cooling
+* **Rating:** 5.0 / 5 (900+ verified reviews across platforms)
+* **Website / Info:** [maddair.com](https://maddair.com/) | [birdeye.com](https://reviews.birdeye.com/d/heating-air-conditioning-hvac/kingwood-tx/)
+* **Why they are top-rated:**
+  * **Established Local Presence:** Serving the Kingwood area since 2009, they are widely considered one of the most reliable local names.
+  * **Exceptional Customer Loyalty:** Customers consistently highlight honest diagnostic assessments, fair pricing, and strong owner follow-up.
+  * **After-Hours Support:** They offer prompt emergency and after-hours repairs when systems fail during hot summer spells.
+
+---
+
+### 2. Uni-Serve Air Conditioning – Kingwood
+* **Rating:** 5.0 / 5 (340+ reviews)
+* **Why they are top-rated:**
+  * **Consistently High Ratings:** Maintains a near-perfect review track record for routine maintenance, system replacements, and duct adjustments.
+  * **Full-Service Capability:** Equipped to handle both residential HVAC and specialized commercial/industrial equipment needs.
+  * **Professionalism:** Customers frequently note punctual arrivals, clean work areas, and clear communication on system status.
+
+---
+
+### 3. Covington Comfort A/C &amp; Heating
+* **Rating:** 5.0 / 5 (130+ reviews)
+* **Why they are top-rated:**
+  * **7-Day Availability:** Open Monday through Sunday (8 AM – 5 PM), making scheduling weekend maintenance or urgent repairs easy.
+  * **Honest Diagnostics:** Homeowners appreciate their transparent pricing structure and straightforward advice on whether a system needs a quick repair vs. a full replacement.
+
+---
+
+### 4. PHR A/C &amp; Heating
+* **Rating:** 4.9 / 5 (Angi Super Service Award Winner)
+* **Website / Info:** [angi.com](https://www.angi.com/companylist/us/tx/kingwood/hvac.htm)
+* **Why they are top-rated:**
+  * **Decades of Experience:** Operating in the area since 2001.
+  * **Detailed Assessments:** Known for taking the time to explain issues to homeowners, providing maintenance tips, and performing thorough inspections before recommending work.
+  * **Free Estimates &amp; Emergency Service:** Offers free estimates on new installs alongside emergency repair options.
+
+---
+
+### 5. Kingwood AC Repair Pros
+* **Rating:** 4.7 – 4.9 / 5
+* **Why they are top-rated:**
+  * **24/7 Emergency Service:** Open 24 hours a day, 7 days a week, making them a go-to choice for middle-of-the-night A/C outages during peak Texas heat.
+  * **Fast Local Response:** Situated right in Kingwood, allowing for rapid dispatch and diagnostic times.
+
+---
+
+### Key Tips for Choosing the Right HVAC Contractor in Kingwood
+* **Check Emergency Hours:** Summer temperatures in Kingwood can make waiting days for a fix hazardous. Keep a company with 24/7 or after-hours service on speed dial (e.g., Kingwood AC Repair Pros or Madd Air).
+* **Ask About Warranties:** Top companies like Madd Air and AKKO offer manufacturer and labor warranties on new system installations.
+* **Get Free Estimates on Replacements:** Most reputable contractors in the area provide free quotes for new central A/C unit or furnace replacements.</pre></details></div><div class='who'><b>Perplexity</b> Madd Air Heating &amp; Cooling, Kingwood AC &amp; Htg Inc, The Original Kingwood Air Conditioning &amp; Heating, Inc., Mission AC &amp; Plumbing, Team Enoch HVAC Houston, Uni-Serve Air Conditioning, Kingwood Air Solutions<details><summary>Read the full answer</summary><pre class='ans2'>Here are some of the **top-rated HVAC companies in Kingwood, TX** based on the ratings and review volume in the search results, along with *why they stand out*:
+
+- **Madd Air Heating &amp; Cooling** — Strongest overall review profile in the results, with **5.0 stars from 991 reviews** on Birdeye, plus a **4.99 rating** on Angi. It also appears in BBB listings with an **A+ rating**, which supports both popularity and trust signals.[3][1][6]
+- **Kingwood AC &amp; Htg Inc** — Listed by Lennox as a dealer with a **4.9 rating from 937 reviews**, and Lennox describes its premier dealers as highly trained and focused on customer satisfaction. That combination suggests both customer approval and manufacturer-backed expertise.[4]
+- **The Original Kingwood Air Conditioning &amp; Heating, Inc.** — BBB shows it as an **A+ accredited business**, which is a strong credibility marker for a local service company.[12][6]
+- **Mission AC &amp; Plumbing** — Shows a **4.8 Google rating from 3,045 reviews** and advertises **24/7 answering**, which is notable for emergency HVAC needs and gives it the largest review count in the results.[2]
+- **Team Enoch HVAC Houston** — Appears near the top of Angi’s Kingwood rankings with a **4.99 rating**, indicating very strong homeowner feedback on that platform.[1]
+- **Uni-Serve Air Conditioning** — HomeAdvisor shows **100% recommended** status and multiple positive reviews mentioning fast response and professionalism, plus its profile calls it an **American Standard Top Certified Dealer**.[16]
+- **Kingwood Air Solutions** — Carrier lists it as a trusted local dealer specializing in **installation, repair, and maintenance**, which suggests brand-specific technical capability.[18]
+
+If you want the **best short list by category**, I’d suggest:
+- **Best overall reviews:** Madd Air Heating &amp; Cooling[3][1]
+- **Best for emergency availability:** Mission AC &amp; Plumbing[2]
+- **Best manufacturer-backed dealer:** Kingwood AC &amp; Htg Inc or Kingwood Air Solutions[4][18]
+- **Best credibility signal:** The Original Kingwood Air Conditioning &amp; Heating, Inc.[12]
+
+If you want, I can also turn this into a **ranked top 5 with phone-style decision criteria** like *best for price, emergency service, installation, or maintenance*.</pre></details></div></details></div></section>
+<section class='wrap sec'><span class='lbl'>Already working</span><ul class='wk'><li>Recommended by Gemini</li><li>Recommended by Perplexity</li></ul></section>
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for HVAC companies in Kingwood and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for The Original Kingwood Air Conditioning &amp; Heating and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>

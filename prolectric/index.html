@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ProLectric AI Audit</title>
+<meta name="description" content="How ProLectric shows up when people ask AI assistants for electricians in Dickinson.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Vektor audit, white edition: one reading column, document-like, findings first. Single light look by choice. */
+:root{--bg:#FFFFFF;--panel:#F6F4EF;--fg:#0A0A0A;--fg-2:#33312D;--muted:#6E6A63;--line:#E4E1D9;--accent:#8C7238;--ok:#5E6A74;
+--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul{margin:0}ul{padding:0;list-style:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.lbl{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:18px 14px;border-bottom:1.5px solid var(--fg)}
+.mark b{font-weight:600;font-size:14px;letter-spacing:.34em}.mark small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--muted);margin-left:8px}
+.hero{padding-block:32px 24px;display:grid;gap:10px}
+h1{font-size:clamp(32px,7vw,44px);font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.verdict{margin-top:10px;font-size:clamp(17px,3.2vw,19px);line-height:1.5;border-left:2px solid var(--accent);padding-left:14px;max-width:62ch}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.score div{padding:18px 14px 18px 0;display:grid;gap:6px;align-content:start;min-width:0}.score div+div{padding-left:16px;border-left:1px solid var(--line)}
+.score b{font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.score .hot b{color:var(--accent)}
+.score span{font-size:13px;color:var(--muted);line-height:1.35}
+.sec{padding-top:34px;display:grid;gap:4px}.sec>.lbl{margin-bottom:8px}
+.intro{color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.row .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px}
+.row h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.row p{grid-column:2;color:var(--fg-2);font-size:15.5px;max-width:64ch}
+.src{grid-column:2;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.wk li{padding:11px 0 11px 18px;border-top:1px solid var(--line);color:var(--fg-2);font-size:15px;position:relative}
+.wk li:before{content:"";position:absolute;left:0;top:19px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.next{margin-top:40px;background:var(--panel);border-top:1.5px solid var(--fg)}
+.next .wrap{padding-block:28px 32px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.next p{color:var(--fg-2);max-width:44ch;margin-top:6px}
+.next .miss{font-weight:600;color:var(--fg)}
+.c{display:grid;gap:4px;justify-items:start}.c b{font-weight:600}
+.c .m{font-family:var(--mono);font-size:14px;color:var(--fg-2);user-select:all}
+.copy{margin-top:8px;background:var(--fg);color:var(--bg);border:0;font:500 14px var(--sans);padding:11px 16px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{font-size:13px;color:var(--muted);line-height:1.55;max-width:70ch}
+footer .wrap{padding-block:18px 36px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.score span{font-size:12px}.score div+div{padding-left:10px}.score div{padding-right:8px}.row{grid-template-columns:24px minmax(0,1fr)}}
+.ans{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);grid-column:2;margin:6px 0 0}details{grid-column:2}summary{cursor:pointer}.rk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line)}.rk b{font-size:17px;font-weight:600}.rk .ct{font:12px var(--mono);color:var(--muted);margin-top:2px}.ais span{font:500 11px var(--mono);padding:3px 8px;border:1px solid var(--line);color:var(--muted);margin-left:4px}.ais span.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.rk.me{border-top:1.5px solid var(--fg)}.rk.me b{color:var(--accent)}.who{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg-2)}.who b{display:inline-block;min-width:92px;color:var(--fg)}.who details{margin-top:4px}.ans2{white-space:pre-wrap;background:var(--panel);padding:12px;font:13px/1.5 var(--mono);margin:6px 0 0}</style></head>
+<body>
+<header class="top"><div class="wrap"><span class="mark"><b>VEKTOR</b><small>ADVISORS</small></span><span class="lbl">AI Visibility Audit</span></div></header>
+<main>
+<section class="wrap hero"><span class="lbl">Prepared for ProLectric &middot; Dickinson</span><h1>ProLectric</h1><p class="sub">electricians &middot; AI search results</p><p class="verdict">We asked 3 AI assistants for electricians in Dickinson 5 different ways, and none of them recommended ProLectric.</p></section>
+<section class="wrap"><div class="score"><div class="hot"><b>0 of 3</b><span>AI assistants that recommend you</span></div><div><b>8</b><span>competitors the AIs recommend instead</span></div><div><b>13</b><span>AI answers we read</span></div></div></section>
+<section class='wrap sec'><span class='lbl'>Who the AIs recommend instead</span><p class='intro'>When customers ask for electricians in Dickinson, these are the names that come up.</p><div class='rk'><div><b>Berger Electric, Inc.</b><div class='ct'>named in 11 of 13 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Feininger Electric Works</b><div class='ct'>named in 10 of 13 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Denny’s Electric LLC</b><div class='ct'>named in 7 of 13 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Gramps Electric, LLC</b><div class='ct'>named in 7 of 13 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>ZAP Electric (ZAP Industries)</b><div class='ct'>named in 7 of 13 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk'><div><b>Electric Sales &amp; Service, Inc.</b><div class='ct'>named in 5 of 13 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>Peak Automation and Electrical</b><div class='ct'>named in 4 of 13 answers</div></div><div class='ais'><span class='on'>ChatGPT</span><span class='on'>Gemini</span><span class=''>Perplexity</span></div></div><div class='rk'><div><b>ZAP Industries (ZAP Electric)</b><div class='ct'>named in 3 of 13 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class='on'>Gemini</span><span class='on'>Perplexity</span></div></div><div class='rk me'><div><b>ProLectric</b><div class='ct'>named in 0 of 13 answers</div></div><div class='ais'><span class=''>ChatGPT</span><span class=''>Gemini</span><span class=''>Perplexity</span></div></div></section>
+<section class="wrap sec"><span class="lbl">Each AI</span><p class="intro">We asked each assistant the same questions a customer would ask.</p><div class='row'><span class='n'>01</span><h3>ChatGPT</h3><p><b>Did not name you</b> in 0 of 4 answers. Searches the live web.</p></div><div class='row'><span class='n'>02</span><h3>Gemini</h3><p><b>Did not name you</b> in 0 of 5 answers. Searches the live web.</p></div><div class='row'><span class='n'>03</span><h3>Perplexity</h3><p><b>Did not name you</b> in 0 of 4 answers. Searches the live web.</p></div></section>
+<section class="wrap sec"><span class="lbl">What customers find</span><div class='row'><span class='n'>01</span><h3>What are the best electricians in Dickinson?</h3><p>ChatGPT: no answer &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>Gemini</b> Feininger Electric Works, ZAP Industries LLC, Berger Electric, Inc., Gramps Electric, Electric Sales &amp; Service<details><summary>Read the full answer</summary><pre class='ans2'>Based on customer ratings and local reputation, here are some of the top-rated electricians and electrical contractors in Dickinson, ND:
+
+### 1. **Feininger Electric Works**
+* **Rating:** 5.0 / 5.0 (40+ reviews) [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/)
+* **Specialties:** Residential and commercial electrical services, panel upgrades, EV chargers, hot tub setups, lighting, wiring, and emergency troubleshooting.
+* **Overview:** Highly rated by locals for prompt communication, transparent pricing, and quality craftsmanship. Mitch Feininger is well-regarded for providing honest, expert recommendations.
+* **Hours:** Available 24/7
+
+### 2. **ZAP Industries LLC (formerly ZAP Electric)**
+* **Rating:** 4.9 / 5.0 (70+ reviews) [zapelectric.llc](https://zapelectric.llc/)
+* **Specialties:** Residential, commercial, industrial, oilfield, and agricultural electrical contracting.
+* **Overview:** A premier full-service electrical contractor serving Western North Dakota. Known for precision, durability, professional crews, and handling everything from small residential fixes to complex industrial work.
+* **Hours:** 24/7 Emergency Calls [zapelectric.llc](https://zapelectric.llc/)
+
+### 3. **Berger Electric, Inc.**
+* **Rating:** 4.5 / 5.0
+* **Specialties:** Commercial and residential electrical wiring and maintenance.
+* **Overview:** A long-standing, licensed electrical contractor in Dickinson with active state licensing and a strong local presence for both routine work and larger projects.
+
+### 4. **Gramps Electric**
+* **Rating:** 5.0 / 5.0
+* **Specialties:** Home electrical repairs, panel updates, and home improvement electrical work.
+* **Overview:** Known for personable, reliable service on smaller residential jobs and remodeling projects.
+
+### 5. **Electric Sales &amp; Service**
+* **Rating:** 5.0 / 5.0
+* **Specialties:** Electrical repairs, sales, and service maintenance.
+* **Overview:** A trusted local business providing reliable electrical troubleshooting, repair, and component services.
+
+---
+
+### Tips for Choosing:
+* **For 24/7 Emergencies or Hot Tub/EV Charger Installs:** Feininger Electric Works or ZAP Industries are top picks due to round-the-clock availability and high residential customer satisfaction.
+* **For Industrial or Agricultural Work:** ZAP Industries specializes heavily in oilfield and heavy commercial setup [zapelectric.llc](https://zapelectric.llc/).</pre></details></div><div class='who'><b>Perplexity</b> Denny’s Electric, LLC, Sackman Electric &amp; Controls, Inc., Berger Electric Inc., Feininger Electric Inc., Gramps Electric, LLC<details><summary>Read the full answer</summary><pre class='ans2'>If you mean **Dickinson, North Dakota**, the strongest options in the search results are **Denny’s Electric, LLC**, **Sackman Electric &amp; Controls, Inc.**, **Berger Electric Inc.**, **Feininger Electric Inc.**, and **Gramps Electric, LLC**.[1][5][11][13]
+
+A quick way to narrow them down:
+
+- **Denny’s Electric, LLC** — listed by BBB with an **A+ rating** and by local directories as a top Dickinson contractor with decades of experience.[1][13]
+- **Sackman Electric &amp; Controls, Inc.** — also listed by BBB with an **A+ rating** and appears repeatedly in local business directories.[2][13]
+- **Berger Electric Inc.** — described as a Dickinson contractor founded in **1977** serving residential, commercial, and industrial customers across western North Dakota.[1]
+- **Feininger Electric Inc.** — listed as **licensed and insured in ND, SD, and MT**; another local listing says it offers “the best value and the highest quality electrical installations.”[1][17]
+- **Gramps Electric, LLC** — appears in Houzz and directory listings as a Dickinson electrician with positive descriptive blurbs about reliable, professional service.[10][11][14]
+
+Other local names that show up in the results include **Red Rock Electric**, **Midwest Electric**, **Electric Sales &amp; Service Inc**, **ZAP Industries (ZAP Electric)**, and **Wired UP Electric LLC**.[2][7][8][11][13]
+
+If you want, I can also turn this into a **short ranked list by reputation, BBB rating, and local presence** for Dickinson, ND.</pre></details></div></details></div><div class='row'><span class='n'>02</span><h3>Can you recommend reliable electricians in Dickinson?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> ZAP Industries LLC, Feininger Electric Works, Denny’s Electric LLC, Electric Sales &amp; Service<details><summary>Read the full answer</summary><pre class='ans2'>Certainly! Here are some highly recommended electricians in Dickinson, ND:
+
+1. **ZAP Industries LLC**: Known for their durability, precision, and professionalism, ZAP Industries offers 24/7 electrical services, including emergency support. They have a strong reputation with a 4.9-star rating from 73 reviews. They serve a wide range of customers, including residential, commercial, and industrial sectors [zapelectric.llc](https://zapelectric.llc/).
+
+2. **Feininger Electric Works**: This company is highly praised for their quick response and professional service. They have a perfect 5.0-star rating from 47 reviews. Customers appreciate their clear communication and high-quality work. They offer a variety of services, including electrical panel upgrades and installations for EV chargers [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/).
+
+3. **Denny’s Electric LLC**: With over four decades of experience, Denny’s Electric is a full-service electrical contractor. They are well-regarded for their skilled and vetted electricians, and they hold an A+ rating from the Better Business Bureau [dennyselectricnd.com](https://dennyselectricnd.com/).
+
+4. **Electric Sales &amp; Service**: This company also holds an A+ rating from the Better Business Bureau and is known for their commercial electrical services [bbb.org](https://www.bbb.org/us/nd/dickinson/category/commercial-electrician).
+
+These electricians are well-reviewed and offer a range of services to meet various electrical needs in Dickinson, ND.</pre></details></div><div class='who'><b>Gemini</b> Feininger Electric Works, ZAP Industries (ZAP Electric), Denny’s Electric LLC, Gramps Electric, Berger Electric<details><summary>Read the full answer</summary><pre class='ans2'>Here are several highly rated and reliable electricians serving the Dickinson, ND area:
+
+### 1. **Feininger Electric Works**
+* **Rating:** 5.0 ★
+* **Phone:** (701) 260-0793
+* **Address:** 427 1st St SW, Dickinson, ND 58601
+* **Overview:** Feininger Electric Works is family-owned (led by third-generation electrician Mitch Feininger) and known for quick response times, fair pricing, and clear communication [[bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/)]. They handle everything from residential hot tub wiring, EV charger installations, and service upgrades to general repairs and safety checks [[bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/)]. 
+
+### 2. **ZAP Industries (ZAP Electric)**
+* **Rating:** 4.9 ★
+* **Phone:** (701) 513-9012
+* **Address:** 2592 4th St E, Dickinson, ND 58601
+* **Overview:** ZAP Electric provides comprehensive residential, commercial, industrial, and oilfield electrical services across Western North Dakota [[zapelectric.llc](https://zapelectric.llc/)]. A key benefit is their **24/7 availability and emergency weekend service**, making them a top choice if you experience sudden power disruptions or urgent electrical issues [[zapelectric.llc](https://zapelectric.llc/)].
+
+### 3. **Denny’s Electric LLC**
+* **Rating:** 4.0 ★
+* **Phone:** (701) 227-0601
+* **Address:** 1661 I-94 Bus Loop E, Dickinson, ND 58601
+* **Overview:** Serving Dickinson and southwest North Dakota for over four decades, Denny’s Electric brings extensive experience to residential, commercial, and agricultural contracting jobs [[dennyselectricnd.com](https://dennyselectricnd.com/)]. 
+
+### 4. **Gramps Electric**
+* **Rating:** 5.0 ★
+* **Phone:** (701) 866-4158
+* **Address:** 921 14th Ave E, Dickinson, ND 58601
+* **Overview:** A well-rated local contractor for residential electrical upgrades, repairs, and general home improvement services.
+
+### 5. **Berger Electric**
+* **Rating:** 4.5 ★
+* **Phone:** (701) 225-2810
+* **Address:** 265 21st St E, Dickinson, ND 58601
+* **Overview:** A long-standing electrical contractor in the community offering services for both commercial and residential properties.
+
+---
+
+### Tips for Choosing:
+* **For Urgent / After-Hours Emergencies:** Call **ZAP Electric** [[zapelectric.llc](https://zapelectric.llc/)] or **Feininger Electric Works** [[exa.ai](https://exa.ai/library/places?ids=9w6jxyjfp29%2Cs2vykcrdrv0%2Ckjg13dlwr5s%2Cjd2nkg05q75%2Cf2gmyrgxrpc%2C5ndspy86ksk%2Cvkv7j67fbtr%2Crh204dd4g44%2Czm2wg12jl9l%2C023fqxvzfvc)], as both offer prompt or 24/7 response services [[zapelectric.llc](https://zapelectric.llc/)].
+* **For Residential Repairs &amp; Upgrades:** **Feininger Electric Works** receives outstanding feedback for customer service, straightforward quotes, and cleanliness [[bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/)].
+* **For Large-Scale Commercial or Agricultural Jobs:** **Denny’s Electric** or **ZAP Industries** are equipped for higher-capacity industrial and commercial installations [[zapelectric.llc](https://zapelectric.llc/), [dennyselectricnd.com](https://dennyselectricnd.com/)].</pre></details></div><div class='who'><b>Perplexity</b> Denny’s Electric, LLC, Reindel Electric, Minards Electric, Berger Electric Inc., Feininger Electric Inc./Works, ZAP Industries (ZAP Electric)<details><summary>Read the full answer</summary><pre class='ans2'>Yes — for **Dickinson, ND**, the most credible options in the results are **Denny’s Electric, LLC**, **Reindel Electric**, **Minards Electric**, and **Berger Electric Inc.** because they appear in local business directories and/or their own company pages as established Dickinson-area electrical contractors.[2][4][9][11][15]
+
+A few solid choices to start with:
+
+- **Denny’s Electric, LLC** — BBB lists it as an **A+** rated electrician/electrical contractor near Dickinson, and the company says it has licensed electricians and full-service electrical contracting.[17][11]
+- **Reindel Electric** — says it has **over 30 years** of experience and employs **licensed and insured master electricians** in Dickinson.[1][12]
+- **Minards Electric** — a family-owned contractor based in Dickinson, described as serving western North Dakota since **2017**.[4][19]
+- **Berger Electric Inc.** — listed by local directories as a Dickinson contractor founded in **1977** serving residential, commercial, and industrial customers.[2][15]
+- **Feininger Electric Inc./Works** — appears in BBB and other local listings as a licensed and insured Dickinson-area contractor.[2][9][12]
+- **ZAP Industries (ZAP Electric)** — Dickinson-based and serving residential, commercial, industrial, oilfield, and agricultural customers across western North Dakota.[6]
+
+If you want, I can also narrow this to:
+- **best for residential work**
+- **best-reviewed options**
+- **BBB-accredited or licensed contractors only**
+- **emergency/evening service providers**</pre></details></div></details></div><div class='row'><span class='n'>03</span><h3>Give me a short list of electricians in Dickinson that I should consider.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: no answer</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> ZAP Electric, Feininger Electric Works, Berger Electric, Peak Automation and Electrical, Electric Sales &amp; Service<details><summary>Read the full answer</summary><pre class='ans2'>Here is a short list of electricians in Dickinson, North Dakota, that you might consider:
+
+1. **ZAP Electric**  
+   - Address: 2592 4th St E, Dickinson, ND 58601
+   - Rating: 4.9 stars from 73 reviews
+   - Open 24 hours
+   - [Website](https://zapelectric.llc/)
+
+2. **Feininger Electric Works**  
+   - Address: 427 1st St SW, Dickinson, ND 58601
+   - Rating: 5.0 stars from 35 reviews
+   - Open 24 hours
+   - [Website](https://feiningerelectric.com/)
+
+3. **Berger Electric**  
+   - Address: 265 21st St E, Dickinson, ND 58601
+   - Rating: 4.5 stars from 11 reviews
+   - Open 24 hours
+   - [Website](http://www.bergerelectricinc.com/)
+
+4. **Peak Automation and Electrical**  
+   - Address: 2550 E Villard St, Dickinson, ND 58601
+   - Rating: 5.0 stars from 6 reviews
+   - Open Monday–Saturday 6 AM–6 PM
+   - [Website](https://www.peak-ae.com/)
+
+5. **Electric Sales &amp; Service**  
+   - Address: 730 E Villard St, Dickinson, ND 58601
+   - Rating: 5.0 stars from 5 reviews
+   - Open Monday–Thursday 8 AM–5 PM, Friday 8 AM–4 PM
+   - [Website](http://www.electricalsalesinc.com)
+
+These electricians have high ratings and offer a range of services to meet your electrical needs.</pre></details></div><div class='who'><b>Gemini</b> ZAP Electric (ZAP Industries), Feininger Electric Works, Denny&#x27;s Electric LLC, Berger Electric, Electric Sales &amp; Service, Inc.<details><summary>Read the full answer</summary><pre class='ans2'>Here is a shortlist of top-rated electricians in Dickinson, North Dakota, to consider for residential, commercial, or industrial projects:
+
+### 1. **ZAP Electric (ZAP Industries)**
+* **Highlights:** Highly rated, 24/7 availability, versatile services.
+* **Services:** Residential repairs and upgrades, standby generator installation, EV charging stations, farm/ranch electrical, and oilfield services.
+* **Phone:** (701) 513-9012
+* **Address:** 2592 4th St E, Dickinson, ND
+* **Website:** [zapelectric.llc](https://zapelectric.llc/)
+
+### 2. **Feininger Electric Works**
+* **Highlights:** Perfect 5.0 rating with great customer feedback for quick turnaround times and prompt communication.
+* **Services:** Known for handling everything from quick outlet repairs to full electrical panel upgrades and complex power installations.
+* **Phone:** (701) 260-0793
+* **Address:** 427 1st St SW, Dickinson, ND
+* **Website:** [feiningerelectric.com](https://feiningerelectric.com/)
+
+### 3. **Denny&#x27;s Electric LLC**
+* **Highlights:** A long-standing local business with over four decades of experience serving southwest North Dakota.
+* **Services:** Full-service residential, commercial, and industrial electrical work, including smart home automation, security camera installations, trenching, and high-voltage line work.
+* **Phone:** (701) 227-0601
+* **Address:** 1661 I-94 BL E, Dickinson, ND
+* **Website:** [dennyselectricnd.com](https://dennyselectricnd.com/)
+
+### 4. **Berger Electric**
+* **Highlights:** Reliable local electrical contractor for straightforward wiring and panel needs.
+* **Services:** Residential and commercial electrical installations and troubleshooting.
+* **Phone:** (701) 225-2810
+* **Address:** 265 21st St E, Dickinson, ND
+* **Website:** [bergerelectricinc.com](http://www.bergerelectricinc.com/)
+
+### 5. **Electric Sales &amp; Service, Inc.**
+* **Highlights:** Established local company for standard electrical servicing and supplies.
+* **Services:** Electrical repairs, general maintenance, and equipment service.
+* **Phone:** (701) 483-2171
+* **Address:** 730 E Villard St, Dickinson, ND
+* **Website:** [electricalsalesinc.com](http://www.electricalsalesinc.com)
+
+---
+
+**Tips for choosing:**
+* **Emergency/After-Hours Needs:** Both **ZAP Electric** and **Feininger Electric Works** offer 24-hour service options.
+* **Large Commercial or Industrial Projects:** **Denny&#x27;s Electric** and **ZAP Industries** specialize in heavy-duty or industrial-scale setups.</pre></details></div></details></div><div class='row'><span class='n'>04</span><h3>Which electricians in Dickinson have the best reputation?</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> Feininger Electric Works, ZAP Electric, Peak Automation and Electrical, Gramps Electric<details><summary>Read the full answer</summary><pre class='ans2'>In Dickinson, several electricians have excellent reputations based on customer reviews and ratings:
+
+1. **Feininger Electric Works**: This company is highly rated with a perfect 5.0-star rating from 35 reviews. Customers appreciate their prompt response, professionalism, and high-quality work. They are known for handling various electrical projects efficiently and are highly recommended for their reliability and expertise [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/).
+
+2. **ZAP Electric**: ZAP Electric is another top-rated electrician in Dickinson, boasting a 4.9-star rating from 73 reviews. They are praised for their professionalism, quick service, and expertise in handling electrical issues. Customers have highlighted their positive experiences with the staff, particularly Nic Taylor, for his knowledge and friendly service [zapelectric.llc](https://zapelectric.llc/).
+
+3. **Peak Automation and Electrical**: With a 5.0-star rating from 6 reviews, this company is noted for its expertise in automation and control systems, alongside general electrical services. They are recognized for their quality work and customer satisfaction [exa.ai](https://exa.ai/library/places?ids=9w6jxyjfp29%2Cs2vykcrdrv0%2Ckjg13dlwr5s%2Cjd2nkg05q75%2Cf2gmyrgxrpc%2C5ndspy86ksk%2Cvkv7j67fbtr%2Crh204dd4g44%2Czm2wg12jl9l%2C9djdxs54wf9).
+
+4. **Gramps Electric**: Also rated 5.0 from 6 reviews, Gramps Electric is appreciated for their home improvement services and electrical expertise. They are known for their reliable and professional service [exa.ai](https://exa.ai/library/places?ids=9w6jxyjfp29%2Cs2vykcrdrv0%2Ckjg13dlwr5s%2Cjd2nkg05q75%2Cf2gmyrgxrpc%2C5ndspy86ksk%2Cvkv7j67fbtr%2Crh204dd4g44%2Czm2wg12jl9l%2C9djdxs54wf9).
+
+These electricians are highly recommended for their excellent customer service and quality work in Dickinson.</pre></details></div><div class='who'><b>Gemini</b> ZAP Electric, Feininger Electric Works, Berger Electric, Gramps Electric, Peak Automation and Electrical, Ion Field Services<details><summary>Read the full answer</summary><pre class='ans2'>Based on customer ratings, review volume, and local feedback, the most highly reputable electricians in Dickinson, ND include:
+
+### 1. **ZAP Electric**
+* **Rating:** 4.9 / 5 stars (70+ reviews) [zapelectric.llc](https://zapelectric.llc/)
+* **Specialties:** Residential service calls, troubleshooting, commercial, and oilfield electrical work.
+* **Reputation:** Widely praised for fast response times (including 24/7 emergency service), strong problem-solving skills, and transparent pricing. 
+* **Contact:** (701) 513-9012 | 2592 4th St E [zapelectric.llc](https://zapelectric.llc/)
+
+### 2. **Feininger Electric Works**
+* **Rating:** 5.0 / 5 stars (35+ reviews) [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/)
+* **Specialties:** Electrical panel upgrades, EV charger sub-panels, hot tub hookups, lighting/outlets, and residential safety inspections.
+* **Reputation:** Run by Mitch Feininger, a third-generation electrician. Customers consistently highlight their honest communication, competitive pricing, clean work, and willingness to accommodate urgent requests.
+* **Contact:** (701) 260-0793 | 427 1st St SW [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/)
+
+### 3. **Berger Electric**
+* **Rating:** 4.5 / 5 stars
+* **Specialties:** General residential, commercial, and agricultural electrical services.
+* **Reputation:** A long-standing, established contractor in the Dickinson area known for reliable local service.
+* **Contact:** (701) 225-2810 | 265 21st St E
+
+---
+
+### Other Well-Rated Local Options
+
+* **Gramps Electric** (5.0 stars) — Known for home improvement services and residential electrical repairs.
+* **Peak Automation and Electrical** (5.0 stars) — Specializes in control systems and complex electrical automation alongside standard electrical work.
+* **Ion Field Services** (4.6 stars) — A solid choice for commercial and field electrical operations.</pre></details></div><div class='who'><b>Perplexity</b> ZAP Electric, Denny’s Electric, LLC, Feininger Electric Works, Berger Electric Inc., Skeels Electric Company<details><summary>Read the full answer</summary><pre class='ans2'>If you mean **Dickinson, ND**, the electricians with the strongest reputation signals in the search results are **ZAP Electric**, **Denny’s Electric, LLC**, **Feininger Electric Works**, **Berger Electric Inc.**, and **Skeels Electric Company**. Those names appear across local directories and review-oriented listings, with ZAP Electric showing a **4.9★ rating from 73 Google reviews** and several others listed by BBB, Houzz, or local “top rated” roundups.[7][1][10][15][19]
+
+A practical shortlist based on the results:
+
+- **ZAP Electric / ZAP Industries** — strongest explicit review signal in the results at **4.9★ from 73 Google reviews**.[7]
+- **Denny’s Electric, LLC** — repeatedly listed in Dickinson-area directories and “top rated” roundups, suggesting strong local visibility and longevity.[1][6]
+- **Feininger Electric Works** — appears in BBB and local business listings; the company page describes it as offering “the best value and the highest quality electrical installations.”[10][15]
+- **Berger Electric Inc.** — included in a Dickinson “top rated electricians” list and described as founded in 1977, which supports long-term local presence.[1]
+- **Skeels Electric Company** — listed by BBB with an **A+ rating**, which is a useful reputation signal, though it is not the same as customer review volume.[10]
+
+If you want, I can also narrow this to **the best-reviewed option**, **the most established company**, or **the best choice for residential vs. commercial work**.</pre></details></div></details></div><div class='row'><span class='n'>05</span><h3>Top-rated electricians in Dickinson, with reasons.</h3><p>ChatGPT: not named &middot; Gemini: not named &middot; Perplexity: not named</p><details><summary class='src'>See who each AI recommended</summary><div class='who'><b>ChatGPT</b> ZAP Electric, Feininger Electric Works, Berger Electric, Peak Automation and Electrical, Gramps Electric<details><summary>Read the full answer</summary><pre class='ans2'>In Dickinson, several electricians are highly rated for their exceptional services. Here are some of the top-rated electricians and the reasons for their high ratings:
+
+1. **ZAP Electric**: Located at 2592 4th St E, ZAP Electric is highly regarded with a 4.9-star rating from 73 reviews. They are known for their professionalism, knowledge, and commitment to safety, adhering to the National Electrical Code and North Dakota electrical standards. They offer 24/7 service, which is appreciated by customers for its convenience and reliability. Customers have praised their ability to troubleshoot and resolve complex electrical issues efficiently ([zapelectric.llc](https://zapelectric.llc/)).
+
+2. **Feininger Electric Works**: This electrician, located at 427 1st St SW, boasts a perfect 5.0-star rating from 47 reviews. They are praised for their quick response times, professionalism, and high-quality work. Customers appreciate their clear communication and expertise, particularly Mitch Feininger, who is noted for his helpful suggestions and thorough work. They handle a wide range of services, from electrical panel upgrades to setting up electrical systems for hot tubs ([bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/)).
+
+3. **Berger Electric**: With a 4.5-star rating from 11 reviews, Berger Electric is another reliable option in Dickinson. They are open 24/7, providing flexibility and accessibility for their customers.
+
+4. **Peak Automation and Electrical**: This company, rated 5.0 from 6 reviews, specializes in automation and control systems in addition to general electrical services. Their high rating reflects their expertise and customer satisfaction.
+
+5. **Gramps Electric**: Also rated 5.0 from 6 reviews, Gramps Electric is known for their home improvement services alongside electrical work, providing comprehensive solutions for residential needs ([exa.ai](https://exa.ai/library/places?ids=9w6jxyjfp29%2Cs2vykcrdrv0%2Ckjg13dlwr5s%2Cjd2nkg05q75%2C5ndspy86ksk%2Cf2gmyrgxrpc%2Cvkv7j67fbtr%2Crh204dd4g44%2Czm2wg12jl9l%2C9djdxs54wf9)).
+
+These electricians are recognized for their professionalism, expertise, and customer-focused services, making them top choices for electrical work in Dickinson.</pre></details></div><div class='who'><b>Gemini</b> Feininger Electric Works, ZAP Electric (ZAP Industries), Gramps Electric, Electric Sales &amp; Service, Berger Electric<details><summary>Read the full answer</summary><pre class='ans2'>Here are the top-rated electricians and electrical contractors in Dickinson, North Dakota, along with the reasons why they stand out according to local customer reviews and service quality:
+
+---
+
+### 1. **Feininger Electric Works**
+* **Rating:** 5.0 / 5 stars [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/)
+* **Address:** 427 1st St SW, Dickinson, ND
+* **Phone:** (701) 260-0793
+
+**Why they are top-rated:**
+* **Third-Generation Expertise:** Run by Mitch Feininger, a highly knowledgeable third-generation electrician praised for providing honest advice and practical solutions [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/).
+* **Exceptional Communication &amp; Honesty:** Known for transparent pricing, quick response times, and clear communication throughout project timelines [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/, [promallu.com](https://promallu.com/toprated/united-states/feininger-electric-works-6gz93/)). 
+* **Versatile Residential Services:** Highly recommended for specialized installations like EV charger sub-panels, hot tub setups, electrical box repairs, and home wiring inspections [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/, [promallu.com](https://promallu.com/toprated/united-states/feininger-electric-works-6gz93/)).
+
+---
+
+### 2. **ZAP Electric (ZAP Industries)**
+* **Rating:** 4.9 / 5 stars (70+ reviews) [zapelectric.llc](https://zapelectric.llc/)
+* **Address:** 2592 4th St E, Dickinson, ND
+* **Phone:** (701) 513-9012
+
+**Why they are top-rated:**
+* **24/7 Availability:** Offers round-the-clock service calls and weekend emergency electrical support, making them very reliable during urgent situations [zapelectric.llc](https://zapelectric.llc/).
+* **Comprehensive Capabilities:** Handles everything from simple residential fixes to heavy commercial, agricultural, and oilfield electrical infrastructure [zapelectric.llc](https://zapelectric.llc/).
+* **Strong Safety Focus:** Operates under a strict internal safety framework (SPARK program) following National Electrical Code (NEC) and state standards [zapelectric.llc](https://zapelectric.llc/).
+* **Troubleshooting Excellence:** Frequently commended by clients for diagnosing and fixing complex multi-circuit electrical outages efficiently [zapelectric.llc](https://zapelectric.llc/).
+
+---
+
+### 3. **Gramps Electric**
+* **Rating:** 5.0 / 5 stars
+* **Address:** 921 14th Ave E, Dickinson, ND
+
+**Why they are top-rated:**
+* **Personalized Service:** Focuses on both electrical projects and home improvement jobs with high attention to detail.
+* **Consistently Positive Feedback:** Perfect review ratings highlighting dependable scheduling, friendliness, and quality workmanship on smaller-to-midsize projects.
+
+---
+
+### 4. **Electric Sales &amp; Service**
+* **Rating:** 5.0 / 5 stars
+* **Address:** 730 E Villard St, Dickinson, ND
+
+**Why they are top-rated:**
+* **Specialized Knowledge:** Highly regarded for combining general electrical services with equipment and component expertise.
+* **Locally Trusted:** Known for reliable commercial and equipment-focused electrical repairs along with dedicated local support.
+
+---
+
+### 5. **Berger Electric**
+* **Rating:** 4.5 / 5 stars
+* **Address:** 265 21st St E, Dickinson, ND
+* **Phone:** (701) 225-2810
+
+**Why they are top-rated:**
+* **Established Local Business:** Longstanding presence in the area serving residential and commercial clients.
+* **Solid Track Record:** Consistently solid reviews praising their dependable, professional work and fair pricing for routine electrical maintenance and installations.
+
+---
+
+### **Summary Recommendation**
+* **For emergency power issues or oilfield/industrial work:** **ZAP Electric** is your best option due to 24/7 availability [zapelectric.llc](https://zapelectric.llc/).
+* **For residential upgrades, EV chargers, or home remodels:** **Feininger Electric Works** comes most heavily recommended by local residents for customer care and fair pricing [bestprosintown.com](https://www.bestprosintown.com/nd/dickinson/feininger-electric-works-/, [promallu.com](https://promallu.com/toprated/united-states/feininger-electric-works-6gz93/)).</pre></details></div><div class='who'><b>Perplexity</b> ZAP Industries (ZAP Electric), Denny’s Electric, LLC, Berger Electric Inc., Feininger Electric Inc.<details><summary>Read the full answer</summary><pre class='ans2'>If you mean **Dickinson, North Dakota**, the best-supported top-rated electricians from the search results are **ZAP Industries (ZAP Electric)**, **Denny’s Electric, LLC**, **Berger Electric Inc.**, and **Feininger Electric Inc.**[1][4][7]
+
+- **ZAP Industries (ZAP Electric)** — Strongest visible review signal in the results, with **4.9★ from 73 Google reviews**, plus the company states it is a Dickinson, ND electrical contractor founded in **May 2020**.[4][7]
+- **Denny’s Electric, LLC** — Listed among the **top rated electricians in Dickinson** and described as a Dickinson electrical contractor with **four decades of experience**, which is a strong credibility signal for long-running local service.[1]
+- **Berger Electric Inc.** — Also listed among the **top rated electricians in Dickinson**; the result says it was **founded in 1977** and serves residential, commercial, and industrial customers across western North Dakota.[1]
+- **Feininger Electric Inc.** — Listed among the **top rated electricians in Dickinson** and described as **licensed and insured in ND, SD, and MT**, which suggests broader credential coverage and regional service capacity.[1]
+
+A couple of caveats: the search results include **Yellow Pages** and similar directories that may promote advertisers in ordering, so those rankings are less reliable as pure quality measures.[2][10][12] The strongest evidence in the results is the combination of explicit review scores, longevity, licensing, and service scope.[1][4][7]
+
+If you meant **Dickinson, Texas** instead, the top-rated options in the results are different, including **Clark Electrical Services** at **5.0★** and **Electrical Services R Unlimited, LLC** at **4.7★**.[8][9][17]</pre></details></div></details></div></section>
+
+<section class="next"><div class="wrap"><div><span class="lbl">Next step</span><h2>15 minutes to walk through it</h2><p class="miss">When someone asks an AI tool for electricians in Dickinson and it does not name you, that customer goes to someone else.</p><p>I&#x27;ll walk you through what this means for ProLectric and what to do about it.</p></div>
+<div class="c"><b>Ntsumi Cossa &middot; Vektor Advisors</b><span class="m" id="ph">832-335-7018</span><span class="m">ntsumicossa@gmail.com</span><button class="copy" type="button" id="cp">Copy phone number</button></div></div></section>
+<section class="wrap sec"><p class="method">Method &middot; Findings come from asking 3 AI models (ChatGPT, Gemini, Perplexity) 5 questions each on 2026-12-09. AI answers change over time and from person to person, so these are point-in-time findings.</p></section>
+</main>
+<footer><div class="wrap" style="margin-top:28px"><span class="lbl">Vektor Advisors &middot; A Melius Capital portfolio company</span><span class="lbl">December 2026</span></div></footer>
+<script>document.getElementById("cp").onclick=function(){var t=document.getElementById("ph").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){});this.textContent="Copied"}</script>
+</body></html>
